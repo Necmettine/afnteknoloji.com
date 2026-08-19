@@ -104,13 +104,10 @@
         closes: "18:00",
       },
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "127",
-      bestRating: "5",
-      worstRating: "1",
-    },
+    // NOT: aggregateRating (4.9 / 127 yorum) kaldirildi. Google, yayinlanmis ve
+    // dogrulanabilir yorumlara dayanmayan puanlarda yapisal veri yaptirimi
+    // uyguluyor; gercek yorum kaynagi (Google Isletme Profili vb.) baglandiginda
+    // gercek degerlerle geri eklenmeli.
   };
 
   const serviceSchema = {
