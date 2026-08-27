@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Script from "next/script";
 
 const CONSENT_KEY = "crmyapayzeka-cookie-consent";
@@ -10,12 +10,20 @@ interface AnalyticsManagerProps {
   measurementId: string;
 }
 
+// Google Consent Mode v2: gtag her zaman yuklenir; cerez onayi yoksa
+// analytics/ads depolama "denied" kalir ve GA cerez YAZMADAN anonim sinyal
+// gonderir (KVKK: onaysiz cerez olusmaz). Kullanici "Kabul et" derse consent
+// "granted"a guncellenir ve tam olcume gecilir.
 export default function AnalyticsManager({ measurementId }: AnalyticsManagerProps) {
-  const [enabled, setEnabled] = useState(false);
-
   useEffect(() => {
     const syncConsent = () => {
-      setEnabled(window.localStorage.getItem(CONSENT_KEY) === "accepted");
+      const mode = window.localStorage.getItem(CONSENT_KEY) === "accepted" ? "granted" : "denied";
+      (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("consent", "update", {
+        ad_storage: mode,
+        ad_user_data: mode,
+        ad_personalization: mode,
+        analytics_storage: mode,
+      });
     };
 
     syncConsent();
@@ -28,7 +36,7 @@ export default function AnalyticsManager({ measurementId }: AnalyticsManagerProp
     };
   }, []);
 
-  if (!enabled || !measurementId || measurementId === "GA_PLACEHOLDER") {
+  if (!measurementId || measurementId === "GA_PLACEHOLDER") {
     return null;
   }
 
@@ -41,6 +49,24 @@ export default function AnalyticsManager({ measurementId }: AnalyticsManagerProp
       <Script id="ga4" strategy="afterInteractive">{`
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          wait_for_update: 500
+        });
+        try {
+          if (localStorage.getItem('crmyapayzeka-cookie-consent') === 'accepted') {
+            gtag('consent', 'update', {
+              ad_storage: 'granted',
+              ad_user_data: 'granted',
+              ad_personalization: 'granted',
+              analytics_storage: 'granted'
+            });
+          }
+        } catch (e) {}
         gtag('js', new Date());
         gtag('config', '${measurementId}');
       `}</Script>
