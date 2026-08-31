@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { Mail, Phone, MapPin } from "lucide-react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -12,6 +12,7 @@ const linksTr: Record<string, { label: string; href: string }[]> = {
     { label: "Referanslarımız", href: "/referanslarimiz" },
     { label: "Blog", href: "/blog" },
     { label: "Destek Talebi", href: "/destek" },
+    { label: "Online Ödeme", href: "/odeme" },
     { label: "İletişim", href: "/iletisim" },
   ],
   Çözümlerimiz: [
@@ -43,6 +44,7 @@ const linksEn: Record<string, { label: string; href: string }[]> = {
     { label: "References", href: "/en/referanslarimiz" },
     { label: "Blog", href: "/blog" },
     { label: "Support Request", href: "/destek" },
+    { label: "Online Payment", href: "/odeme" },
     { label: "Contact", href: "/en/iletisim" },
   ],
   Solutions: [
@@ -86,7 +88,7 @@ const socials = [
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/company/afn-teknoloji-biliim-destek-ve-danmanlk-hizmetleri/",
+    href: "https://www.linkedin.com/company/afn-teknoloji-bili%C5%9Fim-destek-ve-dan%C4%B1%C5%9Fmanl%C4%B1k-hizmetleri/",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
@@ -107,7 +109,7 @@ const socials = [
   },
   {
     name: "YouTube",
-    href: "https://www.youtube.com/@Afnteknoloji",
+    href: "https://www.youtube.com/@afnteknolojibilisim",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
@@ -143,13 +145,18 @@ export default function Footer() {
             </p>
             <div className="space-y-3 mb-6">
               <a href="tel:+902165725040" className="flex items-center gap-3 text-gray-400 hover:text-[#F5A623] transition-colors text-sm">
-                <Phone className="w-4 h-4 text-[#F5A623]" /> +90 216 572 50 40
+                <Phone className="w-4 h-4 text-[#F5A623]" /> +90 216 572 50 40 {isEn ? "(Landline)" : "(Sabit Hat)"}
               </a>
               <a href="mailto:info@afnteknoloji.com" className="flex items-center gap-3 text-gray-400 hover:text-[#F5A623] transition-colors text-sm">
                 <Mail className="w-4 h-4 text-[#F5A623]" /> info@afnteknoloji.com
               </a>
               <div className="flex items-start gap-3 text-gray-400 text-sm">
-                <MapPin className="w-4 h-4 text-[#F5A623] mt-0.5 flex-shrink-0" /> {isEn ? "Maltepe / Beylikdüzü, İstanbul" : "Maltepe / Beylikdüzü, İstanbul"}
+                <MapPin className="w-4 h-4 text-[#F5A623] mt-0.5 flex-shrink-0" />
+                <span>
+                  Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6
+                  <br />
+                  Maltepe / İstanbul 34852
+                </span>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -186,13 +193,54 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Güvenli ödeme şeridi — kartlı ödeme kuruluş logoları ve güvenlik ibareleri */}
+        <div className="mt-12 pt-8 border-t border-white/5">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-5">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {/* Visa */}
+              <span className="flex h-9 items-center rounded-md bg-white px-3" title="Visa" aria-label="Visa">
+                <svg width="44" height="15" viewBox="0 0 48 16">
+                  <text x="0" y="13" fontFamily="Arial, sans-serif" fontSize="15" fontWeight="bold" fontStyle="italic" fill="#1A1F71">VISA</text>
+                </svg>
+              </span>
+              {/* Mastercard */}
+              <span className="flex h-9 items-center gap-1.5 rounded-md bg-white px-3" title="Mastercard" aria-label="Mastercard">
+                <svg width="34" height="22" viewBox="0 0 34 22">
+                  <circle cx="12" cy="11" r="10" fill="#EB001B" />
+                  <circle cx="22" cy="11" r="10" fill="#F79E1B" fillOpacity="0.9" />
+                  <path d="M17 3.2a10 10 0 0 1 0 15.6 10 10 0 0 1 0-15.6z" fill="#FF5F00" />
+                </svg>
+                <span className="text-[10px] font-bold text-gray-800">mastercard</span>
+              </span>
+              {/* SSL */}
+              <span className="flex h-9 items-center gap-1.5 rounded-md border border-green-500/30 bg-green-500/10 px-3 text-[11px] font-semibold text-green-400" title="256-bit SSL Sertifikası">
+                <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M6 0a4 4 0 0 0-4 4v2H1a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-1V4a4 4 0 0 0-4-4zM4 4a2 2 0 1 1 4 0v2H4V4z"/></svg>
+                256-bit SSL
+              </span>
+              {/* 3D Secure */}
+              <span className="flex h-9 items-center gap-1.5 rounded-md border border-blue-500/30 bg-blue-500/10 px-3 text-[11px] font-semibold text-blue-400" title="3D Secure ile Güvenli Ödeme">
+                <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M6 0 0 2v5c0 3.7 2.6 6.2 6 7 3.4-.8 6-3.3 6-7V2L6 0z"/></svg>
+                3D Secure
+              </span>
+            </div>
+            <p className="max-w-md text-center lg:text-right text-[11px] leading-relaxed text-gray-600">
+              {isEn
+                ? "Card payments are processed on the bank's 3D Secure page over a 256-bit SSL encrypted connection. Card details are never stored on our systems."
+                : "Kartlı ödemeler, 256-bit SSL şifreli bağlantı üzerinden bankanın 3D Secure sayfasında alınır. Kart bilgileriniz sistemlerimizde saklanmaz."}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-gray-600 text-sm">
             {isEn ? "© 2026 AFN Technology. All rights reserved." : "© 2026 AFN Teknoloji. Tüm hakları saklıdır."}
           </p>
           <div className="flex items-center gap-4">
             <a href="/gizlilik-politikasi" className="text-xs text-gray-600 hover:text-gray-400 transition-colors">
               {isEn ? "Privacy Policy" : "Gizlilik Politikası"}
+            </a>
+            <a href="/odeme" className="text-xs text-gray-600 hover:text-gray-400 transition-colors">
+              {isEn ? "Secure Online Payment" : "Güvenli Online Ödeme"}
             </a>
             <div className="flex items-center gap-2 text-xs text-gray-700">
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
