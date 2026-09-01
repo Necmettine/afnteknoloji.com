@@ -10,7 +10,8 @@ const securityHeaders = [
       "frame-ancestors 'self'",
       "object-src 'none'",
       "base-uri 'self'",
-      "form-action 'self'",
+      // Ödeme formu CRM'e gönderilir (oradan Akbank 3D'ye geçilir) — 'self' tek başına bunu engelliyordu
+      "form-action 'self' https://crm.afnteknoloji.com",
       "upgrade-insecure-requests",
     ].join("; "),
   },
@@ -43,19 +44,39 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // .com.tr ve www ana alan adına 301 — Vercel bu hostlara SSL verir,
+      // biz de kopya içerik yerine tek kanonik adrese (afnteknoloji.com) yönlendiririz
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "afnteknoloji.com.tr" }],
+        destination: "https://afnteknoloji.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.afnteknoloji.com.tr" }],
+        destination: "https://afnteknoloji.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.afnteknoloji.com" }],
+        destination: "https://afnteknoloji.com/:path*",
+        permanent: true,
+      },
       // 404 → Doğru sayfalara yönlendirme (Google Search Console)
       {
-        source: "/hizmetlerimiz/olaganustu-durum-danismanligi-2/:path*",
+        source: "/hizmetlerimiz/olaganustu-durum-danismanligi-2/:path(.*)",
         destination: "/hizmetlerimiz",
         permanent: true,
       },
       {
-        source: "/log-a-support-ticket/:path*",
+        source: "/log-a-support-ticket/:path(.*)",
         destination: "/destek",
         permanent: true,
       },
       {
-        source: "/907-2/:path*",
+        source: "/907-2/:path(.*)",
         destination: "/",
         permanent: true,
       },
@@ -65,7 +86,7 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/cozumlerimiz/yapisal-kablolama-2/:path*",
+        source: "/cozumlerimiz/yapisal-kablolama-2/:path(.*)",
         destination: "/cozumlerimiz",
         permanent: true,
       },
@@ -74,26 +95,71 @@ const nextConfig = {
         destination: "/veeam",
         permanent: true,
       },
+      // EN çözümlerimiz — özel sayfalara yönlendirme
+      {
+        source: "/en/cozumlerimiz/afnriskscan",
+        destination: "/en/afnriskscan",
+        permanent: true,
+      },
+      {
+        source: "/en/cozumlerimiz/shamashai",
+        destination: "/shamashai",
+        permanent: true,
+      },
       // WordPress kalıntı URL'leri
       {
-        source: "/wp-:path*",
+        source: "/wp-:path(.*)",
         destination: "/",
         permanent: true,
       },
       {
-        source: "/wordpress/:path*",
+        source: "/wordpress/:path(.*)",
         destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/elementor-hf/:path(.*)",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/locations.kml",
+        destination: "/",
+        permanent: true,
+      },
+      // Eski WordPress blog URL formatı (kategori_id-...)
+      {
+        source: "/kategori_id-:path(.*)",
+        destination: "/blog",
         permanent: true,
       },
       // WordPress kategori URL'leri
       {
-        source: "/category/genel/siber-guvenlk/:path*",
+        source: "/category/genel/siber-guvenlk/:path(.*)",
         destination: "/guvenlik-yazilimlari",
         permanent: true,
       },
       {
-        source: "/category/:path*",
+        source: "/category/:path(.*)",
         destination: "/blog",
+        permanent: true,
+      },
+      // Eski blog yazıları — Make.com linkedin-post slug formatı
+      {
+        source: "/blog/linkedin-post-:slug(.*)",
+        destination: "/blog",
+        permanent: true,
+      },
+      // Silinmiş blog yazıları — eski slug formatı (-XXXX sonekli)
+      {
+        source: "/blog/siber-guvenlik-tehditleri-ve-korunma-yontemleri-2025-8865",
+        destination: "/blog",
+        permanent: true,
+      },
+      // Eski WordPress sayfaları
+      {
+        source: "/1-sanallastirma.html",
+        destination: "/hizmetlerimiz",
         permanent: true,
       },
     ];
@@ -101,7 +167,7 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: "/:path*",
+        source: "/:path(.*)",
         headers: securityHeaders,
       },
     ];
