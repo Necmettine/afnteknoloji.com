@@ -10,8 +10,9 @@ const securityHeaders = [
       "frame-ancestors 'self'",
       "object-src 'none'",
       "base-uri 'self'",
-      // Ödeme formu CRM'e gönderilir (oradan Akbank 3D'ye geçilir) — 'self' tek başına bunu engelliyordu
-      "form-action 'self' https://crm.afnteknoloji.com",
+      // Müşteri formu public siteden doğrudan Akbank 3D Secure'a gönderilir.
+      // CRM, ödeme sonucunu yalnızca sunucudan sunucuya senkronize eder.
+      "form-action 'self' https://virtualpospaymentgateway.akbank.com",
       "upgrade-insecure-requests",
     ].join("; "),
   },
