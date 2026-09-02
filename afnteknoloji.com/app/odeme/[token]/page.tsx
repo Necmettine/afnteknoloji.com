@@ -11,7 +11,7 @@ import { ShieldCheck, Lock } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
-type Payload = { m: string; a: string; t: string; o: string };
+type Payload = { m: string; a: string; t: string; o: string; g?: string };
 
 function verifyAndParse(d?: string, s?: string): Payload | null {
   if (!d || !s) return null;
@@ -34,11 +34,12 @@ export default async function OdemePage({
   searchParams,
 }: {
   params: Promise<{ token: string }>;
-  searchParams: Promise<{ d?: string; s?: string }>;
+  searchParams: Promise<{ d?: string; s?: string; hata?: string }>;
 }) {
   const { token } = await params;
-  const { d, s } = await searchParams;
+  const { d, s, hata } = await searchParams;
   const info = verifyAndParse(d, s);
+  const kapili = Boolean(info?.g);
 
   return (
     <main className="bg-[#0A0E1A] min-h-screen flex items-center justify-center px-4 py-16">
@@ -76,10 +77,54 @@ export default async function OdemePage({
               <div className="text-xs text-slate-500 mt-1">Tek çekim</div>
             </div>
 
+            {kapili && hata === "dogrulama" && (
+              <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                Girilen bilgiler doğrulanamadı. Lütfen doğrulama bilginizi ve size iletilen
+                ödeme kodunu kontrol edip yeniden deneyin.
+              </div>
+            )}
+
             <form action="/api/odeme-baslat" method="post">
               <input type="hidden" name="token" value={token} />
               <input type="hidden" name="d" value={d ?? ""} />
               <input type="hidden" name="s" value={s ?? ""} />
+
+              {kapili && (
+                <div className="mb-5 space-y-3">
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Güvenliğiniz için ödeme adımı, aşağıdaki iki bilgi doğru girildikten sonra
+                    açılır. Ödeme kodu tarafınıza telefon/WhatsApp ile iletilmiştir.
+                  </p>
+                  <div>
+                    <label htmlFor="dogrulama" className="mb-1 block text-xs font-semibold text-slate-600">
+                      Doğrulama Bilgisi
+                    </label>
+                    <input
+                      id="dogrulama"
+                      name="dogrulama"
+                      required
+                      autoComplete="off"
+                      placeholder="Firmamıza bildirdiğiniz bilgi"
+                      className="w-full rounded-xl border border-slate-200 px-4 py-3 text-[#0f172a] outline-none focus:border-green-500"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="kod" className="mb-1 block text-xs font-semibold text-slate-600">
+                      Ödeme Kodu
+                    </label>
+                    <input
+                      id="kod"
+                      name="kod"
+                      required
+                      autoComplete="off"
+                      inputMode="numeric"
+                      placeholder="Size iletilen 6 haneli kod"
+                      className="w-full rounded-xl border border-slate-200 px-4 py-3 tracking-widest text-[#0f172a] outline-none focus:border-green-500"
+                    />
+                  </div>
+                </div>
+              )}
+
               <button type="submit" className="flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl py-4 text-lg transition-colors">
                 <Lock className="w-5 h-5" /> Kartla Güvenli Öde
               </button>
@@ -100,7 +145,7 @@ export default async function OdemePage({
         <div className="flex items-start gap-2 text-xs text-slate-400 mt-6 leading-relaxed">
           <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
-            Ödemeniz Akbank&apos;ın 3D Secure korumalı sayfasında alınır. Kart bilgileriniz AFN
+            Ödemeniz bankanın 3D Secure korumalı sayfasında alınır. Kart bilgileriniz AFN
             Teknoloji sistemlerinde tutulmaz.
           </span>
         </div>

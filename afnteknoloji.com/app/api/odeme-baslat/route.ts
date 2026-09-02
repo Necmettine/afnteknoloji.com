@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { kvSet } from "@/lib/redis";
-import { buildHostedPaymentInputs, PaymentSession, verifyPaymentLink } from "@/lib/payment";
+import { buildHostedPaymentInputs, gateHash, PaymentSession, verifyPaymentLink } from "@/lib/payment";
+import crypto from "crypto";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,6 +16,21 @@ export async function POST(request: NextRequest) {
   const payload = verifyPaymentLink(String(form.get("d") ?? ""), String(form.get("s") ?? ""));
   if (!/^[0-9a-f-]{36}$/i.test(token) || !payload) {
     return NextResponse.json({ error: "Geçersiz veya süresi dolmuş ödeme bağlantısı." }, { status: 400 });
+  }
+
+  // Kapalı devre doğrulama (banka şartı): linkteki g özeti, müşterinin girdiği
+  // doğrulama bilgisi + ödeme kodundan yeniden hesaplanıp eşleşmezse banka adımı AÇILMAZ.
+  if (payload.g) {
+    const girilen = gateHash(String(form.get("dogrulama") ?? ""), String(form.get("kod") ?? ""));
+    const beklenen = Buffer.from(payload.g.toLowerCase(), "utf8");
+    const hesap = Buffer.from(girilen, "utf8");
+    if (beklenen.length !== hesap.length || !crypto.timingSafeEqual(beklenen, hesap)) {
+      const back = new URL(`/odeme/${token}`, request.url);
+      back.searchParams.set("d", String(form.get("d") ?? ""));
+      back.searchParams.set("s", String(form.get("s") ?? ""));
+      back.searchParams.set("hata", "dogrulama");
+      return NextResponse.redirect(back, { status: 303 });
+    }
   }
 
   const session: PaymentSession = { ...payload, token, createdAt: new Date().toISOString() };

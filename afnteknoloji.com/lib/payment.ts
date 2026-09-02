@@ -5,7 +5,15 @@ export type PaymentLinkPayload = {
   a: string;
   t: string;
   o: string;
+  /** Kapalı devre doğrulama: sha256(doğrulamaBilgisi:ödemeKodu). Boş = kapısız (eski linkler). */
+  g?: string;
 };
+
+/** CRM'deki AkbankPosService.GateHash ile birebir aynı normalizasyon. */
+export function gateHash(dogrulama: string, kod: string) {
+  const norm = (s: string) => s.replace(/\s+/g, "").toLowerCase();
+  return crypto.createHash("sha256").update(`${norm(dogrulama)}:${norm(kod)}`, "utf8").digest("hex");
+}
 
 export type PaymentSession = PaymentLinkPayload & {
   token: string;
