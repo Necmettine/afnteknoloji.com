@@ -1,42 +1,29 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
-import { join } from "path";
+﻿import { kvGet, kvSet } from "@/lib/redis";
 
 export interface LeadRecord {
   id: string;
-  type: "contact" | "support" | "career";
+  type: "contact" | "support" | "career" | "facebook";
   source: string;
   createdAt: string;
   payload: Record<string, unknown>;
 }
 
-const DATA_DIR = join(process.cwd(), "data");
-const LEADS_PATH = join(DATA_DIR, "lead-inbox.json");
+const KV_KEY = "leads:inbox";
 
-function readLeads(): LeadRecord[] {
-  if (!existsSync(LEADS_PATH)) {
-    return [];
-  }
-
+async function readLeads(): Promise<LeadRecord[]> {
   try {
-    return JSON.parse(readFileSync(LEADS_PATH, "utf-8")) as LeadRecord[];
+    const leads = await kvGet<LeadRecord[]>(KV_KEY);
+    return leads ?? [];
   } catch {
     return [];
   }
 }
 
-function writeLeads(leads: LeadRecord[]) {
-  try {
-    if (!existsSync(DATA_DIR)) {
-      mkdirSync(DATA_DIR, { recursive: true });
-    }
-
-    writeFileSync(LEADS_PATH, JSON.stringify(leads, null, 2), "utf-8");
-  } catch {
-    // Vercel gibi ortamlarda dosya sistemi yazimi kapali olabilir.
-  }
+async function writeLeads(leads: LeadRecord[]): Promise<void> {
+  await kvSet(KV_KEY, leads);
 }
 
-export function storeLead(lead: Omit<LeadRecord, "id" | "createdAt">) {
+export async function storeLead(lead: Omit<LeadRecord, "id" | "createdAt">): Promise<LeadRecord> {
   const record: LeadRecord = {
     ...lead,
     id: Date.now().toString(),
@@ -44,12 +31,21 @@ export function storeLead(lead: Omit<LeadRecord, "id" | "createdAt">) {
   };
 
   try {
-    const leads = readLeads();
+    const leads = await readLeads();
     leads.unshift(record);
-    writeLeads(leads);
+    await writeLeads(leads);
   } catch {
-    // Dosya sistemi yazimi basarisiz olsa bile webhook tarafini aksatma.
+    // Redis yazımı başarısız olsa bile devam et
   }
 
   return record;
+}
+
+export async function getAllLeads(): Promise<LeadRecord[]> {
+  return readLeads();
+}
+
+export async function deleteLead(id: string): Promise<void> {
+  const leads = await readLeads();
+  await writeLeads(leads.filter((l) => l.id !== id));
 }
