@@ -15,13 +15,19 @@ declare global {
 export default function AnalyticsManager() {
   useEffect(() => {
     // Consent durumunu sync et
+    const oncekiMod = { current: null as string | null };
     const applyConsent = () => {
       const consent = window.localStorage.getItem("turkiyebilisim-cookie-consent");
+      const mode = consent === "accepted" ? "granted" : "denied";
       if (typeof window.gtag === "function") {
-        window.gtag("consent", "update", {
-          analytics_storage: consent === "accepted" ? "granted" : "denied",
-        });
+        window.gtag("consent", "update", { analytics_storage: mode });
+        // Kabul ANINDA bir page_view gonderilir: kabulden onceki goruntuleme
+        // onaysiz gittigi icin raporlara girmez; ilk sayfa boylece sayilir.
+        if (mode === "granted" && oncekiMod.current === "denied") {
+          window.gtag("event", "page_view");
+        }
       }
+      oncekiMod.current = mode;
     };
 
     applyConsent();

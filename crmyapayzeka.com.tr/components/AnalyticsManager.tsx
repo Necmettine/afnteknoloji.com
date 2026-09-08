@@ -16,6 +16,7 @@ interface AnalyticsManagerProps {
 // "granted"a guncellenir ve tam olcume gecilir.
 export default function AnalyticsManager({ measurementId }: AnalyticsManagerProps) {
   useEffect(() => {
+    const oncekiMod = { current: null as string | null };
     const syncConsent = () => {
       const mode = window.localStorage.getItem(CONSENT_KEY) === "accepted" ? "granted" : "denied";
       (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("consent", "update", {
@@ -24,6 +25,12 @@ export default function AnalyticsManager({ measurementId }: AnalyticsManagerProp
         ad_personalization: mode,
         analytics_storage: mode,
       });
+      // Kabul ANINDA bir page_view gonderilir: kabulden onceki goruntuleme onaysiz
+      // gittigi icin raporlara girmez; gecise gondermezsek ilk sayfa hic sayilmaz.
+      if (mode === "granted" && oncekiMod.current === "denied") {
+        (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "page_view");
+      }
+      oncekiMod.current = mode;
     };
 
     syncConsent();
