@@ -3,8 +3,11 @@ import Link from "next/link";
 import {
   ArrowRight,
   BellRing,
+  Building2,
   CalendarClock,
   FileText,
+  Landmark,
+  Target,
   Phone,
   RefreshCw,
   Repeat,
@@ -16,7 +19,7 @@ import { NAP, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Otomasyon Senaryoları | Satış Süreci Otomasyonu — Otomasyon CRM",
   description:
-    "Potansiyel müşteri kaydından tahsilat hatırlatmasına kadar CRM içinde kurduğumuz somut otomasyon senaryoları: teklif gönderimi, takip zinciri, görev atama, ERP senkronu ve otomatik raporlama.",
+    "Potansiyel müşteri kaydından tahsilat hatırlatmasına kadar CRM içinde kurduğumuz somut otomasyon senaryoları: teklif gönderimi, takip zinciri, görev atama, ERP senkronu, konut satışında ödeme planı ve senet üretimi, çek-senet nakit takvimi, plasiyer hedef takibi ve otomatik raporlama.",
   alternates: {
     canonical: `${SITE_URL}/otomasyon-senaryolari/`,
   },
@@ -106,6 +109,44 @@ const scenarios = [
       "Döviz kuru gereken kayıtlarda güncel kur uygulanır",
     ],
     gain: "Satışın gördüğü bakiye ile muhasebenin gördüğü bakiye aynı; çifte veri girişi ortadan kalkıyor.",
+  },
+  {
+    icon: Building2,
+    title: "Konut ve ofis satışında talepten sözleşme ve senede",
+    trigger: "Web formu, sosyal medya reklamı veya WhatsApp'tan gelen alıcı talebi",
+    steps: [
+      "Talep, kaynağıyla birlikte ilgili satış temsilcisine düşer; e-posta temsilcinin kendi kutusundan gider",
+      "Temsilci müsait bağımsız bölümü stoktan seçer; alan, tahsisler, KDV ve liste fiyatı otomatik gelir",
+      "İskontolu fiyat, peşinat, vade ve balon ödemeyle ödeme planı müşteri karşısında canlı hesaplanır",
+      "Limit üzerindeki iskonto satış müdürü onayına düşer; valör ve marj yalnız yetkili rolde görünür",
+      "Onaylanan plandan satış vaadi sözleşmesi, ön bilgilendirme formu, senetler ve senet bordrosu PDF olarak üretilir",
+      "Sözleşme imzalanınca plan dondurulur, senet vadeleri tahsilat takibine aktarılır",
+    ],
+    gain: "Satış ekibinin makrolu Excel dosyasıyla yürüttüğü hesap sisteme taşınır: senet sayısı vadeye, toplam satış tutarına kilitlenir; talep, sözleşme ve tahsilat aynı müşteri kaydında birleşir. Bu senaryo bir inşaat firması için kuruluyor.",
+  },
+  {
+    icon: Landmark,
+    title: "Çek, senet ve tahsilattan nakit takvimi",
+    trigger: "Her sabah ERP'deki güncel çek, senet ve cari hareketleri",
+    steps: [
+      "Portföydeki müşteri çekleri ve senetleri vadeleriyle ERP'den canlı okunur",
+      "Paranın vadede değil ertesi iş günü hesaba geçtiği kuralı uygulanır",
+      "Borç çekleri ve planlı ödemeler 'çıkacak' tarafına eklenir",
+      "Girecek ve çıkacak nakit gün, hafta ve ay kırılımında yöneticiye sunulur",
+    ],
+    gain: "Satışın getirdiği tahsilatın hesaba ne zaman gireceği tahminle değil kuralla hesaplanır. Bu ekran bir üretici firmada canlı çalışıyor ve yönetim raporuyla satır satır tutturuldu.",
+  },
+  {
+    icon: Target,
+    title: "Plasiyer hedef, gerçekleşme ve prim takibi",
+    trigger: "ERP'ye her yeni satış faturası ve iade kaydı düşmesi",
+    steps: [
+      "Fatura ve iadeler plasiyer, cari, ürün grubu ve il bazında toplanır",
+      "Plasiyerin dönem hedefi ile gerçekleşen net ciro yan yana hesaplanır",
+      "Cari bazındaki iskonto ve prim şartları sözleşme kaydından uygulanır",
+      "Plasiyer masrafları aynı tabloya eklenir, hedefin gerisinde kalanlar işaretlenir",
+    ],
+    gain: "Hedef ve prim hesabı ay sonunda Excel'de değil gün içinde canlı veriyle yapılır; plasiyer kendi durumunu, yönetim tüm ekibi aynı rakamla görür.",
   },
   {
     icon: Phone,
