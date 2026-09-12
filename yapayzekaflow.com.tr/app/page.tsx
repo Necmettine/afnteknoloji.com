@@ -287,7 +287,7 @@ export default function HomePage() {
             href="/akis-ornekleri/"
             className="inline-flex items-center gap-2 text-sm font-semibold text-flow-cyan transition-colors hover:text-flow-mint"
           >
-            Sekiz akışın adım adım kurgusu
+            On iki akışın adım adım kurgusu
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

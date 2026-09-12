@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  Building2,
   CalendarCheck,
+  Ship,
+  Wallet,
   FileCheck2,
   FileInput,
   Package,
@@ -17,7 +20,7 @@ import { NAP, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Akış Örnekleri | İş Akışı Otomasyonu — Yapay Zeka Flow",
   description:
-    "Satın alma onayı, izin ve masraf akışı, personel giriş-çıkış, sipariş ve reçete talebi, gelen fatura okuma, servis talebi yönlendirme, sözleşme yenileme ve otomatik raporlama akışlarının adım adım anlatımı.",
+    "Satın alma onayı, izin ve masraf akışı, personel giriş-çıkış, sipariş ve reçete talebi, konteyner takibi, çek-senet nakit takvimi, konut satışında ödeme planı ve evrak üretimi, gelen fatura okuma, servis talebi yönlendirme, sözleşme yenileme ve otomatik raporlama akışlarının adım adım anlatımı.",
   alternates: {
     canonical: `${SITE_URL}/akis-ornekleri/`,
   },
@@ -96,6 +99,52 @@ const flows = [
       "Mükerrer ürün kartı açılmasının önüne geçilir, kod standardı korunur",
     ],
     gain: "Aynı ürünün farklı kodlarla iki kez açılması ve 'stokta var sanılıp' üretimin durması gibi klasik hatalar akış seviyesinde engellenir. Serbest metinli ürün açıklamasını doğru karta bağlamak yapay zekanın en verimli çalıştığı noktalardan biridir; nihai seçim yine kullanıcıda kalır.",
+  },
+  {
+    icon: Ship,
+    id: "konteyner-takibi",
+    title: "Konteyner ve ithalat sevkiyat takibi",
+    trigger: "Yurt dışı siparişin tedarikçi tarafından yüklenmesi",
+    steps: [
+      "Konteyner, ilgili yurt dışı siparişe ve ERP'deki kalemlere bağlanarak kaydedilir",
+      "Yükleme, tahmini varış ve gümrük aşamaları tarihleriyle tek ekranda izlenir",
+      "Proforma, konşimento ve gümrük evrakları konteyner kaydının üzerinde toplanır",
+      "Varış tarihi yaklaşan veya gecikmeye düşen konteyner için sorumluya uyarı gider",
+      "Mal kabul yapıldığında gelen miktar sipariş ve stokla eşleştirilir, eksik veya fazla işaretlenir",
+    ],
+    gain: "Dış ticaret ekibinin e-posta zincirlerinde ve Excel listelerinde takip ettiği sevkiyat bilgisi tek kayıtta toplanıyor. Üretim ve satış, hammaddenin ne zaman geleceğini kimseye sormadan görebiliyor. Bu akış bir üretici firmada canlı çalışıyor.",
+  },
+  {
+    icon: Wallet,
+    id: "nakit-takvimi",
+    title: "Çek, senet ve tahsilattan nakit takvimi",
+    trigger: "Her sabah ERP'deki güncel çek, senet, cari ve banka hareketleri",
+    steps: [
+      "Portföydeki müşteri çekleri ve senetleri vadeleriyle ERP'den canlı okunur",
+      "Paranın vadede değil ertesi iş günü hesaba geçtiği kuralı uygulanır; hafta sonu ve tatile düşen vadeler kaydırılır",
+      "Borç çekleri ve diğer ödemeler 'çıkacak' tarafına eklenir",
+      "Girecek ve çıkacak nakit gün, hafta ve ay kırılımında yan yana gösterilir",
+      "Mevcut yönetim raporuyla satır satır karşılaştırma yapılır; fark çıkan gün ayrıca işaretlenir",
+    ],
+    gain: "Finans yöneticisi sabah ekranı açtığında önümüzdeki günlerin nakit tablosunu canlı veriyle görür. Tek bir kuralın atlanması bile rakamı milyonlarca lira saptırabilir; bu yüzden akış her satırıyla doğrulanıp devreye alındı.",
+  },
+  {
+    icon: Building2,
+    id: "konut-odeme-plani",
+    title: "Konut satışında ödeme planı ve evrak üretimi",
+    trigger: "Satış temsilcisinin bağımsız bölüm seçip müşteriyle görüşmesi",
+    steps: [
+      "Bağımsız bölüm seçilir; kat, alan, tahsisler, KDV oranı ve liste fiyatı stok kartından otomatik gelir",
+      "Temsilci iskontolu fiyat, peşinat, vade ve balon ödemeyi girer; plan müşteri karşısında anında yeniden hesaplanır",
+      "Senet sayısı taksit sayısına eşitlenir, vadeler takvim ayıyla ilerler, kuruş farkı son taksite yüklenir",
+      "Toplamın satış tutarına eşit olduğu sistem tarafından doğrulanmadan plan kaydedilmez",
+      "İskonto satış müdürü onayına düşer; valör ve marj yalnız yetkili rollerde görünür",
+      "Onaylanan plandan satış vaadi sözleşmesi, ön bilgilendirme formu, senetler, senet bordrosu ve ödeme taahhütnamesi PDF olarak üretilir",
+      "Sözleşme imzalanınca plan dondurulur; değişiklik yeni sürüm olarak kaydedilir",
+      "Senet vadeleri tahsilat takibine düşer, yaklaşan ve geciken senetler muhasebe ekranında izlenir",
+    ],
+    gain: "Makrolu Excel dosyasında elle silinen satırlar, yanlış hücreye bakan formüller ve tutmayan senet toplamları ortadan kalkar. Kural insanın dikkatine değil sisteme bağlanır; basılan her senet sistemdeki planla birebir aynıdır.",
+    highlight: true,
   },
   {
     icon: FileInput,

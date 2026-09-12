@@ -183,8 +183,8 @@ export default function HomePage() {
             Gerçekten Çalışan Sistemler
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-gray-400">
-            Anlattığımız her şey canlı ortamda çalışıyor. Aşağıdaki dört sistemin
-            üçünü kendi ihtiyacımız için yazdık ve her gün kullanıyoruz.
+            Üç sistemi kendi ihtiyacımız için yazdık ve her gün kullanıyoruz;
+            diğerleri aynı yapı taşlarıyla müşterilerimiz için kurduğumuz projeler.
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {caseStudies.map((item) => (

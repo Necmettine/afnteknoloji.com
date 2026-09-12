@@ -48,15 +48,22 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "netsis-siparis-recete-portali",
-    short: "Sipariş & BOM Portalı",
+    short: "Üretici Operasyon Platformu",
     title:
-      "Üretici firmalar için sipariş ve reçete (BOM) talep portalı — Netsis/ERP entegrasyonu",
-    tag: "Çözüm kapsamımız · Netsis / ERP",
+      "Üretici firmalar için Netsis entegre operasyon platformu — stok, üretim, sipariş, konteyner ve nakit takibi",
+    tag: "Müşteri projesi · Netsis ERP · Canlı",
     summary:
-      "Üretim yapan firmalarda dış ticaret, satın alma ve üretimin ortak kullandığı talep portalı: talep → ERP ürün ve stok kontrolü → reçete kırılımı → onay kademesi → tedarikçiye otomatik e-posta → termin ve evrak takibi.",
+      "Aydınlatma sektöründe üretim yapan bir firma için Netsis veritabanı üzerinde canlı çalışan operasyon platformu: stok ve net ihtiyaç, iş emirleri, açık sipariş ve termin, konteyner takibi, tahsilat ve nakit takvimi. Yöneticinin iş zekâsı raporları tek tek bu platforma taşınıyor.",
     intro:
-      "Üretim yapan firmalarda sipariş ve alt reçete (BOM) talepleri çoğunlukla e-posta ve Excel dosyaları arasında yürür: kimin neyi ne zaman istediği, talebin hangi aşamada olduğu ve ERP'de gerçekten karşılığı olup olmadığı takip edilemez. Bu süreci uçtan uca yöneten portalı kuruyoruz. AfnCrm'de yıllardır çalıştırdığımız yapı taşlarını — ERP veritabanı üzerinde canlı çalışma, çok kademeli onay, otomatik e-posta, SharePoint dosya düzeni, rol bazlı yetkilendirme ve denetim izi — Netsis tarafına uyarlıyoruz. Aşağıda böyle bir portalın kapsayabildiği başlıklar var; hangilerinin devreye alınacağı keşif çalışmasında birlikte belirlenir.",
+      "Üretim yapan firmalarda sipariş, stok, üretim ve finans verisi ERP'de durur ama günlük karar ekranları çoğunlukla e-posta, Excel dosyaları ve ayrı bir iş zekâsı aracı arasında dağılır. Bu projede Netsis ERP veritabanına doğrudan bağlanan bir operasyon platformu kurduk ve canlıya aldık. Veri kopyalanmaz, gece aktarımı beklenmez: her ekran ERP'nin o anki durumunu gösterir. AfnCrm'de yıllardır çalıştırdığımız yapı taşları — ERP üzerinde canlı çalışma, rol bazlı yetkilendirme, otomatik e-posta, SharePoint dosya düzeni ve denetim izi — Netsis tarafına uyarlandı. Platformun temel ilkesi 'tek kapı': ERP dışında tutulan veriler için Excel veya ortak klasör okunmaz, veri platformdaki giriş ekranından girilir. Aşağıda canlıda çalışan modüller ve sıradaki başlıklar birlikte yer alıyor.",
     highlights: [
+      "Konteyner ve ithalat sevkiyat takibi (canlı): Dış ticaret ekibi yoldaki konteynerleri, tahmini varış tarihlerini ve ilgili sipariş/evrak bilgisini tek ekrandan izler. E-posta zincirlerinde kaybolan sevkiyat bilgisi talebin üzerinde toplanır.",
+      "Stok ve net ihtiyaç hesabı (canlı): Depo bakiyesi, açık siparişler ve reçete kırılımı birlikte değerlendirilir; hangi mamulden kaç adet üretilebileceği ve hangi bileşenin eksik kaldığı hesaplanır.",
+      "İş emirleri ve açık sipariş takibi (canlı): Planlanan, üretilen ve kalan miktarlar iş emri bazında; bekleyen siparişler termin tarihiyle birlikte görünür.",
+      "Tahsilat ve nakit takvimi (canlı): Girecek ve çıkacak nakit gün, hafta ve ay kırılımında izlenir. Çek ve senetlerde paranın vadede değil ertesi iş günü hesaba geçtiği kuralı hesaba katılır; ekranlar yöneticinin mevcut iş zekâsı raporuyla satır satır karşılaştırılıp birebir tutturuldu.",
+      "Satış analizi ve cari vade (canlı): Satış kanalı, ürün grubu ve cari bazında analiz; cari bakiyeler vade bilgisiyle birlikte izlenir.",
+      "İş zekâsı raporlarının taşınması: Yöneticinin kullandığı 26 ekranlık rapor seti tek tek incelendi, her ekranın platformdaki karşılığı çıkarıldı. Raporların arkasındaki hazır veritabanı görünümleri devralındığı için taşıma sıfırdan sorgu yazmak değil, mevcut mantığı canlı veriye bağlamak.",
+      "Sıradaki raporlar: Banka pozisyonu (kredi limit, kullanım, teminat, finansman gideri), cari adat hesabı ve tedarikçi bakiyeleri, plasiyer hedef–gerçekleşme ve prim şartları, reçete + kur + işçilik girdisiyle mamul maliyet simülasyonu, çok yıllı ve USD bazlı ciro trendi.",
       "Tek talep formu: Dış ticaret veya satın alma; bitmiş ürün, hammadde ve yarı mamul talebini aynı formdan açar. Ürün kodu, adet, hedef termin ve serbest metinli teknik açıklama tek yerde toplanır.",
       "ERP ürün kartı doğrulama: Talep edilen kalemin Netsis'te tanımlı olup olmadığı anında sorgulanır. Tanımlı değilse süreç ürün kartı açma talebine dallanır; mükerrer kart açılmasının ve kod standardının bozulmasının önüne geçilir.",
       "Güncel stokla eşleştirme: Kalem, ERP'deki güncel stok bakiyesiyle eşleştirilir; talep sahibi stok görünümü üzerinden seçim yapar. Stok yeterliyse rezerve edilir, yetersiz kalan miktar tedarik talebine dönüşür.",
@@ -72,7 +79,32 @@ export const caseStudies: CaseStudy[] = [
       "Yapay zeka desteği: Serbest metinli talebin doğru ürün grubuna yönlendirilmesi, tedarikçiden gelen belge ve proforma içeriğinin okunup kaleme bağlanması, eksik veya tutarsız bilginin işaretlenip insana sorulması. Onay ve finansal etkisi olan adımlar kural tabanlı çalışır; karar insanda kalır.",
     ],
     outcome:
-      "Hedef: e-posta ve Excel'de dağınık ilerleyen talep sürecinin tek akışa taşınması; her talebin hangi aşamada olduğunun, kimin onayında beklediğinin ve ERP'de gerçek karşılığı bulunup bulunmadığının anlık görülmesi.",
+      "Konteyner, stok, üretim ve nakit ekranları canlıda; iş zekâsı raporuyla karşılaştırmada bulunan nakit takvimi hatası düzeltildi ve rakamlar birebir tuttu. Yönetici raporları gece yenilenen ayrı bir araç yerine canlı ERP verisine bakan tek platformda toplanıyor.",
+  },
+  {
+    slug: "insaat-satis-odeme-plani",
+    short: "İnşaat Satış Sistemi",
+    title:
+      "Konut ve ofis projesi geliştiren inşaat firması için satış, ödeme planı ve evrak sistemi",
+    tag: "Müşteri projesi · Gayrimenkul satışı",
+    summary:
+      "Hazır CRM paketinin ve makrolu Excel dosyasının yerine, satış ekibinin iş akışına göre yazılan sistem: bağımsız bölüm stoğu → talep → canlı ödeme planı → sözleşme, senet ve bordro üretimi → tahsilat ve senet takibi.",
+    intro:
+      "Konut ve ofis projesi satan inşaat firmalarında satışın gerçek motoru çoğunlukla CRM değil, satış sorumlusunun hazırladığı makrolu bir Excel dosyasıdır: sözleşme, senetler, senet alındı bordrosu, ödeme taahhütnamesi ve ön bilgilendirme formu hepsi bu dosyadan çıkar. Hazır CRM paketi yalnız talep tarafında durur ve bu dosyayı hiç görmez. Bu projede önce mevcut dosyaları ve stok listelerini satır satır inceledik; ardından talep yönetimini, ödeme planı motorunu ve evrak üretimini tek bir hatta birleştiren sistemi tasarladık. İncelemenin en önemli çıktısı şuydu: mevcut hesap dosyasını 'aynen taşımak' doğru değildi, çünkü dosyanın kendi doğrulama hücresi hata veriyordu. Projenin asıl değeri bu motoru doğru yeniden yazmak.",
+    highlights: [
+      "Mevcut durum tespiti: Fiyat tabloları ile stok listesinin birbirini tutmadığı, eski–yeni bağımsız bölüm numaralarının birebir eşleşmediği, senet sayısının vade sayısına bağlı olmadığı, vade tarihlerinin takvim ayı yerine 30 gün eklediği ve bir arama formülünün yanlış hücreye baktığı tespit edildi. Bulgular müşteriye yazılı sunuldu; doğru davranış yazılı onayla kayda geçiyor.",
+      "Bağımsız bölüm stoğu: Kat, tapu net/brüt alanı, teras, bahçe ve depo tahsisleri, cephe, oda sayısı, nitelik, KDV oranı ve liste fiyatı stok kartında tutulur. Satış durumu 'satıldı / müsait' ikilisiyle sınırlı değil; arsa sahibine ait, barter, rezervasyon ve satışa kapalı durumlar da modellenir.",
+      "Canlı ödeme planı motoru: Temsilci müşteri karşısında iskontolu fiyat, peşinat, vade ve balon ödemeyi girer; plan anında yeniden hesaplanır. Senet sayısı taksit sayısına eşittir, vadeler takvim ayıyla ilerler, kuruş farkı son taksite yüklenir ve toplamın satış tutarına eşitliği sistem tarafından zorunlu kılınır.",
+      "TL ve USD paralel takip: Her tutar kurun sabitlendiği tarihle birlikte iki para biriminde hesaplanır; müşteri çıktısında USD karşılığının görünüp görünmeyeceği ayarlanabilir.",
+      "Yetkiye bağlı iç sürüm ve müşteri sürümü: Satış müdürü bugünkü değer (valör) ve marj satırlarını görür; müşteriye giden çıktıda bu satırlar yer almaz. Bu bir yazdırma ayarı değil, rol kuralıdır.",
+      "Evrak üretimi: Taşınmaz satış vaadi sözleşmesi ve kapağı, satış ön bilgilendirme formu, senetler (tutar rakam ve yazıyla), senet alındı bordrosu, ödeme taahhütnamesi ve tahsilat makbuzu A4 basılabilir PDF olarak üretilir. Şablonlar sürümlüdür; her belge hangi şablonla üretildiyse kayıtlıdır ve müşteri kartına arşivlenir.",
+      "Plan dondurma: Sözleşme imzalandıktan sonra ödeme planı dondurulur; değişiklik yeni sürüm olarak kaydedilir, basılmış senetle sistem hiçbir zaman çelişmez.",
+      "Tahsilat ve senet takibi: Satılabilir stok azaldıkça sistemin asıl yükü mevcut satışların tahsilatına kayar; vadesi yaklaşan ve geciken senetler muhasebe ekranında izlenir.",
+      "Talep kaynakları ve iletişim: Web sitesi formu ve sosyal medya reklam talepleri sisteme otomatik düşer. E-posta temsilcinin kendi Microsoft 365 kutusundan gönderilir; WhatsApp Business Cloud API ve İleti Yönetim Sistemi uyumlu SMS entegrasyonu kapsamda.",
+      "Veri doğruluğu ilkesi: Stok ve fiyat listeleri SharePoint'ten canlı okunmaz; içe aktarılır, doğrulanır ve veritabanı ana kaynak olur. Para hesapları kayan noktayla değil kuruş hassasiyetinde tam sayıyla yapılır.",
+    ],
+    outcome:
+      "Satış ekibinin güvendiği ama hatalı çalışan hesap dosyası, kuralları sistem tarafından zorunlu kılınan bir ödeme planı motoruna dönüşüyor; talep, sözleşme, senet ve tahsilat ilk kez aynı kayıt üzerinde birleşiyor.",
   },
   {
     slug: "shamashai",
