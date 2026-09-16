@@ -86,7 +86,7 @@ export const caseStudies: CaseStudy[] = [
     short: "İnşaat Satış Sistemi",
     title:
       "Konut ve ofis projesi geliştiren inşaat firması için satış, ödeme planı ve evrak sistemi",
-    tag: "Müşteri projesi · Gayrimenkul satışı",
+    tag: "Müşteri projesi · Gayrimenkul satışı · Canlı",
     summary:
       "Hazır CRM paketinin ve makrolu Excel dosyasının yerine, satış ekibinin iş akışına göre yazılan sistem: bağımsız bölüm stoğu → talep → canlı ödeme planı → sözleşme, senet ve bordro üretimi → tahsilat ve senet takibi.",
     intro:
@@ -104,7 +104,33 @@ export const caseStudies: CaseStudy[] = [
       "Veri doğruluğu ilkesi: Stok ve fiyat listeleri SharePoint'ten canlı okunmaz; içe aktarılır, doğrulanır ve veritabanı ana kaynak olur. Para hesapları kayan noktayla değil kuruş hassasiyetinde tam sayıyla yapılır.",
     ],
     outcome:
-      "Satış ekibinin güvendiği ama hatalı çalışan hesap dosyası, kuralları sistem tarafından zorunlu kılınan bir ödeme planı motoruna dönüşüyor; talep, sözleşme, senet ve tahsilat ilk kez aynı kayıt üzerinde birleşiyor.",
+      "Satış ekibinin güvendiği ama hatalı çalışan hesap dosyası, kuralları sistem tarafından zorunlu kılınan bir ödeme planı motoruna dönüştü; talep, sözleşme, senet ve tahsilat aynı kayıt üzerinde birleşti. Sistem canlıda çalışıyor ve yeni başlıklarla geliştirilmeye devam ediyor.",
+  },
+  {
+    slug: "dia-b2b-b2c-ticaret-motoru",
+    short: "B2B + B2C E-ticaret",
+    title:
+      "İthalatçı ve dağıtıcı firma için DIA ERP entegre B2B + B2C ticaret motoru",
+    tag: "Müşteri projesi · DIA ERP · B2B + B2C e-ticaret",
+    summary:
+      "Bayi ağıyla çalışan bir ithalatçı ve dağıtıcı firma için hazır e-ticaret paketi yerine sıfırdan yazılan ticaret motoru: DIA ERP web servisinden senkronlanan stok ve fiyat, müşteri fiyat grubuna göre bayi fiyatı, siteden siparişe ek online iskonto, kanal bazlı kampanya ve her siparişin kaynağını gösteren ölçümleme.",
+    intro:
+      "Ürünlerini ithal edip hem bayilere (B2B) hem son tüketiciye (B2C) satan firmalarda ticaretin kuralı zaten ERP'nin içindedir: müşteri fiyat grubu, marka bazlı iskonto, döviz alanları ve ürün hattı ayrımı. Sorun, bu kuralın web tarafına doğru taşınamamasıdır. ERP'nin hazır web modülü kampanya kurgusunu ve panelden ürün sıralamasını karşılamıyordu; hazır bir e-ticaret paketi ise firmanın kendi iskonto mantığını paketin şablonuna sığdırmayı dayatır. Bu projede firmaya ait ticaret motorunu Next.js ile sıfırdan yazıyoruz ve kaynak kodu firmaya devrediyoruz. Sistem iki uygulamadan oluşuyor: ERP'den stok, cari, ürün ve fiyat verisi çeken, ürünü zenginleştiren ve kampanyayı yöneten yönetim paneli ile bayi ve son tüketici kanallarını birlikte taşıyan mağaza. AfnCrm'de yıllardır çalıştırdığımız yapı taşları — ERP verisini kaynak kabul etme, rol bazlı yetkilendirme, otomatik e-posta ve denetim izi — DIA tarafına uyarlanıyor.",
+    highlights: [
+      "İki uygulama, paylaşılan çekirdek: Yönetim paneli ve mağaza ayrı uygulamalar olarak kurulur; ERP bağlantısı, veritabanı ve fiyat motoru ikisinin paylaştığı ortak paketlerde durur. Panelde 'yayınla' denince ürün mağazada görünür — bu bir veritabanı işareti ve sayfa yenileme (revalidate) ile olur, yeniden dağıtım (deploy) gerekmez.",
+      "DIA ERP entegrasyonu (JSON REST web servisi): Stok, cari, ürün ve fiyat verisi DIA'nın JSON REST web servisi üzerinden alınır. Web servis çağrıları kontörle ücretlendirildiği için her sayfa görüntülemesinde ERP'ye gidilmez; veri düzenli aralıklarla senkronlanıp veritabanında önbelleklenir, mağaza kendi veritabanından okur.",
+      "Fiyat motoru — müşteri fiyat grubu, marka iskontosu ve döviz: Fiyat mağazada elle tutulan ikinci bir tabloda değil, ERP fiyat kartındaki müşteri fiyat grubu, marka bazlı iskonto ve döviz alanlarından hesaplanır. Bayi oturum açtığında kendi grup fiyatını, son tüketici perakende fiyatını görür; fiyatın nasıl oluştuğu tek motorda toplanır.",
+      "Siteden siparişe ek online iskonto: Bayi siparişini siteden verdiğinde, ERP'deki grup iskontosunun üzerine kanal teşviki olarak ek bir online iskonto uygulanır. Oran panelden tanımlanır, kural fiyat motorunun içinde çalışır; böylece dijital kanala geçiş bayi için somut bir kazanca bağlanır.",
+      "Kanal bazlı kampanya yönetimi: Bayi kanalı ve son tüketici kanalı için ayrı kampanyalar tanımlanır; aynı ürün iki kanalda farklı kampanyaya girebilir. Kampanya süresi, hedef kanal, marka/koleksiyon kapsamı ve kampanyanın grup iskontosuyla nasıl birleşeceği kural olarak tanımlıdır — üst üste binen indirimlerin sonucu rastlantıya bırakılmaz.",
+      "Üç ürün hattı tek katalogda: Stoklu ithal ürün, yerli ürün ve proje ürünü ERP'nin özel kod alanıyla ayrılır. Hatta göre stok davranışı, teslim süresi ve satın alma çağrısı değişir; proje ürünü sepete değil teklif talebine gider ve talep satış ekibine düşer.",
+      "Ürün zenginleştirme ve sıralama paneli: ERP'den gelen yalın ürün kartı (kod, ad, birim) mağazaya olduğu gibi çıkmaz; görsel, koleksiyon bilgisi, filtre nitelikleri ve açıklama panelde eklenir. Kategori içi sıralama elle belirlenir, hangi ürünün vitrinde önde duracağına ekip karar verir. Ürün açıklaması taslağını yapay zeka ürün kartından hazırlayabilir, yayına insan onayıyla çıkar.",
+      "Kurumsal vitrin ve showroom: Markaları, koleksiyonları ve showroomu video ile anlatan kurumsal yüz sistemin parçasıdır. Vitrin ERP stok kartına bağımlı değildir; ERP'de tanımlı olmayan katalog ürünleri de marka ve koleksiyon anlatısı içinde gösterilebilir, ilgilenen ziyaretçi teklif talebine yönlendirilir.",
+      "Sosyal medya paylaşım otomasyonu: Yeni ürün, yeni koleksiyon veya yeni ithalat yayına alındığında paylaşım kartı ve metin taslağı hazırlanır; metni yapay zeka ürün verisinden üretir, yayımlanmadan önce insan onayından geçer. Onaysız hiçbir paylaşım yayına çıkmaz.",
+      "Ölçümleme — her siparişin ve teklif talebinin kaynağı: Meta reklamlarından, Google reklamlarından ve e-posta kampanyalarından gelen ziyaretçinin kaynak bilgisi ilk temasta yakalanır, oturum boyunca taşınır ve siparişin/teklif talebinin üzerine yazılır. Rapor ekranı hangi kanalın kaç sipariş ve ne ciro getirdiğini kanal, kampanya ve ürün kırılımında gösterir.",
+      "Taşınabilirlik ve KVKK: Sistem bulut sağlayıcısına özel servislere bağlanmaz; standart PostgreSQL ve S3 uyumlu dosya deposu kullanılır. Demo bulutta çalışır; üretim kurulumu firmanın kendi sunucusuna taşınabilecek şekilde yapılır; kaynak kod ve veri firmanın denetiminde kalır.",
+    ],
+    outcome:
+      "Bayi ve son tüketici kanalı aynı ürün havuzunun üzerinde kendi fiyat ve kampanya kurallarıyla ayrışıyor; mağaza tarafında elle tutulan ikinci bir fiyat tablosu tutulmuyor, fiyat ERP verisinden hesaplanan tek motorun çıktısı oluyor. Her siparişin ve her teklif talebinin hangi reklamdan veya e-posta kampanyasından geldiği ölçülebilir hale geliyor.",
   },
   {
     slug: "shamashai",

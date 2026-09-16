@@ -261,7 +261,7 @@ export default function HomePage() {
             href="/otomasyon-senaryolari/"
             className="inline-flex items-center gap-2 text-sm font-semibold text-ops-mint hover:text-ops-light"
           >
-            On bir senaryonun tamamını inceleyin
+            On dört senaryonun tamamını inceleyin
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

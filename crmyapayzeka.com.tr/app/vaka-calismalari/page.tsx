@@ -11,9 +11,9 @@ import { caseStudies } from "@/lib/case-studies";
 import { NAP, PARENT_SITE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Vaka Çalışmaları | AfnCrm, Üretici Operasyon Platformu, İnşaat Satış Sistemi",
+  title: "Vaka Çalışmaları | AfnCrm, ERP Entegre Üretim, İnşaat ve E-ticaret",
   description:
-    "Projelerimiz: Wolvox ERP üzerine kurulan AfnCrm, üretici firma için Netsis entegre operasyon platformu (stok, üretim, konteyner, nakit takvimi), inşaat firması için satış, ödeme planı ve senet/sözleşme sistemi, ShamashAi BT izleme platformu ve AfnRiskScan risk tarama servisi.",
+    "Projelerimiz: Wolvox ERP üzerine kurulan AfnCrm, üretici firma için Netsis entegre operasyon platformu (stok, üretim, konteyner, nakit takvimi), inşaat firması için satış, ödeme planı ve senet/sözleşme sistemi, ithalatçı ve dağıtıcı firma için DIA ERP entegre B2B + B2C ticaret motoru, ShamashAi BT izleme platformu ve AfnRiskScan risk tarama servisi.",
   alternates: {
     canonical: `${SITE_URL}/vaka-calismalari/`,
   },
@@ -68,9 +68,12 @@ export default function VakaCalismalariPage() {
           <h1 className="text-4xl font-extrabold">Vaka Çalışmaları</h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-300">
             AfnCrm, ShamashAi ve AfnRiskScan'i kendi ihtiyacımız için geliştirdik
-            ve her gün kullanıyoruz. Üretici operasyon platformu ve inşaat satış
-            sistemi ise müşterilerimiz için aynı yapı taşları üzerine kurduğumuz
-            projeler. Müşteri projelerinde firma adı paylaşılmaz.
+            ve her gün kullanıyoruz. Üretici operasyon platformu, inşaat satış
+            sistemi ve B2B + B2C ticaret motoru ise müşterilerimiz için aynı yapı
+            taşları üzerine yürüttüğümüz projeler. Bu projeler tek seferlik teslim
+            değil; canlıya alındıktan sonra yıllar boyunca birlikte geliştirilir ve her
+            biri müşterinin kendi sunucusunda çalışır.
+            Müşteri projelerinde firma adı paylaşılmaz.
           </p>
           <nav aria-label="Vaka listesi" className="mt-8 flex flex-wrap justify-center gap-3">
             {caseStudies.map((item) => (

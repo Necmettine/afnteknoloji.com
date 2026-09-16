@@ -44,3 +44,17 @@ debug_out.txt
 publish_log.txt
 
 .vercel
+
+# --- Musteri ve sirket belgeleri: bu depo GitHub'a baglidir, asla yayinlanmamali ---
+Interni-Teklif/
+Cisco-Basvuru/
+Banka-SanalPOS/
+Teknopark-Basvuru/
+Teknopark-Icerik/
+TSE-HYB/
+finans/
+gorusme-kayitlari/
+Pazarlama Satıs/
+_wf_*/
+tmp/
+output/

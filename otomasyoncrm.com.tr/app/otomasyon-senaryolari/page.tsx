@@ -7,10 +7,13 @@ import {
   CalendarClock,
   FileText,
   Landmark,
-  Target,
+  Megaphone,
+  Percent,
   Phone,
   RefreshCw,
   Repeat,
+  Route,
+  Target,
   UserPlus,
   Wallet,
 } from "lucide-react";
@@ -19,7 +22,7 @@ import { NAP, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Otomasyon Senaryoları | Satış Süreci Otomasyonu — Otomasyon CRM",
   description:
-    "Potansiyel müşteri kaydından tahsilat hatırlatmasına kadar CRM içinde kurduğumuz somut otomasyon senaryoları: teklif gönderimi, takip zinciri, görev atama, ERP senkronu, konut satışında ödeme planı ve senet üretimi, çek-senet nakit takvimi, plasiyer hedef takibi ve otomatik raporlama.",
+    "Müşteri kaydından tahsilata kadar CRM içinde kurduğumuz otomasyon senaryoları: teklif ve takip zinciri, görev atama, ERP senkronu, bayi fiyatlaması ve reklam kaynağı ölçümü.",
   alternates: {
     canonical: `${SITE_URL}/otomasyon-senaryolari/`,
   },
@@ -122,7 +125,7 @@ const scenarios = [
       "Onaylanan plandan satış vaadi sözleşmesi, ön bilgilendirme formu, senetler ve senet bordrosu PDF olarak üretilir",
       "Sözleşme imzalanınca plan dondurulur, senet vadeleri tahsilat takibine aktarılır",
     ],
-    gain: "Satış ekibinin makrolu Excel dosyasıyla yürüttüğü hesap sisteme taşınır: senet sayısı vadeye, toplam satış tutarına kilitlenir; talep, sözleşme ve tahsilat aynı müşteri kaydında birleşir. Bu senaryo bir inşaat firması için kuruluyor.",
+    gain: "Satış ekibinin makrolu Excel dosyasıyla yürüttüğü hesap sisteme taşınır: senet sayısı vadeye, toplam satış tutarına kilitlenir; talep, sözleşme ve tahsilat aynı müşteri kaydında birleşir. Bu senaryo bir inşaat firması için kurulan sistemde canlı çalışıyor.",
   },
   {
     icon: Landmark,
@@ -147,6 +150,48 @@ const scenarios = [
       "Plasiyer masrafları aynı tabloya eklenir, hedefin gerisinde kalanlar işaretlenir",
     ],
     gain: "Hedef ve prim hesabı ay sonunda Excel'de değil gün içinde canlı veriyle yapılır; plasiyer kendi durumunu, yönetim tüm ekibi aynı rakamla görür.",
+  },
+  {
+    icon: Percent,
+    title: "Bayi siparişinde fiyat grubu, marka iskontosu ve kanal kampanyası",
+    trigger: "Bayinin siteden sepeti onaylaması",
+    steps: [
+      "Bayinin ERP'deki müşteri fiyat grubu ve marka bazlı iskonto şartları kayıttan okunur",
+      "Fiyat ve stok verisi gün içinde senkronlanıp önbelleğe alındığı için satır fiyatı sipariş anında ERP'ye gidilmeden hesaplanır",
+      "Ürünün döviz cinsi ve güncel kur satır fiyatına uygulanır",
+      "Bayi kanalına tanımlı kampanya uygulanır; son tüketici kanalının kampanyaları bu hesaba karışmaz",
+      "Siparişin siteden gelmesi durumunda grup iskontosunun üzerine ek online iskonto eklenir",
+      "Onaylanan sipariş yönetim panelinde sipariş kaydına dönüşür, satış ekibinin listesine düşer",
+    ],
+    gain: "Bayi hangi fiyatı neden gördüğünü satır satır izleyebiliyor; fiyat grubu, marka iskontosu ve kanal kampanyası elle hesaplanmıyor. Bu akış bayi ağıyla çalışan bir ithalatçı ve dağıtıcı firma için kuruluyor.",
+  },
+  {
+    icon: Route,
+    title: "Sipariş ve teklif talebinin reklam kaynağına bağlanması",
+    trigger: "Reklam, e-posta kampanyası veya organik aramadan gelen ziyaret ve ardından oluşan sipariş ya da teklif talebi",
+    steps: [
+      "Ziyaretin geldiği kanal ve kampanya etiketi oturuma yazılır, sonraki sayfalarda korunur",
+      "Sipariş veya teklif talebi oluştuğunda bu etiket CRM kaydına kaynak olarak işlenir",
+      "Teklif talebi ilgili temsilciye atanır; kaynak bilgisi fırsat kartının üstünde görünür",
+      "Fırsat kazanıldığında ciro geldiği kanala geri yazılır, kanal bazlı dönüşüm hesaplanır",
+      "Bayi kanalı ile son tüketici kanalı ayrı ayrı toplanır, tek tabloda karşılaştırılır",
+      "Kanal ve kampanya kırılımlı dönüşüm raporu belirlenen gün yöneticiye e-postayla gider",
+    ],
+    gain: "'Hangi reklam iş getiriyor' sorusu tahminle değil siparişin kendi kaydıyla yanıtlanıyor; sosyal medya reklamı, arama reklamı ve mailing aynı ölçüyle karşılaştırılıyor. Bütçenin hangi kanala gittiği ile oradan dönen ciro aynı ekranda görülür.",
+  },
+  {
+    icon: Megaphone,
+    title: "Yeni ürün ve koleksiyon duyurusunun kanallara dağıtımı",
+    trigger: "Yönetim panelinde yeni ürünün, koleksiyonun veya gelen ithalat partisinin yayına alınması",
+    steps: [
+      "Panelde yayına alınan ürün mağazada görünür; yayınlama bir veritabanı işareti ve sayfanın yeniden üretilmesiyle olur, sitenin yeniden yayına alınması gerekmez",
+      "ERP'den gelen yalın ürün kartından ürün açıklaması ve paylaşım metni taslağı yapay zeka ile hazırlanır",
+      "Taslak, görselleriyle birlikte pazarlama sorumlusunun onayına düşer; yayın kararı ve son metin insanda kalır",
+      "Onaylanan duyuru sosyal medya kanallarına dağıtılır, bağlantılar kaynak etiketiyle üretilir",
+      "Aynı duyurunun e-posta kampanyasında kullanılan bağlantıları da aynı etiketi taşır; gelen sipariş ve teklif talepleri bu kampanyaya bağlanır",
+      "Hangi koleksiyonun hangi kanaldan ilgi gördüğü aynı dönüşüm raporunda izlenir",
+    ],
+    gain: "Yeni gelen ürünün duyurusu haftalar sonra değil yayına alındığı gün çıkıyor; metni yapay zeka taslaklıyor, onayı ve sorumluluğu insan veriyor. Duyurunun getirdiği sipariş ölçülebildiği için hangi koleksiyonun ilgi gördüğü tahmin edilmiyor.",
   },
   {
     icon: Phone,

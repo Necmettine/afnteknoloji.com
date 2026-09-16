@@ -21,7 +21,7 @@ import { CONTACT_URL, NAP, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Yapay Zeka ile CRM ve İş Akışı Otomasyonu | CRM Yapay Zeka",
   description:
-    "ERP verinizin üzerinde çalışan yapay zeka destekli CRM, Wolvox ve Netsis entegrasyonu, iş akışı ve teklif otomasyonu. Kendi ürünlerini yapay zekayla geliştiren AFN Teknoloji yazılım ekibi.",
+    "ERP verinizin üzerinde çalışan yapay zeka destekli CRM, Wolvox, Netsis ve DIA ERP entegrasyonu, iş akışı ve teklif otomasyonu. Kendi ürünlerini yapay zekayla geliştiren AFN Teknoloji yazılım ekibi.",
   alternates: {
     canonical: `${SITE_URL}/`,
   },
