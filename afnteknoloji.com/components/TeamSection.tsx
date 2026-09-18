@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Award, Users, CheckCircle } from "lucide-react";
 
@@ -90,7 +90,7 @@ export default function TeamSection() {
                 {[
                   "Microsoft, Huawei, VMware, Fortinet teknolojileriyle çalışma",
                   "Sürekli eğitim ve sertifikasyon desteği",
-                  "Maltepe & Beylikdüzü ofisleri",
+                  "Maltepe, Beylikdüzü & Malkara ofisleri",
                   "Gerçek kurumsal proje deneyimi",
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-2">

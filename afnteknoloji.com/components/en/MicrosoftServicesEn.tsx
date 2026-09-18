@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 const MsIcons: Record<string, React.FC<{ size?: number }>> = {
   Teams: ({ size = 40 }) => (

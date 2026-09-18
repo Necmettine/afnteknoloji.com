@@ -80,8 +80,9 @@ function buildPost(body: Record<string, string>, publishDate?: Date) {
 }
 
 function checkAuth(req: NextRequest): boolean {
-  if (!process.env.BLOG_API_KEY) return false;
-  return req.headers.get("x-api-key") === process.env.BLOG_API_KEY;
+  const validKey = process.env.BLOG_API_KEY || process.env.ADMIN_KEY;
+  if (!validKey) return false;
+  return req.headers.get("x-api-key") === validKey;
 }
 
 // GET — yayınlanan + planlanmış yazıları döner
@@ -119,7 +120,7 @@ export async function DELETE(req: NextRequest) {
 // POST — hemen yayınla veya planla (publishAt varsa)
 export async function POST(req: NextRequest) {
   try {
-    if (!process.env.BLOG_API_KEY) {
+    if (!(process.env.BLOG_API_KEY || process.env.ADMIN_KEY)) {
       return NextResponse.json({ error: "BLOG_API_KEY tanımlı değil" }, { status: 503 });
     }
     if (!checkAuth(req)) {
@@ -163,3 +164,4 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Sunucu hatası", detail: String(err) }, { status: 500 });
   }
 }
+

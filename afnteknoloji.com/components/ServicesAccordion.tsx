@@ -1,33 +1,39 @@
-const items = [
+﻿const items = [
   {
     title: "Sistem Danışmanlığı",
-    content: "Kurumların rekabet gücü, teknolojiyi iş süreçlerinde etkin kullanmasıyla orantılıdır. Güçlü bir yapı için doğru sistem mimarisi, planlama ve uygulama desteği sağlıyoruz.",
+    content:
+      "Kurumların rekabet gücü, teknolojiyi iş süreçlerinde etkin kullanmasıyla doğrudan ilişkilidir. Güçlü bir yapı için doğru sistem mimarisi, planlama ve uygulama desteği sağlıyoruz.",
   },
   {
-    title: "BT Güvenlik Sistemleri Bakım & Destek",
-    content: "BT Güvenlik Ürünleri ve Sistemleri Bakım/Destek hizmetimizle müşterilerin BT sistemlerinin sürekliliğini, veri bütünlüğünü ve güvenliğini koruyoruz.",
+    title: "BT Güvenlik Sistemleri Bakım ve Destek",
+    content:
+      "BT güvenlik ürünleri ve sistemleri bakım ve destek hizmetimizle müşterilerimizin BT sistemlerinin sürekliliğini, veri bütünlüğünü ve güvenliğini koruyoruz.",
   },
   {
-    title: "PC-Sunucu Bakım & Destek",
-    content: "PC, Server ve çevre birimleri bakım/destek hizmetiyle müşterilerin BT altyapısında kesintisiz operasyon sağlıyoruz. Saha ve uzaktan destek seçenekleri mevcuttur.",
+    title: "PC ve Sunucu Bakım ve Destek",
+    content:
+      "PC, sunucu ve çevre birimleri bakım ve destek hizmetiyle müşterilerimizin BT altyapısında kesintisiz operasyon sağlıyoruz. Saha ve uzaktan destek seçenekleri mevcuttur.",
   },
   {
     title: "Yardım Masası",
-    content: "Çağrı bazlı yürütülen tüm BT operasyonlarına ilişkin çağrı alma, yönlendirme, takip ve çözüm süreçlerini 7/24 profesyonel ekibimizle yönetiyoruz.",
+    content:
+      "Çağrı bazlı yürütülen tüm BT operasyonlarına ilişkin çağrı alma, yönlendirme, takip ve çözüm süreçlerini 7/24 profesyonel ekibimizle yönetiyoruz.",
   },
   {
     title: "Ağ ve Güvenlik Danışmanlığı",
-    content: "Sürekli gelişen ağ teknolojileri için mimari tasarım, güvenlik duvarı yapılandırması, VPN kurulumu ve ağ optimizasyon hizmetleri sunuyoruz.",
+    content:
+      "Sürekli gelişen ağ teknolojileri için mimari tasarım, güvenlik duvarı yapılandırması, VPN kurulumu ve ağ optimizasyon hizmetleri sunuyoruz.",
   },
   {
-    title: "Yedekleme & Felaket Kurtarma",
-    content: "Veeam, Huawei ve bulut tabanlı çözümlerle 3-2-1 yedekleme stratejisi uygulayarak iş sürekliliğini ve veri güvenliğini en üst düzeyde sağlıyoruz.",
+    title: "Yedekleme ve Felaket Kurtarma",
+    content:
+      "Veeam, Huawei ve bulut tabanlı çözümlerle 3-2-1 yedekleme stratejisi uygulayarak iş sürekliliğini ve veri güvenliğini en üst düzeyde sağlıyoruz.",
   },
 ];
 
 export default function ServicesAccordion() {
   return (
-    <section id="hizmetler" className="py-24 bg-[#0A0E1A]">
+    <section id="hizmetler" className="bg-[#0A0E1A] py-24">
       <style>{`
         details.acc-item { border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); margin-bottom: 10px; }
         details.acc-item summary { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; cursor: pointer; color: #fff; font-weight: 600; font-size: 15px; list-style: none; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -39,23 +45,21 @@ export default function ServicesAccordion() {
         details.acc-item .acc-body { padding: 16px 20px; color: #9ca3af; font-size: 14px; line-height: 1.7; }
       `}</style>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Üst — tam genişlik başlık */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10">
-          <span className="text-[#F5A623] text-sm font-semibold tracking-widest uppercase">Neler Yapıyoruz?</span>
-          <div className="mt-4 grid lg:grid-cols-2 gap-8 items-end">
-            <h2 className="text-4xl xl:text-5xl font-extrabold leading-tight">
+          <span className="text-sm font-semibold uppercase tracking-widest text-[#F5A623]">Neler Yapıyoruz?</span>
+          <div className="mt-4 grid items-end gap-8 lg:grid-cols-2">
+            <h2 className="text-4xl font-extrabold leading-tight xl:text-5xl">
               Destek ve <span className="text-gradient">Hizmetlerimiz</span>
             </h2>
-            <p className="text-gray-400 leading-relaxed">
-              Kurumsal BT altyapınızı güçlendirmek ve dijital dönüşüm yolculuğunuzda yanınızda olmak için kapsamlı hizmetler sunuyoruz.
+            <p className="leading-relaxed text-gray-400">
+              Kurumsal BT altyapınızı güçlendirmek ve dijital dönüşüm yolculuğunuzda yanınızda olmak için kapsamlı
+              hizmetler sunuyoruz.
             </p>
           </div>
         </div>
 
-        {/* Accordion'lar — 2 kolon */}
-        <div className="grid sm:grid-cols-2 gap-x-6">
+        <div className="grid gap-x-6 sm:grid-cols-2">
           <div>
             {items.slice(0, Math.ceil(items.length / 2)).map((item, i) => (
               <details key={i} className="acc-item" open={i === 0 || undefined}>
@@ -87,7 +91,6 @@ export default function ServicesAccordion() {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

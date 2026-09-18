@@ -7,6 +7,13 @@ async function getList(): Promise<string[]> {
   return (await kvGet<string[]>(KEY)) ?? [];
 }
 
+function isValidEmail(value?: string | null) {
+  if (!value) return false;
+  const email = value.trim().toLowerCase();
+  if (email.includes("{") || email.includes("}") || email.includes("contactemail")) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
 // POST /api/mailing-unsubscribe  { email }  → aboneliği iptal et
 // GET  /api/mailing-unsubscribe?email=...   → kontrol et
 // GET  /api/mailing-unsubscribe?action=list&key=... → tüm liste (admin)
@@ -17,6 +24,10 @@ export async function POST(req: NextRequest) {
     if (!email) return NextResponse.json({ error: "E-posta gerekli." }, { status: 400 });
 
     const normalized = email.trim().toLowerCase();
+    if (!isValidEmail(normalized)) {
+      return NextResponse.json({ error: "Geçerli bir e-posta adresi bulunamadı." }, { status: 400 });
+    }
+
     const list = await getList();
 
     if (!list.includes(normalized)) {
@@ -43,9 +54,25 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ success: true, list, total: list.length });
   }
 
+  // Admin: listeden çıkar (yeniden abone et) — action=remove&email=...&key=...
+  if (action === "remove") {
+    const key = searchParams.get("key");
+    const adminKey = process.env.BLOG_API_KEY ?? "afn2024";
+    if (key !== adminKey) return NextResponse.json({ error: "Yetkisiz." }, { status: 401 });
+    const target = searchParams.get("email")?.trim().toLowerCase();
+    if (!target) return NextResponse.json({ error: "E-posta gerekli." }, { status: 400 });
+    const list = await getList();
+    const next = list.filter((e) => (e ?? "").trim().toLowerCase() !== target);
+    await kvSet(KEY, next);
+    return NextResponse.json({ success: true, removed: list.length - next.length, total: next.length });
+  }
+
   // Tek email kontrol
   const email = searchParams.get("email")?.trim().toLowerCase();
   if (!email) return NextResponse.json({ error: "E-posta gerekli." }, { status: 400 });
+  if (!isValidEmail(email)) {
+    return NextResponse.json({ error: "Geçerli bir e-posta adresi bulunamadı." }, { status: 400 });
+  }
 
   const list = await getList();
   return NextResponse.json({ success: true, email, unsubscribed: list.includes(email) });

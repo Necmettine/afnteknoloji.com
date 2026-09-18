@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnglishContactForm from "@/components/EnglishContactForm";
 import { MapPin, Phone, Mail } from "lucide-react";
@@ -9,12 +9,17 @@ const contacts = [
   {
     icon: MapPin,
     title: "Head Office",
-    lines: ["Zumrut Evler Mah. Hanimeli Cad.", "Tuna Is Merkezi No:13 K:3 D:6", "Maltepe / Istanbul 34852"],
+    lines: ["Zumrutevler Mah. Hanimeli Cad.", "Tuna Is Merkezi No:13 K:3 D:6", "Maltepe / Istanbul 34852"],
   },
   {
     icon: MapPin,
     title: "Branch Office",
     lines: ["Kavakli Mahallesi / Istanbul Caddesi", "No: 21 Beylikduzu / Istanbul"],
+  },
+  {
+    icon: MapPin,
+    title: "3rd Branch",
+    lines: ["Malkara / Tekirdağ"],
   },
   {
     icon: Phone,

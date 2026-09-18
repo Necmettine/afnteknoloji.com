@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ArrowRight, CheckCircle2, LucideIcon } from "lucide-react";
 
@@ -36,9 +36,7 @@ export default function ServiceLanding({
           <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
             <div>
               <p className="section-eyebrow">{eyebrow}</p>
-              <h1 className="font-display mt-4 text-5xl font-black tracking-[-0.05em] text-white md:text-6xl">
-                {title}
-              </h1>
+              <h1 className="font-display mt-4 text-5xl font-black tracking-[-0.05em] text-white md:text-6xl">{title}</h1>
               <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--soft)]">{description}</p>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -53,7 +51,7 @@ export default function ServiceLanding({
                   href="/hizmetlerimiz"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/12 bg-white/5 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
                 >
-                  Tum Hizmetler
+                  Tüm Hizmetler
                 </a>
               </div>
             </div>
@@ -76,10 +74,7 @@ export default function ServiceLanding({
 
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {sections.map((section) => (
-              <article
-                key={section.title}
-                className="rounded-[30px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02))] p-6"
-              >
+              <article key={section.title} className="rounded-[30px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02))] p-6">
                 <h2 className="text-2xl font-bold text-white">{section.title}</h2>
                 <p className="mt-4 text-sm leading-7 text-[var(--muted)]">{section.text}</p>
               </article>
@@ -88,18 +83,16 @@ export default function ServiceLanding({
 
           <div className="mt-16 rounded-[36px] border border-white/10 bg-white/[0.03] p-6 lg:p-8">
             <div className="max-w-3xl">
-              <p className="section-eyebrow">Calisma sureci</p>
+              <p className="section-eyebrow">Çalışma süreci</p>
               <h2 className="font-display mt-4 text-4xl font-black tracking-[-0.04em] text-white md:text-5xl">
-                Sureci karistirmadan, net adimlarla ilerliyoruz.
+                Süreci karıştırmadan, net adımlarla ilerliyoruz.
               </h2>
             </div>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
               {process.map((item, index) => (
                 <article key={item} className="rounded-[28px] border border-white/10 bg-black/20 p-6">
-                  <p className="font-display text-4xl font-black text-[var(--accent)]">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
+                  <p className="font-display text-4xl font-black text-[var(--accent)]">{String(index + 1).padStart(2, "0")}</p>
                   <p className="mt-4 text-sm leading-7 text-[var(--soft)]">{item}</p>
                 </article>
               ))}
@@ -109,12 +102,12 @@ export default function ServiceLanding({
           <div className="mt-16 overflow-hidden rounded-[40px] border border-white/10 bg-[linear-gradient(135deg,#ff6a3d_0%,#ff9b54_55%,#ffd35c_100%)] px-6 py-12 text-black sm:px-10 lg:px-14 lg:py-16">
             <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.24em] text-black/60">Hazirsaniz baslayalim</p>
+                <p className="text-sm font-bold uppercase tracking-[0.24em] text-black/60">Hazırsanız başlayalım</p>
                 <h2 className="font-display mt-4 max-w-3xl text-4xl font-black leading-tight tracking-[-0.04em] sm:text-5xl">
-                  Bu hizmet sizin markaniza nasil uyarlanir, birlikte netlestirelim.
+                  Bu hizmet sizin markanıza nasıl uyarlanır, birlikte netleştirelim.
                 </h2>
                 <p className="mt-4 max-w-2xl text-base leading-8 text-black/75">
-                  Ihtiyacinizi dinleyip size uygun yapiyi, teslim mantigini ve yol haritasini birlikte cikarabiliriz.
+                  İhtiyacınızı dinleyip size uygun yapıyı, teslim mantığını ve yol haritasını birlikte çıkarabiliriz.
                 </p>
               </div>
 
@@ -122,7 +115,7 @@ export default function ServiceLanding({
                 href="/iletisim"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-black px-7 py-4 text-sm font-bold text-white transition hover:translate-y-[-1px]"
               >
-                Iletisime Gec
+                İletişime Geç
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>

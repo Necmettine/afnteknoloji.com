@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { kvGet, kvSet } from "@/lib/redis";
 
 const SUBSCRIBERS_KEY = "newsletter:subscribers";
@@ -114,10 +114,25 @@ export async function POST(req: NextRequest) {
 }
 
 // GET /api/newsletter?action=check&email=...
+// GET /api/newsletter?action=list&key=...  (admin)
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
-  const email = searchParams.get("email")?.trim().toLowerCase();
+  const action = searchParams.get("action") ?? "check";
 
+  // Admin: list all subscribers
+  if (action === "list") {
+    const key = searchParams.get("key");
+    const adminKey = process.env.BLOG_API_KEY ?? process.env.ADMIN_KEY ?? "afn2024";
+    if (key !== adminKey) {
+      return NextResponse.json({ success: false, error: "Yetkisiz erişim." }, { status: 401 });
+    }
+    const subscribers = await getSubscribers();
+    const unsubscribed = await getUnsubscribed();
+    return NextResponse.json({ success: true, subscribers, unsubscribed, total: subscribers.length });
+  }
+
+  // Default: check single email
+  const email = searchParams.get("email")?.trim().toLowerCase();
   if (!email) {
     return NextResponse.json({ success: false, error: "E-posta gerekli." }, { status: 400 });
   }

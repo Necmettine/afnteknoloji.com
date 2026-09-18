@@ -1,4 +1,4 @@
-import { BadgeCheck, ClipboardCheck, Headset, ShieldCheck } from "lucide-react";
+﻿import { BadgeCheck, ClipboardCheck, Headset, ShieldCheck } from "lucide-react";
 
 const pillars = [
   {
@@ -27,21 +27,17 @@ const proofPoints = [
   { value: "500+", label: "Kurumsal müşteri deneyimi" },
   { value: "2008", label: "BT danışmanlığı ve destek" },
   { value: "7/24", label: "Teknik destek ve talep yönetimi" },
-  { value: "2 Ofis", label: "Maltepe ve Beylikdüzü" },
+  { value: "3 Ofis", label: "Maltepe, Beylikdüzü ve Malkara" },
 ];
 
 export default function TrustSection() {
   return (
     <section className="bg-[#080C18] py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        {/* Üst — tam genişlik metin */}
         <div className="mb-12">
-          <span className="text-sm font-semibold uppercase tracking-widest text-[#F5A623]">
-            Neden AFN Teknoloji
-          </span>
-          <div className="mt-4 grid lg:grid-cols-2 gap-8 items-end">
-            <h2 className="text-4xl xl:text-5xl font-extrabold text-white leading-tight">
+          <span className="text-sm font-semibold uppercase tracking-widest text-[#F5A623]">Neden AFN Teknoloji</span>
+          <div className="mt-4 grid items-end gap-8 lg:grid-cols-2">
+            <h2 className="text-4xl font-extrabold leading-tight text-white xl:text-5xl">
               Proje teslimi ve operasyon sürekliliği için kurumsal BT ortağı
             </h2>
             <p className="text-base leading-relaxed text-gray-400">
@@ -51,27 +47,25 @@ export default function TrustSection() {
           </div>
         </div>
 
-        {/* Rakamlar — 4'lü yatay şerit */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+        <div className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-4">
           {proofPoints.map((item) => (
             <div
               key={item.label}
-              className="rounded-2xl border border-white/10 bg-white/5 px-5 py-5 text-center hover:border-[#F5A623]/30 transition-colors"
+              className="rounded-2xl border border-white/10 bg-white/5 px-5 py-5 text-center transition-colors hover:border-[#F5A623]/30"
             >
               <div className="text-3xl font-black text-[#F5A623]">{item.value}</div>
-              <div className="mt-1 text-xs text-gray-400 leading-snug">{item.label}</div>
+              <div className="mt-1 text-xs leading-snug text-gray-400">{item.label}</div>
             </div>
           ))}
         </div>
 
-        {/* Alt — 4 özellik kutusu 2x2 grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {pillars.map((pillar) => (
             <div
               key={pillar.title}
-              className="rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-[#F5A623]/30 flex gap-4"
+              className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-[#F5A623]/30"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5A623]/10 shrink-0">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F5A623]/10">
                 <pillar.icon className="h-6 w-6 text-[#F5A623]" />
               </div>
               <div>
@@ -81,7 +75,6 @@ export default function TrustSection() {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

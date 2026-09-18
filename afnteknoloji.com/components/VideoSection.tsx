@@ -1,4 +1,4 @@
-import YouTubeFacade from "./YouTubeFacade";
+﻿import YouTubeFacade from "./YouTubeFacade";
 
 export default function VideoSection() {
   return (
@@ -8,7 +8,7 @@ export default function VideoSection() {
           <span className="text-[#F5A623] text-sm font-semibold tracking-widest uppercase">Bizi Tanıyın</span>
           <h2 className="text-3xl font-extrabold mt-3">AFN Teknoloji Kurumsal Tanıtım</h2>
         </div>
-        <YouTubeFacade videoId="D7tVieqVmeg" title="AFN Teknoloji Tanıtım Videosu" />
+        <YouTubeFacade videoId="6WdrCLyeTMI" title="AFN Teknoloji Tanıtım Videosu" />
       </div>
     </section>
   );

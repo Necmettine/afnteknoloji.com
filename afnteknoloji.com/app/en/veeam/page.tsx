@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Shield, CheckCircle, Award, Server, Database, Cloud } from "lucide-react";
 

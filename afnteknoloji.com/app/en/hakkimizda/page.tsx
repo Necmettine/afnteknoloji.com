@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
 import { Shield, Users, Award, Clock } from "lucide-react";
@@ -52,7 +52,7 @@ export default function EnglishAbout() {
                 enterprise organizations.
               </p>
               <p className="text-gray-400 leading-relaxed">
-                From our offices in Maltepe and Beylikduzu, we serve Istanbul and all of Turkey. We provide 24/7 technical
+                From our offices in Maltepe, Beylikduzu and Malkara (Tekirdağ), we serve Istanbul, Thrace and all of Turkey. We provide 24/7 technical
                 support to more than 500 enterprise customers.
               </p>
             </div>

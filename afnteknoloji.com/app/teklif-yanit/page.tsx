@@ -1,5 +1,6 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PostActionPromos from "@/components/PostActionPromos";
 import {
   buildOfferResponseToken,
   OfferResponseStatus,
@@ -122,6 +123,10 @@ export default async function OfferResponsePage({
                 </a>{" "}
                 adresinden bizimle iletisime gecebilirsiniz.
               </p>
+              <PostActionPromos
+                title="AFN Teknoloji'nin diger uygulamalarini da denediniz mi?"
+                subtitle="Teklif sureci tamamlanirken AFN RiskScan ve ShamashAI cozumlerimizi de kisaca inceleyebilirsiniz."
+              />
             </div>
           </div>
         )}

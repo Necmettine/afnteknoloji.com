@@ -1,21 +1,23 @@
-"use client";
+﻿"use client";
 
 const logos = [
-  { name: "Fortinet",    src: "/logos/fortinet.svg",    bg: true  },
-  { name: "Huawei",      src: "/logos/huawei.svg",      bg: true  },
-  { name: "VMware",      src: "/logos/vmware.svg",      bg: true  },
-  { name: "Veeam",       src: "/logos/veeam.svg",       bg: true  },
-  { name: "Microsoft",   src: "https://cdn.simpleicons.org/microsoft/ffffff", bg: false },
-  { name: "Kaspersky",   src: "https://cdn.simpleicons.org/kaspersky/ffffff", bg: false },
-  { name: "Dell",        src: "https://cdn.simpleicons.org/dell/ffffff",       bg: false },
-  { name: "HP",          src: "https://cdn.simpleicons.org/hp/ffffff",         bg: false },
-  { name: "Lenovo",      src: "https://cdn.simpleicons.org/lenovo/ffffff",     bg: false },
-  { name: "Samsung",     src: "https://cdn.simpleicons.org/samsung/ffffff",    bg: false },
-  { name: "Sophos",      src: "https://cdn.simpleicons.org/sophos/ffffff",     bg: false },
-  { name: "Cisco",       src: "https://cdn.simpleicons.org/cisco/ffffff",      bg: false },
-  { name: "Seagate",     src: "https://cdn.simpleicons.org/seagate/ffffff",    bg: false },
-  { name: "Adobe",       src: "https://cdn.simpleicons.org/adobe/ffffff",      bg: false },
-  { name: "Apple",       src: "https://cdn.simpleicons.org/apple/ffffff",      bg: false },
+  { name: "Fortinet",   src: "/logos/fortinet.svg",    bg: true  },
+  { name: "Huawei",     src: "/logos/huawei.svg",      bg: true  },
+  { name: "VMware",     src: "/logos/vmware.svg",      bg: true  },
+  { name: "Veeam",      src: "/logos/veeam.svg",       bg: true  },
+  { name: "Microsoft",  src: "/logos/microsoft.svg",   bg: false },
+  { name: "Dell",       src: "https://cdn.simpleicons.org/dell/ffffff",       bg: false },
+  { name: "HPE",        src: "/logos/hpe.svg",          bg: false },
+  { name: "IBM",        src: "/logos/ibm.svg",          bg: false },
+  { name: "Lenovo",     src: "https://cdn.simpleicons.org/lenovo/ffffff",     bg: false },
+  { name: "Samsung",    src: "https://cdn.simpleicons.org/samsung/ffffff",    bg: false },
+  { name: "Sophos",     src: "/logos/sophos.svg",       bg: false },
+  { name: "Kaspersky",  src: "https://cdn.simpleicons.org/kaspersky/ffffff",  bg: false },
+  { name: "Zyxel",      src: "/logos/zyxel.svg",        bg: false },
+  { name: "Aruba",      src: "/logos/aruba.svg",        bg: false },
+  { name: "Adobe",      src: "/logos/adobe.svg",        bg: false },
+  { name: "Asus",       src: "/logos/asus.svg",         bg: false },
+  { name: "AutoCAD",    src: "/logos/autocad.svg",      bg: false },
 ];
 
 export default function LogoCarouselEn() {
@@ -40,7 +42,7 @@ export default function LogoCarouselEn() {
                   src={logo.src}
                   alt={logo.name}
                   loading="lazy"
-                  className={logo.bg ? "h-7 w-auto max-w-[90px] object-contain" : "h-6 w-auto max-w-[80px] object-contain opacity-50 group-hover:opacity-80 transition-opacity"}
+                  className={logo.bg ? "h-7 w-auto max-w-[90px] object-contain" : "h-6 w-auto max-w-[80px] object-contain opacity-60 group-hover:opacity-90 transition-opacity"}
                 />
               </div>
               <span className="text-[10px] font-medium text-gray-300 group-hover:text-white transition-colors">{logo.name}</span>

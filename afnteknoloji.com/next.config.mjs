@@ -10,9 +10,11 @@ const securityHeaders = [
       "frame-ancestors 'self'",
       "object-src 'none'",
       "base-uri 'self'",
-      // Müşteri formu public siteden doğrudan Akbank 3D Secure'a gönderilir.
-      // CRM, ödeme sonucunu yalnızca sunucudan sunucuya senkronize eder.
-      "form-action 'self' https://virtualpospaymentgateway.akbank.com",
+      // İki ödeme akışı vardır ve İKİSİ de form-action'da izinli olmalıdır:
+      // 1) Token'lı linkler: 'self' (/api/odeme-baslat) → Akbank 3D Secure.
+      // 2) /odeme genel formu: CRM /Ode/Olustur'a POST (kayıt orada açılır).
+      // CRM buradan çıkarılınca tarayıcı formu SESSİZCE engelliyor (banka denetimi buna takıldı).
+      "form-action 'self' https://virtualpospaymentgateway.akbank.com https://crm.afnteknoloji.com",
       "upgrade-insecure-requests",
     ].join("; "),
   },

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { Phone, X, MessageCircle, Send } from "lucide-react";

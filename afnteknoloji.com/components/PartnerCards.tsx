@@ -1,4 +1,5 @@
-"use client";
+﻿"use client";
+
 import Image from "next/image";
 
 const partners = [
@@ -42,27 +43,33 @@ const partners = [
 
 export default function PartnerCards() {
   return (
-    <section id="ortaklar" className="py-24 bg-[#080C18]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <span className="text-[#F5A623] text-sm font-semibold tracking-widest uppercase">Yetkili İş Ortaklarımız</span>
-          <h2 className="text-4xl font-extrabold mt-3 mb-4">Dünya Markalarının Güvenilir Ortağı</h2>
-          <p className="text-gray-400 max-w-xl mx-auto">Lider teknoloji markaları ile kurduğumuz stratejik ortaklıklar sayesinde en güncel ve güvenilir çözümleri sunuyoruz.</p>
+    <section id="ortaklar" className="bg-[#080C18] py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-16 text-center">
+          <span className="text-sm font-semibold uppercase tracking-widest text-[#F5A623]">Yetkili İş Ortaklarımız</span>
+          <h2 className="mt-3 mb-4 text-4xl font-extrabold">Dünya Markalarının Güvenilir Ortağı</h2>
+          <p className="mx-auto max-w-xl text-gray-400">
+            Lider teknoloji markaları ile kurduğumuz stratejik ortaklıklar sayesinde en güncel ve güvenilir çözümleri sunuyoruz.
+          </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {partners.map((p) => (
-            <a key={p.name} href={p.href}
-              className="relative group gradient-border rounded-2xl p-8 hover:border-[#F5A623]/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/50 overflow-hidden block">
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: `radial-gradient(circle at 50% 0%, ${p.color}10, transparent 70%)` }} />
+            <a
+              key={p.name}
+              href={p.href}
+              className="group gradient-border relative block overflow-hidden rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#F5A623]/50 hover:shadow-2xl hover:shadow-black/50"
+            >
+              <div
+                className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                style={{ background: `radial-gradient(circle at 50% 0%, ${p.color}10, transparent 70%)` }}
+              />
               <div className="relative">
-                {/* Logo image */}
-                <div className="h-16 mb-5 flex items-center">
-                  <div className="bg-white rounded-xl px-4 py-2 inline-flex items-center justify-center">
+                <div className="mb-5 flex h-16 items-center">
+                  <div className="inline-flex items-center justify-center rounded-xl bg-white px-4 py-2">
                     <Image
                       src={p.logo}
-                      alt={p.name + " logo"}
+                      alt={`${p.name} logo`}
                       width={160}
                       height={52}
                       className={`${p.logoClass} object-contain`}
@@ -70,11 +77,13 @@ export default function PartnerCards() {
                     />
                   </div>
                 </div>
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4"
-                  style={{ background: `${p.color}20`, color: p.color, border: `1px solid ${p.color}30` }}>
+                <span
+                  className="mb-4 inline-block rounded-full px-3 py-1 text-xs font-bold"
+                  style={{ background: `${p.color}20`, color: p.color, border: `1px solid ${p.color}30` }}
+                >
                   {p.badge}
                 </span>
-                <p className="text-gray-400 text-sm leading-relaxed">{p.desc}</p>
+                <p className="text-sm leading-relaxed text-gray-400">{p.desc}</p>
               </div>
             </a>
           ))}

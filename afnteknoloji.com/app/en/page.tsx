@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSectionEn from "@/components/en/HeroSectionEn";
 import PartnerCardsEn from "@/components/en/PartnerCardsEn";

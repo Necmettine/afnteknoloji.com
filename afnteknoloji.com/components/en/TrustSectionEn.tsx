@@ -1,4 +1,4 @@
-import { BadgeCheck, ClipboardCheck, Headset, ShieldCheck } from "lucide-react";
+﻿import { BadgeCheck, ClipboardCheck, Headset, ShieldCheck } from "lucide-react";
 
 const pillars = [
   {
@@ -27,7 +27,7 @@ const proofPoints = [
   "500+ enterprise customer experience",
   "IT consulting and support since 2008",
   "24/7 technical support and request management",
-  "Operations from Maltepe and Beylikduzu offices",
+  "Operations from Maltepe, Beylikduzu and Malkara offices",
 ];
 
 export default function TrustSectionEn() {

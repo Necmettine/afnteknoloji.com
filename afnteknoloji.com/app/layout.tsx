@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import AnalyticsManager from "@/components/AnalyticsManager";
 import CookieBanner from "@/components/CookieBanner";

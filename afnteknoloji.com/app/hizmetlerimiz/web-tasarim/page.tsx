@@ -1,4 +1,4 @@
-import { Globe, Layers3, MousePointerClick, Smartphone } from "lucide-react";
+﻿import { Globe, Layers3, MousePointerClick, Smartphone } from "lucide-react";
 import ServiceLanding from "@/components/ServiceLanding";
 
 export const metadata = {

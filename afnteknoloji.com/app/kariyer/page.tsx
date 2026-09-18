@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Header from "@/components/Header";
@@ -21,7 +21,7 @@ const positions = [
 const benefits = [
   "Microsoft, Huawei, VMware, Fortinet teknolojileriyle çalışma fırsatı",
   "Sürekli eğitim ve sertifikasyon desteği",
-  "Esnek çalışma modeli — Maltepe & Beylikdüzü ofisleri",
+  "Esnek çalışma modeli — Maltepe, Beylikdüzü & Malkara ofisleri",
   "500+ kurumsal müşteriye gerçek proje deneyimi",
   "Güçlü ve uzman bir ekiple çalışma ortamı",
   "Kariyer gelişimi ve mentor desteği",
@@ -29,7 +29,8 @@ const benefits = [
 
 export default function KariyerPage() {
   const [form, setForm] = useState({
-    name: "", email: "", phone: "", position: "", experience: "", linkedin: "", message: "",
+    name: "", email: "", phone: "", position: "", experience: "",
+    linkedin: "", salary: "", location: "", message: "",
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -44,7 +45,7 @@ export default function KariyerPage() {
       });
       if (res.ok) {
         setStatus("success");
-        setForm({ name: "", email: "", phone: "", position: "", experience: "", linkedin: "", message: "" });
+        setForm({ name: "", email: "", phone: "", position: "", experience: "", linkedin: "", salary: "", location: "", message: "" });
       } else {
         setStatus("error");
       }
@@ -210,6 +211,34 @@ export default function KariyerPage() {
                       placeholder="Örn: 3 yıl"
                       className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-[#F5A623]/50 transition-colors"
                     />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm text-gray-400 mb-1">İkamet İli *</label>
+                    <input
+                      required type="text" value={form.location}
+                      onChange={(e) => setForm({ ...form, location: e.target.value })}
+                      placeholder="Örn: İstanbul, Ankara"
+                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 text-sm focus:outline-none focus:border-[#F5A623]/50 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm text-gray-400 mb-1">Net Ücret Beklentisi *</label>
+                    <select
+                      required value={form.salary}
+                      onChange={(e) => setForm({ ...form, salary: e.target.value })}
+                      className="w-full px-4 py-3 bg-[#0d1221] border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-[#F5A623]/50 transition-colors"
+                    >
+                      <option value="" disabled className="bg-[#0d1221]">Seçiniz</option>
+                      <option value="20.000 – 30.000 TL" className="bg-[#0d1221]">20.000 – 30.000 TL</option>
+                      <option value="30.000 – 40.000 TL" className="bg-[#0d1221]">30.000 – 40.000 TL</option>
+                      <option value="40.000 – 55.000 TL" className="bg-[#0d1221]">40.000 – 55.000 TL</option>
+                      <option value="55.000 – 70.000 TL" className="bg-[#0d1221]">55.000 – 70.000 TL</option>
+                      <option value="70.000 TL ve üzeri" className="bg-[#0d1221]">70.000 TL ve üzeri</option>
+                      <option value="Görüşmeye açığım" className="bg-[#0d1221]">Görüşmeye açığım</option>
+                    </select>
                   </div>
                 </div>
 

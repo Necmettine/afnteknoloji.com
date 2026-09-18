@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { storeLead } from "@/lib/leads";
 
 export async function POST(req: NextRequest) {
@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Zorunlu alanlar eksik" }, { status: 400 });
     }
 
-    const lead = storeLead({
+    const lead = await storeLead({
       type: "contact",
       source: "afnteknoloji.com/iletisim",
       payload: {
@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    const webhookUrl = process.env.CONTACT_WEBHOOK_URL || process.env.NEXT_PUBLIC_CONTACT_WEBHOOK_URL;
+    const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
     if (webhookUrl) {
       await fetch(webhookUrl, {
         method: "POST",
@@ -32,8 +32,8 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    return NextResponse.json({ success: true, message: "Mesajiniz alindi" }, { status: 201 });
+    return NextResponse.json({ success: true, message: "Mesajınız alındı" }, { status: 201 });
   } catch (err) {
-    return NextResponse.json({ error: "Sunucu hatasi", detail: String(err) }, { status: 500 });
+    return NextResponse.json({ error: "Sunucu hatası", detail: String(err) }, { status: 500 });
   }
 }

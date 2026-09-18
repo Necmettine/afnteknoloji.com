@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
 import { CheckCircle, ArrowRight, Shield, Network, Lock, Eye } from "lucide-react";

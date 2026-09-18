@@ -1,4 +1,4 @@
-export const hizmetlerEn: Record<string, { title: string; desc: string; content: string; icon: string }> = {
+﻿export const hizmetlerEn: Record<string, { title: string; desc: string; content: string; icon: string }> = {
   "sistem-danismanligi": {
     title: "System Consulting", icon: "⚙️",
     desc: "Strategic system consulting to strengthen your IT infrastructure.",

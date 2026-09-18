@@ -1,6 +1,6 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ClipboardList, ShieldCheck, Timer, Wrench } from "lucide-react";
+import { ClipboardList, Globe, ShieldCheck, Timer, Wrench } from "lucide-react";
 
 export const metadata = { title: "References | AFN Technology" };
 
@@ -13,6 +13,21 @@ const sectors = [
   { name: "Education", count: "45+" },
   { name: "Logistics", count: "35+" },
   { name: "Services", count: "100+" },
+];
+
+const selectedCustomers = [
+  { name: "Academic Hospital", website: "https://www.academichospital.com.tr" },
+  { name: "ADA Shipyard", website: "https://www.ada-shipyard.com" },
+  { name: "Adatech", website: "https://www.adatech.com.tr" },
+  { name: "Akdeniz Entegre", website: "https://www.akdenizentegre.com.tr" },
+  { name: "Alkim Petrokimya", website: "https://www.alkimpetrokimya.com" },
+  { name: "Altur Automotive", website: "https://www.alturoto.com" },
+  { name: "Anadolu Isuzu", website: "https://www.isuzu.com.tr" },
+  { name: "ASELSAN Sivas", website: "https://www.aselsansivas.com" },
+  { name: "Atlas Hospital", website: "https://www.atlashastanesi.com" },
+  { name: "Aveks", website: "https://www.aveks.com" },
+  { name: "AYTAV", website: "https://www.aytav.com.tr" },
+  { name: "Bien Seramik", website: "https://www.bienseramik.com.tr" },
 ];
 
 const caseStudies = [
@@ -64,6 +79,40 @@ export default function EnglishReferences() {
                 <div className="text-sm text-gray-300 font-medium">{sector.name}</div>
               </div>
             ))}
+          </div>
+
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 sm:p-10 mb-16">
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 mb-8">
+              <div>
+                <h2 className="text-2xl font-bold text-white">Selected Customers</h2>
+                <p className="text-sm text-gray-400 mt-2 max-w-2xl">
+                  We are sharing a curated subset of enterprise customers from our portfolio to represent different sectors and project scopes.
+                </p>
+              </div>
+              <div className="text-sm text-gray-500">Our full customer portfolio can be shared upon request.</div>
+            </div>
+
+            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+              {selectedCustomers.map((customer) => (
+                <div key={customer.name} className="rounded-2xl border border-white/10 bg-[#0F1424] p-5">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5A623]/10">
+                      <Globe className="h-5 w-5 text-[#F5A623]" />
+                    </div>
+                    <h3 className="text-base font-bold text-white">{customer.name}</h3>
+                  </div>
+
+                  <a
+                    href={customer.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#F5A623] hover:text-[#ffd08a] transition-colors"
+                  >
+                    Visit website
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="grid lg:grid-cols-3 gap-6 mb-16">

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { Award } from "lucide-react";
@@ -7,8 +7,9 @@ const partners = [
   {
     name: "Microsoft",
     badge: "Silver Partner",
-    logo: "https://cdn.simpleicons.org/microsoft/ffffff",
+    logo: "/logos/microsoft.svg",
     color: "#00A4EF",
+    bgWhite: true,
   },
   {
     name: "Huawei",

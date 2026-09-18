@@ -29,7 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Marka sayfaları
     "/dell",
     "/hpe",
-    "/cisco",
     "/sophos",
     "/ibm-lenovo",
     "/zyxel",

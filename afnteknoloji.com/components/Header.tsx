@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
@@ -93,6 +93,8 @@ const megaMenusTr = {
       {
         title: "Güvenlik ve Uyumluluk",
         items: [
+          { label: "AFN RiskScan (Siber Risk Tarama)", href: "/afnriskscan", icon: "🛡️" },
+          { label: "ShamashAI (IT İzleme & SIEM)", href: "/shamashai", icon: "🌞" },
           { label: "Ağ ve İnternet Güvenliği", href: "/cozumlerimiz/ag-ve-internet-guvenligi-cozumleri", icon: "*" },
           { label: "Uzak Erişim Çözümleri", href: "/cozumlerimiz/uzak-erisim-cozumleri", icon: "*" },
           { label: "Felaket Koruma", href: "/cozumlerimiz/felaket-koruma-senaryolari", icon: "*" },
@@ -121,16 +123,36 @@ const megaMenusTr = {
         title: "Güvenlik",
         items: [
           { label: "Fortinet", href: "/fortinet", icon: "*" },
+          { label: "Sophos", href: "/sophos", icon: "*" },
           { label: "Kaspersky / Bitdefender", href: "/guvenlik-yazilimlari", icon: "*" },
         ],
       },
       {
-        title: "Altyapı ve Bulut",
+        title: "Sunucu & Donanım",
         items: [
+          { label: "Dell", href: "/dell", icon: "*" },
+          { label: "HPE", href: "/hpe", icon: "*" },
+          { label: "IBM & Lenovo", href: "/ibm-lenovo", icon: "*" },
           { label: "Huawei", href: "/huawei", icon: "*" },
+          { label: "Asus Kurumsal", href: "/asus", icon: "*" },
+          { label: "Samsung", href: "/samsung", icon: "*" },
+        ],
+      },
+      {
+        title: "Ağ & Kablosuz",
+        items: [
+          { label: "Zyxel", href: "/zyxel", icon: "*" },
+          { label: "Aruba (HPE)", href: "/aruba", icon: "*" },
+        ],
+      },
+      {
+        title: "Yazılım & Bulut",
+        items: [
           { label: "VMware", href: "/vmware", icon: "*" },
           { label: "Veeam", href: "/veeam", icon: "*" },
           { label: "Microsoft 365", href: "/microsoft-365", icon: "*" },
+          { label: "Adobe", href: "/adobe", icon: "*" },
+          { label: "AutoCAD / Autodesk", href: "/autocad", icon: "*" },
           { label: "Zimbra", href: "/zimbra", icon: "*" },
         ],
       },
@@ -199,6 +221,8 @@ const megaMenusEn = {
       {
         title: "Security and Compliance",
         items: [
+          { label: "AFN RiskScan (Cyber Risk Scanner)", href: "/afnriskscan", icon: "🛡️" },
+          { label: "ShamashAI (IT Monitoring & SIEM)", href: "/shamashai", icon: "🌞" },
           { label: "Network and Internet Security", href: "/en/cozumlerimiz/ag-ve-internet-guvenligi-cozumleri", icon: "*" },
           { label: "Remote Access Solutions", href: "/en/cozumlerimiz/uzak-erisim-cozumleri", icon: "*" },
           { label: "Disaster Protection", href: "/en/cozumlerimiz/felaket-koruma-senaryolari", icon: "*" },
@@ -227,16 +251,36 @@ const megaMenusEn = {
         title: "Security",
         items: [
           { label: "Fortinet", href: "/en/fortinet", icon: "*" },
+          { label: "Sophos", href: "/sophos", icon: "*" },
           { label: "Kaspersky / Bitdefender", href: "/en/guvenlik-yazilimlari", icon: "*" },
         ],
       },
       {
-        title: "Infrastructure and Cloud",
+        title: "Servers & Hardware",
         items: [
+          { label: "Dell", href: "/dell", icon: "*" },
+          { label: "HPE", href: "/hpe", icon: "*" },
+          { label: "IBM & Lenovo", href: "/ibm-lenovo", icon: "*" },
           { label: "Huawei", href: "/en/huawei", icon: "*" },
+          { label: "Asus Business", href: "/asus", icon: "*" },
+          { label: "Samsung", href: "/samsung", icon: "*" },
+        ],
+      },
+      {
+        title: "Networking & Wireless",
+        items: [
+          { label: "Zyxel", href: "/zyxel", icon: "*" },
+          { label: "Aruba (HPE)", href: "/aruba", icon: "*" },
+        ],
+      },
+      {
+        title: "Software & Cloud",
+        items: [
           { label: "VMware", href: "/en/vmware", icon: "*" },
           { label: "Veeam", href: "/en/veeam", icon: "*" },
           { label: "Microsoft 365", href: "/en/microsoft-365", icon: "*" },
+          { label: "Adobe", href: "/adobe", icon: "*" },
+          { label: "AutoCAD / Autodesk", href: "/autocad", icon: "*" },
           { label: "Zimbra", href: "/en/zimbra", icon: "*" },
         ],
       },
@@ -325,12 +369,12 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-20 items-center justify-between">
+          <div className="flex h-20 items-center">
             <a href={homeHref} className="flex-shrink-0">
               <Image src="/logo.png" alt="AFN Teknoloji Logo" width={160} height={60} className="h-12 w-auto object-contain" priority />
             </a>
 
-            <nav ref={navRef} className="hidden items-center gap-0.5 lg:flex">
+            <nav ref={navRef} className="hidden flex-1 items-center justify-center gap-0.5 lg:flex">
               <a href={homeHref} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-white/5 hover:text-[#F5A623]">
                 {isEn ? "Home" : "Anasayfa"}
               </a>
@@ -361,7 +405,7 @@ export default function Header() {
                         style={{
                           left: "50%",
                           transform: "translateX(-50%)",
-                          width: colCount === 1 ? 220 : colCount === 2 ? 460 : 680,
+                          width: colCount === 1 ? 220 : colCount === 2 ? 460 : colCount === 3 ? 680 : 900,
                           minWidth: colCount === 1 ? 180 : undefined,
                         }}
                       >
@@ -397,15 +441,15 @@ export default function Header() {
                 {isEn ? "Support" : "Destek"}
               </a>
 
-              <a href={contactHref} className="ml-2 rounded-lg bg-[#F5A623] px-5 py-2 text-sm font-bold text-black transition-all hover:bg-[#e6951a]">
+            </nav>
+
+            <div className="hidden items-center gap-1.5 lg:flex">
+              <a href={contactHref} className="rounded-lg bg-[#F5A623] px-5 py-2 text-sm font-bold text-black transition-all hover:bg-[#e6951a]">
                 {isEn ? "Contact" : "İletişim"}
               </a>
-
-              <div className="ml-2 flex items-center gap-1.5">
-                <ThemeToggle />
-                <LanguageSwitcher />
-              </div>
-            </nav>
+              <ThemeToggle />
+              <LanguageSwitcher />
+            </div>
 
             <div className="flex items-center gap-2 lg:hidden">
               <ThemeToggle />

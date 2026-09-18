@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import NewsletterSection from "@/components/NewsletterSection";
@@ -16,6 +16,11 @@ const contacts = [
     icon: MapPin,
     title: "2. Şube",
     lines: ["Kavaklı Mahallesi / İstanbul Caddesi", "No: 21 Beylikdüzü / İstanbul"],
+  },
+  {
+    icon: MapPin,
+    title: "3. Şube",
+    lines: ["Malkara / Tekirdağ"],
   },
   {
     icon: Phone,
@@ -56,17 +61,22 @@ export default function IletisimPage() {
                   </div>
                   <div>
                     <div className="mb-1 font-semibold text-white">{c.title}</div>
-                    {c.lines.map((l, i) =>
-                      c.href && i === 0 ? (
-                        <a key={i} href={c.href} className="block text-sm text-gray-400 transition-colors hover:text-[#F5A623]">
+                    {c.lines.map((l, i) => {
+                      const lineHref = l.includes("@")
+                        ? `mailto:${l}`
+                        : i === 0 && c.href
+                          ? c.href
+                          : undefined;
+                      return lineHref ? (
+                        <a key={i} href={lineHref} className="block text-sm text-gray-400 transition-colors hover:text-[#F5A623]">
                           {l}
                         </a>
                       ) : (
                         <div key={i} className="text-sm text-gray-400">
                           {l}
                         </div>
-                      ),
-                    )}
+                      );
+                    })}
                   </div>
                 </div>
               ))}

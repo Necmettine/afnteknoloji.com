@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { hizmetlerEn } from "@/lib/content-en";
 import { ArrowRight } from "lucide-react";

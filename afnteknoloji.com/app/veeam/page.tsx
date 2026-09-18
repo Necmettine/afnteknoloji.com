@@ -1,10 +1,10 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Shield, CheckCircle, Award, Server, Database, Cloud } from "lucide-react";
 
 const features = [
-  { icon: Shield, title: "Veri Koruması", desc: "Fiziksel, sanal ve bulut ortamlarında kesintisiz yedekleme ve kurtarma çözümleri." },
-  { icon: Server, title: "Hızlı Kurtarma", desc: "SLA gereksinimlerinizi karşılamak için dakikalar içinde sistem kurtarma imkânı." },
+  { icon: Shield, title: "Veri Koruması", desc: "Fiziksel, sanal ve bulut ortamlarda kesintisiz yedekleme ve kurtarma çözümleri." },
+  { icon: Server, title: "Hızlı Kurtarma", desc: "SLA gereksinimlerinizi karşılamak için dakikalar içinde sistem kurtarma imkanı." },
   { icon: Database, title: "Yedekleme Yönetimi", desc: "Merkezi konsol ile tüm yedekleme altyapınızı tek noktadan yönetin." },
   { icon: Cloud, title: "Bulut Entegrasyonu", desc: "Azure, AWS ve diğer bulut platformlarıyla sorunsuz entegrasyon." },
 ];
@@ -12,7 +12,7 @@ const features = [
 const products = [
   {
     name: "Veeam Backup & Replication",
-    desc: "Sanal, fiziksel ve bulut ortamları için kapsamlı yedekleme, replikasyon ve kurtarma çözümü.",
+    desc: "Sanal, fiziksel ve bulut ortamlar için kapsamlı yedekleme, replikasyon ve kurtarma çözümü.",
     tags: ["VMware", "Hyper-V", "AWS", "Azure"],
   },
   {
@@ -34,85 +34,82 @@ const products = [
 
 export default function VeeamPage() {
   return (
-    <main className="bg-[#0A0E1A] min-h-screen">
+    <main className="min-h-screen bg-[#0A0E1A]">
       <Header />
-
-      {/* Hero */}
-      <section className="pt-32 pb-20 px-4 relative overflow-hidden">
+      <section className="relative overflow-hidden px-4 pt-32 pb-20">
         <div className="absolute inset-0 bg-gradient-to-br from-[#007DB8]/10 via-transparent to-transparent" />
-        <div className="max-w-5xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#007DB8]/10 border border-[#007DB8]/30 text-[#007DB8] text-sm font-medium mb-6">
-            <Award className="w-4 h-4" />
+        <div className="relative z-10 mx-auto max-w-5xl text-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#007DB8]/30 bg-[#007DB8]/10 px-4 py-2 text-sm font-medium text-[#007DB8]">
+            <Award className="h-4 w-4" />
             Veeam Silver Partner
           </div>
-          <h1 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
+          <h1 className="mb-6 text-4xl font-black leading-tight text-white md:text-6xl">
             Veeam ile <span className="text-[#007DB8]">Veri Koruması</span>
           </h1>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+          <p className="mx-auto max-w-3xl text-xl leading-relaxed text-gray-400">
             AFN Teknoloji olarak Veeam Silver Partner sıfatıyla kurumsal veri yedekleme, replikasyon ve felaket kurtarma çözümleri sunuyoruz.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-            <a href="/iletisim" className="px-8 py-4 bg-[#007DB8] text-white font-bold rounded-xl hover:bg-[#0066a0] transition-all hover:shadow-lg hover:shadow-[#007DB8]/30">
+          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+            <a href="/iletisim" className="rounded-xl bg-[#007DB8] px-8 py-4 font-bold text-white transition-all hover:bg-[#0066a0] hover:shadow-lg hover:shadow-[#007DB8]/30">
               Teklif Al
             </a>
-            <a href="/cozumlerimiz/veri-yedekleme-cozumleri" className="px-8 py-4 border border-white/20 text-white font-semibold rounded-xl hover:bg-white/5 transition-all">
+            <a href="/cozumlerimiz/veri-yedekleme-cozumleri" className="rounded-xl border border-white/20 px-8 py-4 font-semibold text-white transition-all hover:bg-white/5">
               Yedekleme Çözümleri
             </a>
           </div>
         </div>
       </section>
 
-      {/* Silver Partner Badge */}
-      <section className="py-12 px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-gradient-to-r from-[#007DB8]/10 to-[#007DB8]/5 border border-[#007DB8]/20 rounded-2xl p-8 flex flex-col md:flex-row items-center gap-6">
-            <div className="w-20 h-20 rounded-2xl bg-[#007DB8]/20 flex items-center justify-center flex-shrink-0">
-              <Award className="w-10 h-10 text-[#007DB8]" />
+      <section className="px-4 py-12">
+        <div className="mx-auto max-w-4xl">
+          <div className="flex flex-col items-center gap-6 rounded-2xl border border-[#007DB8]/20 bg-gradient-to-r from-[#007DB8]/10 to-[#007DB8]/5 p-8 md:flex-row">
+            <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-2xl bg-[#007DB8]/20">
+              <Award className="h-10 w-10 text-[#007DB8]" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-white mb-2">Veeam Silver Partner Statüsü</h2>
+              <h2 className="mb-2 text-2xl font-bold text-white">Veeam Silver Partner Statüsü</h2>
               <p className="text-gray-400">
-                AFN Teknoloji, Veeam'in resmi Silver Partner programına dahildir. Bu statü; teknik yetkinlik, satış uzmanlığı ve müşteri memnuniyeti kriterlerinde üst düzey performansı belgeler. Sertifikalı Veeam mühendislerimiz ile kurumunuza en uygun veri koruma stratejisini tasarlıyor ve hayata geçiriyoruz.
+                AFN Teknoloji, Veeam&apos;in resmi Silver Partner programına dahildir. Bu statü; teknik yetkinlik, satış uzmanlığı ve müşteri memnuniyeti kriterlerinde güçlü performansın göstergesidir.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-white text-center mb-12">Neden Veeam?</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="px-4 py-16">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="mb-12 text-center text-3xl font-bold text-white">Neden Veeam?</h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {features.map((f) => (
-              <div key={f.title} className="bg-white/3 border border-white/8 rounded-2xl p-6 hover:border-[#007DB8]/40 transition-colors">
-                <div className="w-12 h-12 rounded-xl bg-[#007DB8]/15 flex items-center justify-center mb-4">
-                  <f.icon className="w-6 h-6 text-[#007DB8]" />
+              <div key={f.title} className="rounded-2xl border border-white/8 bg-white/3 p-6 transition-colors hover:border-[#007DB8]/40">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#007DB8]/15">
+                  <f.icon className="h-6 w-6 text-[#007DB8]" />
                 </div>
-                <h3 className="text-white font-bold mb-2">{f.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{f.desc}</p>
+                <h3 className="mb-2 font-bold text-white">{f.title}</h3>
+                <p className="text-sm leading-relaxed text-gray-400">{f.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Products */}
-      <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-white text-center mb-4">Veeam Ürün Portföyü</h2>
-          <p className="text-gray-400 text-center mb-12">AFN Teknoloji olarak lisans satışı, kurulum, yapılandırma ve teknik destek hizmetleri sunuyoruz.</p>
-          <div className="grid md:grid-cols-2 gap-6">
+      <section className="px-4 py-16">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="mb-4 text-center text-3xl font-bold text-white">Veeam Ürün Portföyü</h2>
+          <p className="mb-12 text-center text-gray-400">Lisans satışı, kurulum, yapılandırma ve teknik destek hizmetleri sunuyoruz.</p>
+          <div className="grid gap-6 md:grid-cols-2">
             {products.map((p) => (
-              <div key={p.name} className="bg-white/3 border border-white/8 rounded-2xl p-6 hover:border-[#007DB8]/30 transition-colors group">
-                <div className="flex items-start gap-3 mb-3">
-                  <CheckCircle className="w-5 h-5 text-[#007DB8] flex-shrink-0 mt-0.5" />
-                  <h3 className="text-white font-bold text-lg group-hover:text-[#007DB8] transition-colors">{p.name}</h3>
+              <div key={p.name} className="group rounded-2xl border border-white/8 bg-white/3 p-6 transition-colors hover:border-[#007DB8]/30">
+                <div className="mb-3 flex items-start gap-3">
+                  <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#007DB8]" />
+                  <h3 className="text-lg font-bold text-white transition-colors group-hover:text-[#007DB8]">{p.name}</h3>
                 </div>
-                <p className="text-gray-400 text-sm leading-relaxed mb-4 pl-8">{p.desc}</p>
+                <p className="mb-4 pl-8 text-sm leading-relaxed text-gray-400">{p.desc}</p>
                 <div className="flex flex-wrap gap-2 pl-8">
                   {p.tags.map((tag) => (
-                    <span key={tag} className="px-3 py-1 bg-[#007DB8]/10 border border-[#007DB8]/20 text-[#007DB8] text-xs rounded-full">{tag}</span>
+                    <span key={tag} className="rounded-full border border-[#007DB8]/20 bg-[#007DB8]/10 px-3 py-1 text-xs text-[#007DB8]">
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -121,12 +118,11 @@ export default function VeeamPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 px-4">
-        <div className="max-w-3xl mx-auto text-center bg-gradient-to-r from-[#007DB8]/10 to-[#007DB8]/5 border border-[#007DB8]/20 rounded-3xl p-12">
-          <h2 className="text-3xl font-black text-white mb-4">Veeam Çözümleri Hakkında Bilgi Alın</h2>
-          <p className="text-gray-400 mb-8">Uzman ekibimiz ihtiyaçlarınıza en uygun Veeam lisans ve uygulama planını oluşturur.</p>
-          <a href="/iletisim" className="inline-block px-10 py-4 bg-[#007DB8] text-white font-bold rounded-xl hover:bg-[#0066a0] transition-all hover:shadow-lg hover:shadow-[#007DB8]/30 text-lg">
+      <section className="px-4 py-20">
+        <div className="mx-auto max-w-3xl rounded-3xl border border-[#007DB8]/20 bg-gradient-to-r from-[#007DB8]/10 to-[#007DB8]/5 p-12 text-center">
+          <h2 className="mb-4 text-3xl font-black text-white">Veeam Çözümleri Hakkında Bilgi Alın</h2>
+          <p className="mb-8 text-gray-400">Uzman ekibimiz ihtiyaçlarınıza en uygun Veeam lisans ve uygulama planını oluştursun.</p>
+          <a href="/iletisim" className="inline-block rounded-xl bg-[#007DB8] px-10 py-4 text-lg font-bold text-white transition-all hover:bg-[#0066a0] hover:shadow-lg hover:shadow-[#007DB8]/30">
             Bizimle İletişime Geçin
           </a>
         </div>

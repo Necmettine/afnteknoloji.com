@@ -1,4 +1,4 @@
-const items = [
+﻿const items = [
   {
     title: "System Consulting",
     content: "An organization's competitiveness depends on using technology effectively in business processes. We provide the right system architecture, planning, and implementation support to build a strong foundation.",
