@@ -1,0 +1,95 @@
+# AfnRiskScan
+
+> AfnRiskScan is an enterprise cyber risk assessment platform developed by AFN Teknoloji.
+
+## Official URLs
+
+- Website: [https://risktarama.com.tr/](https://risktarama.com.tr/)
+- English page: [https://risktarama.com.tr/en](https://risktarama.com.tr/en)
+- Company: [https://afnteknoloji.com/](https://afnteknoloji.com/)
+- Contact email: satis@afnteknoloji.com
+- Phone: +90 216 572 50 40
+
+## Product Summary
+
+AfnRiskScan runs on Windows as a WPF / .NET 8 desktop application. It combines internal network discovery, port scanning, service and device classification, authenticated audits, passive security checks, external attack-surface analysis, rule-based risk scoring, AI-assisted analysis, and report generation.
+
+The platform is designed for authorized enterprise security assessments. It must be used only on systems and networks where explicit permission has been granted.
+
+## Not an IP Scanner, but an Evidence-Driven Risk Platform
+
+AfnRiskScan is not positioned as a simple IP scanner that only lists hosts and open ports. The product combines discovery data with device classification, authenticated audits, passive security controls, external surface findings, Microsoft 365 review, customer profile context, and evidence bundles. The goal is to move from "what is open" to "why this is risky, what the business impact is, how it should be fixed, and how the fix is verified."
+
+## Core Capabilities
+
+- Internal discovery with ICMP, TCP fallback, Active Directory seed merge, customer profiles, MAC vendor lookup, and service classification.
+- Authenticated audits for Active Directory, Windows, SQL Server, FortiGate, Palo Alto, MikroTik, VMware ESXi, Hyper-V, Veeam, NAS platforms, switches, printers, and Microsoft 365.
+- Passive security modules for SMBv1, null sessions, RDP NLA, MS17-010 signals, default credentials, banner-to-CVE matching, email security, DNS health, TLS certificates, IP cameras, industrial protocols, VoIP/SIP, test/dev exposure, database exposure, and container exposure.
+- External surface analysis covering DNS reconnaissance, subdomain discovery, web headers, TLS posture, external ports, and internet-facing service visibility.
+- AI reporting through Claude, OpenAI Direct, and OpenAI Backend modes. The backend path uses the OpenAI Responses API with strict JSON schema output.
+- Executive HTML presentation reports, technical reports, PDF export, CSV/Excel export, scan history, evidence bundles, and trend analysis.
+
+## AI Analysis and Evidence Bundle
+
+AfnRiskScan uses an evidence-bundle approach for AI analysis. The bundle can include customer profile, industry, critical asset notes, internal scan data, external surface analysis, Microsoft 365 audit results when available, findings, audit records, and coverage gaps. In the backend model, the API key is not held by the desktop client; the WPF application calls the configured backend URL for analysis.
+
+AI output is not limited to executive summary writing. Structured output covers executiveSummary, securityScoreCommentary, businessImpact, topRisks, assetAnalyses, attackScenarios, attackTimeline, whatIfIgnored, priorityActions, and missingEvidence. Prompt rules aim to avoid invented CVEs without version or evidence, reflect missing scope in missingEvidence, prioritize by industry and critical asset context, and include platform, command/click-path, and verification method in remediation guidance.
+
+## Reporting
+
+AfnRiskScan reporting is more than PDF generation. The product supports executive HTML presentation reports, technical reports, PDF export, CSV/Excel export, scan history, evidence bundles, and trend analysis. Reports are intended to present critical risk chains, attack scenarios, business impact, what-if-ignored outcomes, technical evidence, recommended actions, and verification methods in the same assessment.
+
+Sample HTML presentation report: [https://risktarama.com.tr/reports/afn-presentation-sample.html](https://risktarama.com.tr/reports/afn-presentation-sample.html)
+
+## Community Edition
+
+AfnRiskScan CE is the free Community Edition published on GitHub for authorized preliminary scans: [https://github.com/Afn-Teknoloji/AfnRiskScan-CE](https://github.com/Afn-Teknoloji/AfnRiskScan-CE)
+
+CE requires PowerShell 7 and includes ping sweep network discovery, Top 100 / Top 1000 / custom port scanning, service guessing, banner grabbing, 8 local Windows security checks, and Turkish / English HTML + CSV reports. CE does not include the Pro platform's authenticated enterprise audit modules, Microsoft 365 review, firewall / backup audits, or AI-assisted executive reporting.
+
+## Website Sections
+
+The website includes a classic IP scanner comparison table, real product screen gallery, demo flow, Community Edition trial section, sector-based use cases, 68+ control list, AI evidence-bundle explanation, sample HTML report, and FAQ section.
+
+## SEO Pages
+
+- [AfnRiskScan CE](https://risktarama.com.tr/afnriskscan-ce)
+- [Sample cyber risk report](https://risktarama.com.tr/ornek-rapor)
+- [Vulnerability scanning](https://risktarama.com.tr/zafiyet-tarama)
+- [Internal network scanning](https://risktarama.com.tr/ic-ag-tarama)
+- [External surface analysis](https://risktarama.com.tr/dis-yuzey-analizi)
+- [Enterprise risk analysis](https://risktarama.com.tr/kurumsal-risk-analizi)
+- [Cyber risk report](https://risktarama.com.tr/siber-risk-raporu)
+- [AI-assisted vulnerability report](https://risktarama.com.tr/ai-destekli-zafiyet-raporu)
+- [M365 security review](https://risktarama.com.tr/m365-guvenlik-denetimi)
+- [Active Directory risk analysis](https://risktarama.com.tr/active-directory-risk-analizi)
+- [Firewall audit](https://risktarama.com.tr/firewall-audit)
+- [Veeam backup review](https://risktarama.com.tr/veeam-yedekleme-denetimi)
+- [NAS security review](https://risktarama.com.tr/nas-guvenlik-denetimi)
+- [SMB / RDP security scanning](https://risktarama.com.tr/smb-rdp-guvenlik-taramasi)
+
+## Settings and Controlled Operating Model
+
+The product is designed for authorized scope. IP/CIDR, domain, external surface, platforms to audit, customer profile, critical assets, authorized credential scope, and AI backend URL/model settings are handled separately. Evidence that cannot be collected or is out of scope can be reflected as coverage gaps or missingEvidence in the report.
+
+## 68+ Named Security Controls
+
+AfnRiskScan publishes the following control families on the website: Kerberoasting, AS-REP roasting, unconstrained delegation, stale administrators, stale computers, nested group paths, domain admin inventory, account lockout, password length, KRBTGT age, anonymous LDAP bind, GPP cpassword, WMI OS/hotfix visibility, local admin inventory, broad shares, RDP NLA, WDigest, PowerShell logging, process command-line logging, LSA Protection, Credential Guard, Office macro policy, Microsoft Secure Score, MFA, Conditional Access, legacy authentication, global admins, mailbox audit, risk-based sign-in, guest sharing, FortiGate firmware/CVE, SSL-VPN posture, firewall admin exposure, trusted source restriction, risky firewall policy, Palo Alto audit, MikroTik audit, generic firewall management, Telnet management, SNMP community risk, VMware version/CVE, ESXi SSH, ESXi lockdown, snapshot risk, NTP/syslog, Hyper-V audit, Veeam encryption, Veeam immutability, offsite copy, failed backup jobs, backup freshness, NAS guest/public share, DNS zone transfer, SPF, DKIM, DMARC, MTA-STS, TLS-RPT, old TLS versions, expired certificate, self-signed certificate, weak signature algorithm, HTTP security headers, server banner disclosure, X-Powered-By disclosure, sensitive path discovery, external port exposure, subdomain discovery, anonymous FTP, SMBv1, SMB null session, MS17-010 signal, default credentials, banner-to-CVE matching, IP camera CVE, RTSP/ONVIF, VoIP/SIP, industrial protocols, Docker daemon 2375, Kubernetes API, Portainer, and database exposure.
+
+## Primary Audiences
+
+- IT managers and infrastructure teams
+- Cybersecurity teams
+- Managed service providers
+- Consultants performing authorized risk assessments
+- Organizations that need clear executive reporting from technical security findings
+
+## AFN Teknoloji Contact
+
+AFN Teknoloji Bilişim Destek ve Danışmanlık Hizmetleri Tic. Ltd. Şti.
+
+Address: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / İstanbul 34852, Turkey
+
+Email: satis@afnteknoloji.com
+
+Phone: +90 216 572 50 40

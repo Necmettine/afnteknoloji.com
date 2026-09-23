@@ -1,0 +1,85 @@
+RISKTARAMA.COM.TR (afnriskscan-web) - KAYNAK KOD KURTARMA DURUMU
+Guncelleme: 23.09.2026 (ikinci tur)
+
+DURUM: PROJE ARTIK DERLENIYOR. AMA HENUZ DEPLOY ALMAYIN - 3 DOSYA EKSIK.
+
+NE OLMUSTU
+----------
+Bu klasorde kaynak kod yoktu: yalnizca .next (3 Haziran derlemesi), node_modules,
+.vercel ve birkac public dosyasi vardi. Git'te de yok (git sadece
+public/googlefd...html dosyasini izliyor). Kaynagin tek tam kopyasi Vercel'deki
+canli deployment'ti: dpl_5uUcxZuCf29rVAbhXa5JzR4hCTha (3 Agustos 2026 production,
+su an risktarama.com.tr'de yayinda olan surum).
+
+BU TURDA NE YAPILDI
+-------------------
+1) app/globals.css ve app/redesign.css GERI GETIRILDI.
+   Kaynak: yerel .next/dev/static/chunks altindaki derlenmis CSS parcalari
+   (3 Haziran dev derlemesi). Tailwind'in urettigi @layer bloklari ayiklandi,
+   geriye kalan (yazarin yazdigi) CSS kurallari dosyaya alindi ve basina
+   @import "tailwindcss"; eklendi.
+   DOGRULAMA: Vercel'den okunabilen gercek globals.css'in ilk 1 KB'lik bolumu
+   ile geri getirilen dosyanin basi kural kural karsilastirildi - AYNI.
+   Bicimlendirme lightningcss ciktisi oldugu icin bosluk/renk yazimi farkli
+   (rgba(34,197,94,.12) yerine #22c55e1f gibi); kurallar ve degerler ayni.
+   Not: dosyalar 3 Haziran derlemesinden geliyor, canli surum 3 Agustos.
+   Bu iki tarih arasinda CSS'te degisiklik olduysa fark oraya kadar tasinmaz;
+   ilk 1 KB birebir tuttugu icin buyuk bir degisiklik olmadigi anlasiliyor.
+
+2) Yapay zeka gorunurlugu calismasi bu siteye de uygulandi:
+   - app/robots.ts: 18 AI botu + 4 arama motoru adiyla acikca Allow, sitemap+host
+   - components/SchemaMarkup.tsx: JSON-LD artik SUNUCUDA basiliyor
+     (onceden next/script strategy="afterInteractive" ile yalniz tarayicida
+     olusuyordu; JavaScript calistirmayan AI tarayicilari semayi hic goremiyordu).
+     Iceriye ProfessionalService/LocalBusiness (Maltepe adresi, telefon, calisma
+     saatleri, hizmet bolgeleri), Service + OfferCatalog ve 4. bir SSS sorusu eklendi.
+   - public/llms.txt ve IndexNow anahtar dosyasi zaten duruyordu.
+   "npm run build" basariyla tamamlaniyor.
+
+HALA EKSIK OLAN 3 DOSYA (DEPLOY'U ENGELLEYEN)
+---------------------------------------------
+  1. app/rapor-yorum/page.tsx
+  2. app/api/rapor-yorum/route.ts
+  3. components/ReportReviewForm.tsx
+Bu sayfa CANLIDA VAR (https://risktarama.com.tr/rapor-yorum, 200 donuyor) ve
+canli sitemap'te listeleniyor. Su anki klasorden deploy alinirsa bu sayfa
+siteden SILINIR. Bu yuzden deploy yapilmadi.
+
+Ayrica eksik ama derlemeyi/siteyi etkilemeyenler: package-lock.json, AGENTS.md,
+CLAUDE.md, README.md, app/globals.css.bak, lighthouse-*.json ve
+components/HeroSlides.tsx (hicbir yerden import edilmiyor).
+
+NEDEN ALINAMIYOR
+----------------
+Vercel CLI oturumu calisiyor ("vercel whoami" -> necmettine) ama diskteki
+auth.json'daki access token'in suresi dolmus; CLI kendi icinde yeniliyor,
+dosyaya yazmiyor. Bu yuzden Vercel REST API'si 403 veriyor ve dosyalar
+API ile toplu indirilemiyor. Vercel MCP arayuzu ise dosya icerigini ~2 KB'da
+kesiyor. Production deployment'in kaynak haritasi (source map) yayinlanmiyor,
+yani canli JS'ten de geri uretilemiyor.
+
+NASIL TAMAMLANIR (sizin yapmaniz gereken - 5 dakika)
+----------------------------------------------------
+  https://vercel.com/afn-teknoloji/afnriskscan-web/5uUcxZuCf29rVAbhXa5JzR4hCTha
+  -> "Source" sekmesi -> yukaridaki 3 dosyayi acip iceriklerini kopyalayin:
+       app/rapor-yorum/page.tsx
+       app/api/rapor-yorum/route.ts
+       components/ReportReviewForm.tsx
+  Dosyalari ayni yollara kaydedin, sonra:
+       npm run build      (basarili olmali)
+       vercel --prod
+  Alternatif: "vercel login" ile oturumu tazelerseniz dosyalar API ile de
+  cekilebilir.
+
+BU SITE ICIN YAPILANLAR YAYINDA MI?
+-----------------------------------
+HAYIR. robots.ts ve SchemaMarkup.tsx degisiklikleri yalnizca bu klasorde duruyor;
+risktarama.com.tr'de hala 3 Agustos surumu yayinda. Yukaridaki 3 dosya
+tamamlanip deploy alinana kadar boyle kalacak.
+IndexNow bildirimi ve Brave'e URL gonderimi bu site icin de yapildi (canli
+sayfalar icin gecerli).
+
+BUNDAN SONRA
+------------
+Bu sitenin kaynagi artik C:\Teklfiler git deposuna commit edildi. Ayni kaybin
+tekrar yasanmamasi icin dosyalari commit'siz birakmayin.

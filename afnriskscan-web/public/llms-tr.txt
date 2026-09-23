@@ -1,0 +1,95 @@
+# AfnRiskScan
+
+> AfnRiskScan, AFN Teknoloji tarafından geliştirilen kurumsal siber risk denetim platformudur.
+
+## Resmi Adresler
+
+- Web sitesi: [https://risktarama.com.tr/](https://risktarama.com.tr/)
+- İngilizce sayfa: [https://risktarama.com.tr/en](https://risktarama.com.tr/en)
+- Şirket: [https://afnteknoloji.com/](https://afnteknoloji.com/)
+- İletişim e-postası: satis@afnteknoloji.com
+- Telefon: +90 216 572 50 40
+
+## Ürün Özeti
+
+AfnRiskScan, Windows üzerinde çalışan WPF / .NET 8 masaüstü uygulamasıdır. İç ağ keşfi, port tarama, servis ve cihaz sınıflandırma, kimlikli audit, pasif güvenlik kontrolleri, dış yüzey analizi, kural tabanlı risk skorlama, AI destekli analiz ve rapor üretimini tek akışta birleştirir.
+
+Platform, yalnızca yetkili kurumsal güvenlik değerlendirmeleri için tasarlanmıştır. Açık izin alınmamış sistemlerde veya ağlarda kullanılmamalıdır.
+
+## IP Scanner Değil, Kanıt Odaklı Risk Platformu
+
+AfnRiskScan basit bir IP scanner gibi sadece host ve açık port listesi üretmek için konumlandırılmaz. Ürün; keşif verisini cihaz sınıflandırma, kimlikli audit, pasif güvenlik kontrolleri, dış yüzey bulguları, Microsoft 365 denetimi, müşteri profili ve kanıt paketiyle birleştirir. Amaç, "ne açık" sorusundan "bu neden risk, iş etkisi nedir, nasıl düzeltilir ve nasıl doğrulanır" sorularına geçmektir.
+
+## Temel Yetkinlikler
+
+- ICMP, TCP fallback, Active Directory seed merge, müşteri profilleri, MAC vendor çözümü ve servis sınıflandırma ile iç ağ keşfi.
+- Active Directory, Windows, SQL Server, FortiGate, Palo Alto, MikroTik, VMware ESXi, Hyper-V, Veeam, NAS platformları, switch, printer ve Microsoft 365 için kimlikli audit.
+- SMBv1, null session, RDP NLA, MS17-010 sinyalleri, default credential, banner-CVE eşleşmesi, e-posta güvenliği, DNS health, TLS sertifika, IP kamera, endüstriyel protokol, VoIP/SIP, test/dev exposure, database exposure ve container exposure pasif kontrolleri.
+- DNS reconnaissance, subdomain discovery, web header, TLS posture, external port ve internete açık servis görünürlüğü ile dış yüzey analizi.
+- Claude, OpenAI Direct ve OpenAI Backend modlarıyla AI raporlama. Backend yolu OpenAI Responses API ve strict JSON schema çıktı modeli kullanır.
+- Yönetici HTML sunum raporu, teknik rapor, PDF export, CSV/Excel export, geçmiş tarama, evidence bundle ve trend analizi.
+
+## AI Analizi ve Evidence Bundle
+
+AfnRiskScan, AI analizi için evidence bundle yaklaşımını kullanır. Bu paket; müşteri profili, sektör, kritik varlık notları, iç ağ taraması, dış yüzey analizi, varsa Microsoft 365 audit sonucu, bulgular, audit kayıtları ve coverage gap bilgisini içerebilir. Backend modelinde API anahtarı masaüstü istemcide tutulmaz; WPF uygulaması ayarlardaki backend URL üzerinden analiz servisine gider.
+
+AI çıktısı yönetici özeti yazmakla sınırlı değildir. Yapılandırılmış çıktı; executiveSummary, securityScoreCommentary, businessImpact, topRisks, assetAnalyses, attackScenarios, attackTimeline, whatIfIgnored, priorityActions ve missingEvidence alanlarını kapsar. Prompt kuralları; kanıt veya versiyon yoksa CVE uydurmamayı, eksik kapsamları missingEvidence içinde göstermeyi, sektör ve kritik varlık bağlamını önceliklendirmeyi ve çözüm adımlarında platform, komut/click-path ve doğrulama yöntemini belirtmeyi hedefler.
+
+## Raporlama
+
+AfnRiskScan raporlaması yalnızca PDF üretimi değildir. Ürün; yönetici HTML sunum raporu, teknik rapor, PDF export, CSV/Excel export, geçmiş tarama, kanıt paketi ve trend analizi ile çalışır. Raporlar; kritik risk zincirlerini, saldırı senaryolarını, iş etkisini, düzeltilmezse oluşacak sonuçları, teknik kanıtları, önerilen aksiyonları ve doğrulama yöntemlerini aynı değerlendirme içinde sunmayı hedefler.
+
+Örnek HTML sunum raporu: [https://risktarama.com.tr/reports/afn-presentation-sample.html](https://risktarama.com.tr/reports/afn-presentation-sample.html)
+
+## Community Edition
+
+AfnRiskScan CE, yetkili ön değerlendirme taramaları için GitHub üzerinde yayınlanan ücretsiz Community Edition sürümüdür: [https://github.com/Afn-Teknoloji/AfnRiskScan-CE](https://github.com/Afn-Teknoloji/AfnRiskScan-CE)
+
+CE, PowerShell 7 gerektirir ve ping sweep ağ keşfi, Top 100 / Top 1000 / özel port taraması, servis tahmini, banner grab, 8 yerel Windows güvenlik kontrolü ve Türkçe / İngilizce HTML + CSV rapor üretimini kapsar. CE; Pro platformdaki kimlikli kurumsal audit modüllerini, Microsoft 365 denetimini, firewall / yedekleme auditlerini veya AI destekli yönetici raporlamasını içermez.
+
+## Web Sitesi Bölümleri
+
+Sitede klasik IP scanner karşılaştırma tablosu, gerçek ürün ekranları galerisi, demo akışı, Community Edition deneme bölümü, sektör bazlı kullanım senaryoları, 68+ kontrol listesi, AI evidence bundle anlatımı, örnek HTML rapor ve sık sorulan sorular bölümleri bulunur.
+
+## SEO Sayfaları
+
+- [AfnRiskScan CE](https://risktarama.com.tr/afnriskscan-ce)
+- [Örnek siber risk raporu](https://risktarama.com.tr/ornek-rapor)
+- [Kurumsal zafiyet tarama](https://risktarama.com.tr/zafiyet-tarama)
+- [İç ağ tarama](https://risktarama.com.tr/ic-ag-tarama)
+- [Dış yüzey analizi](https://risktarama.com.tr/dis-yuzey-analizi)
+- [Kurumsal risk analizi](https://risktarama.com.tr/kurumsal-risk-analizi)
+- [Siber risk raporu](https://risktarama.com.tr/siber-risk-raporu)
+- [AI destekli zafiyet raporu](https://risktarama.com.tr/ai-destekli-zafiyet-raporu)
+- [M365 güvenlik denetimi](https://risktarama.com.tr/m365-guvenlik-denetimi)
+- [Active Directory risk analizi](https://risktarama.com.tr/active-directory-risk-analizi)
+- [Firewall audit](https://risktarama.com.tr/firewall-audit)
+- [Veeam yedekleme denetimi](https://risktarama.com.tr/veeam-yedekleme-denetimi)
+- [NAS güvenlik denetimi](https://risktarama.com.tr/nas-guvenlik-denetimi)
+- [SMB / RDP güvenlik taraması](https://risktarama.com.tr/smb-rdp-guvenlik-taramasi)
+
+## Ayarlar ve Güvenli Çalışma Modeli
+
+Ürün, yetkili kapsamla çalışacak şekilde tasarlanmıştır. IP/CIDR, domain, dış yüzey, audit yapılacak platformlar, müşteri profili, kritik varlıklar, yetkili credential kapsamı ve AI backend URL/model ayarları ayrı ele alınır. Toplanamayan veya kapsam dışında kalan kanıtlar raporda coverage gap ya da missingEvidence olarak görünür.
+
+## 68+ Tek Tek Belirtilen Güvenlik Kontrolü
+
+AfnRiskScan web sitesinde şu kontrol aileleri açıkça listelenir: Kerberoasting, AS-REP roasting, unconstrained delegation, stale admin, stale computer, nested group path, domain admin envanteri, account lockout, parola uzunluğu, KRBTGT yaşı, anonymous LDAP bind, GPP cpassword, WMI OS/hotfix görünürlüğü, local admin inventory, geniş paylaşım izinleri, RDP NLA, WDigest, PowerShell logging, process command-line logging, LSA Protection, Credential Guard, Office macro policy, Microsoft Secure Score, MFA, Conditional Access, legacy authentication, global admin, mailbox audit, risk-based sign-in, guest sharing, FortiGate firmware/CVE, SSL-VPN posture, firewall admin exposure, trusted source restriction, riskli firewall policy, Palo Alto audit, MikroTik audit, generic firewall management, Telnet management, SNMP community riski, VMware version/CVE, ESXi SSH, ESXi lockdown, snapshot riski, NTP/syslog, Hyper-V audit, Veeam encryption, Veeam immutability, offsite copy, failed backup jobs, backup freshness, NAS guest/public share, DNS zone transfer, SPF, DKIM, DMARC, MTA-STS, TLS-RPT, eski TLS sürümleri, expired certificate, self-signed certificate, weak signature algorithm, HTTP security headers, server banner disclosure, X-Powered-By disclosure, sensitive path discovery, external port exposure, subdomain discovery, anonymous FTP, SMBv1, SMB null session, MS17-010 sinyali, default credential, banner-CVE eşleşmesi, IP camera CVE, RTSP/ONVIF, VoIP/SIP, industrial protocol, Docker daemon 2375, Kubernetes API, Portainer ve database exposure.
+
+## Hedef Kitle
+
+- IT yöneticileri ve altyapı ekipleri
+- Siber güvenlik ekipleri
+- Yönetilen hizmet sağlayıcıları
+- Yetkili risk değerlendirmesi yapan danışmanlar
+- Teknik bulgulardan anlaşılır yönetici raporu üretmek isteyen kurumlar
+
+## AFN Teknoloji İletişim
+
+AFN Teknoloji Bilişim Destek ve Danışmanlık Hizmetleri Tic. Ltd. Şti.
+
+Adres: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / İstanbul 34852
+
+E-posta: satis@afnteknoloji.com
+
+Telefon: +90 216 572 50 40
