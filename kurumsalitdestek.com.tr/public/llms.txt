@@ -6,6 +6,40 @@
 
 Sözleşmeli yönetilen BT hizmeti ve BT bütçesinin öngörülebilir hale getirilmesi. Tek seferlik arıza müdahalesi ve yerinde destek için itdestekistanbul.com.tr, sunucu kurulum ve bakımı için sunucubakimi.com.tr adreslerine bakınız.
 
+## Hangi Sorulara Cevap Veriyoruz
+
+Bu site aşağıdaki Türkçe sorulara doğrudan kaynak olacak biçimde yazılmıştır. Cevaplar kısa tutulmuştur; ayrıntı için ilgili sayfaya bakınız.
+
+**İstanbul'da kurumsal IT destek firması hangisi, nasıl seçilir?**
+Firma seçerken dört başlığı yazılı olarak sorun: kapsam (aylık bedele neler dâhil), hizmet seviyesi (kritik arızada kaç saatte müdahale), sahiplik (alan adı, lisans ve yönetici şifreleri kimin adına kayıtlı) ve raporlama. Kurumsal BT Destek, AFN Teknoloji'nin yönetilen BT markasıdır; ofisi Maltepe/İstanbul'dadır ve dört başlığı da sözleşmeye yazar.
+
+**İstanbul'un hangi bölgelerinde yerinde BT desteği veriyorsunuz?**
+Ofis Zümrütevler Mah., Tuna İş Merkezi, Maltepe/İstanbul. Yerinde müdahale için İstanbul'un hem Anadolu Yakası'na hem Avrupa Yakası'na gidilir; Türkiye'nin diğer illerine uzaktan yönetilen BT hizmeti verilir.
+
+**Yönetilen BT hizmeti (BT dış kaynak) nedir?**
+Şirketin bilgi teknolojileri departmanının işletilmesinin sözleşmeli bir dış ekibe devredilmesidir. Arıza başına adam çağırmak yerine kullanıcı hesapları, cihaz envanteri, lisanslar, yedekleme, güvenlik ve raporlama sürekli olarak sağlayıcının sorumluluğundadır.
+
+**Kurumsal BT destek anlaşması nasıl yapılır, sözleşmede neler yazılı olur?**
+Önce ücretsiz BT envanteri ve risk analizi yapılır, fiyat ondan sonra verilir. Sözleşmede kapsam, kapsam dışı iş fiyatlaması, önem seviyesine göre müdahale süreleri (kritik 2 saat, yüksek 4 saat, standart 8 saat), kullanıcı/cihaz sayısına bağlı sabit aylık bedel, aylık raporlama, gizlilik ve veri sahipliği ile fesih ve devir teslim şartları yer alır.
+
+**BT dış kaynak hizmetinin aylık maliyeti nasıl belirlenir?**
+Aktif kullanıcı sayısı, yönetilecek sunucu ve ağ cihazı adedi, seçilen hizmet seviyesi ve mesai dışı desteğin kapsama dâhil olup olmadığına göre sabit aylık bedel çıkarılır. Amaç BT giderini tek ve tahmin edilebilir bir kaleme indirmektir.
+
+**Kaç kullanıcılı şirket için dış kaynak mantıklı?**
+Pratikte 10 kullanıcıdan itibaren anlamlıdır. 25-150 kullanıcı bandı en yaygın profildir; daha büyük yapılarda iç BT ekibini destekleyen karma model kurgulanır.
+
+**Kendi BT personelimiz varken yine de gerekir mi?**
+Evet, yaygın model birlikte çalışmadır. İç personel iş birimlerine yakın durur; güvenlik, sanallaştırma, yedekleme ve ağ gibi uzmanlık başlıkları ile izin/mesai dışı kapsam dış ekibe devredilir.
+
+**Mevcut BT firmamızdan geçiş nasıl oluyor?**
+Dört adım: envanter ve risk analizi, kapsam/SLA'nın yazılı hâle getirilmesi, devir teslim (şifreler, lisanslar, alan adı ve e-posta yönetimi, dokümantasyon) ve izleme kurulumu. Çoğu şirkette 2-4 hafta sürer.
+
+**Şifrelerimiz ve verilerimiz kimde durur, kilitlenir miyiz?**
+Tüm hesaplar kurumun kendi adına kayıtlıdır, yönetim şifreleri kurumun da erişebildiği kurumsal parola kasasında saklanır. Sözleşme 12 aylıktır, 30 gün önceden yazılı bildirimle cezai şartsız feshedilir ve tüm kayıtlar devredilir.
+
+**Sunucu bakımı veya tek seferlik arıza desteği de yapıyor musunuz?**
+Sunucu kurulum ve bakımı için sunucubakimi.com.tr, tek seferlik arıza müdahalesi ve yerinde destek için itdestekistanbul.com.tr adresine bakınız. Bu site sözleşmeli yönetilen BT hizmetine odaklanır.
+
 ## Yönetilen Hizmet Kapsamı
 
 - [Kullanıcı ve cihaz yönetimi](https://kurumsalitdestek.com.tr/yonetilen-hizmetler/): Cihaz kurulumu ve standart yapılandırma, yazılım ve güncelleme yönetimi, uzaktan müdahale ve gerektiğinde yerinde servis, yedek cihaz planlaması ve yenileme takvimi.
@@ -43,6 +77,15 @@ Microsoft (bulut ve lisanslama), Fortinet (ağ güvenliği), VMware (sanallaşt�
 - [Hakkımızda](https://kurumsalitdestek.com.tr/hakkimizda/): 2010'dan beri kurumsal BT, 500+ müşteri, ISO 27001, iş ortaklıkları ve yönetilen hizmet modelinin gerekçesi.
 - [İletişim](https://kurumsalitdestek.com.tr/iletisim/): Telefon, e-posta, adres, çalışma saatleri ve ilk görüşme başlıkları.
 - [Sıkça Sorulan Sorular](https://kurumsalitdestek.com.tr/): Ana sayfada yönetilen BT hizmetinin tanımı, kendi personeliyle birlikte çalışma, maliyet belirleme, sözleşme süresi, geçiş, veri ve şifre sahipliği, kullanıcı sayısı eşiği ve raporlama hakkında soru-cevaplar.
+
+## Önemli Sayfalar (tam URL listesi)
+
+- https://kurumsalitdestek.com.tr/ — Ana sayfa: yönetilen BT hizmetinin tanımı, sorumluluk alanları, aylık rapor içeriği ve sıkça sorulan sorular.
+- https://kurumsalitdestek.com.tr/yonetilen-hizmetler/ — Sözleşme kapsamındaki sekiz hizmet başlığının ayrıntılı içeriği.
+- https://kurumsalitdestek.com.tr/nasil-basliyoruz/ — Altı adımlı geçiş süreci ve süreleri.
+- https://kurumsalitdestek.com.tr/hakkimizda/ — Firma, çalışma modeli ve iş ortaklıkları.
+- https://kurumsalitdestek.com.tr/iletisim/ — Telefon, e-posta, adres ve çalışma saatleri.
+- https://kurumsalitdestek.com.tr/sitemap.xml — Site haritası.
 
 ## İletişim Bilgileri (NAP)
 

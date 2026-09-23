@@ -46,4 +46,21 @@ export const faqItems: FaqItem[] = [
     answer:
       "Her ay yönetime hitap eden bir BT sağlık raporu iletiyoruz: açılan ve kapanan talep sayısı, SLA'ya uyum oranı, tekrar eden sorunların kök neden analizi, yedekleme başarı yüzdesi, güvenlik olayları, lisans ve garanti bitiş takvimi ile önümüzdeki dönem için yatırım önerileri. Rapor teknik jargon yerine karar almanızı sağlayacak dille yazılır ve üç ayda bir yüz yüze gözden geçirilir.",
   },
+  {
+    question:
+      "İstanbul'da kurumsal BT destek firması nasıl seçilir, nelere bakmalıyız?",
+    answer:
+      "Şu dört başlığı yazılı olarak sorun: kapsam (hangi işler aylık bedele dâhil, hangileri değil), hizmet seviyesi (kritik arızada kaç saat içinde müdahale), sahiplik (alan adı, lisans ve yönetici şifreleri kimin adına kayıtlı) ve raporlama (her ay ne ölçülüp yönetime ne sunuluyor). Bir de çıkış şartını sorun: ayrılmak istediğinizde dokümantasyon ve şifreler eksiksiz devrediliyor mu. Bizim ofisimiz Maltepe/İstanbul'dadır; sözleşme öncesi ücretsiz BT envanteri ve risk analizi çalışmasıyla başlar, bu dört başlığı da yazılı hâle getiririz.",
+  },
+  {
+    question:
+      "İstanbul'un hangi bölgelerine yerinde BT desteği veriyorsunuz?",
+    answer:
+      "Ofisimiz Zümrütevler Mahallesi, Tuna İş Merkezi'nde, Maltepe/İstanbul'dadır. Yerinde müdahale gereken işler için İstanbul'un hem Anadolu Yakası'na hem Avrupa Yakası'na gidiyoruz. Günlük işlerin büyük bölümü uzaktan yönetimle çözüldüğü için, Türkiye'nin diğer illerindeki şirketlere de uzaktan yönetilen BT hizmeti veriyoruz; yerinde iş gerektiğinde bunun nasıl karşılanacağı sözleşmede baştan tanımlanır.",
+  },
+  {
+    question: "Kurumsal BT destek anlaşması nasıl yapılır, neler yazılı olur?",
+    answer:
+      "Önce ücretsiz BT envanteri ve risk analizi yapılır; ne yönetileceği görülmeden fiyat verilmez. Ardından sözleşme metnine şunlar yazılır: kapsama giren hizmet başlıkları, kapsam dışı işlerin nasıl fiyatlanacağı, önem seviyesine göre müdahale süreleri (kritik 2 saat, yüksek 4 saat, standart 8 saat), kullanıcı ve cihaz sayısına bağlı sabit aylık bedel, aylık raporlama yükümlülüğü, gizlilik ve veri sahipliği maddeleri ile fesih ve devir teslim şartları. Standart süre 12 aydır ve 30 gün önceden yazılı bildirimle feshedilebilir.",
+  },
 ];

@@ -2,12 +2,22 @@ export default function SchemaMarkup() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://medya.afnteknoloji.com/#organization",
     name: "AFN Medya",
-    alternateName: "AFN Medya Dijital Ajans",
+    alternateName: [
+      "AFN Medya Dijital Ajans",
+      "AFN Teknoloji Bilişim Destek ve Danışmanlık Tic. Ltd. Şti.",
+    ],
     url: "https://medya.afnteknoloji.com",
     logo: "https://medya.afnteknoloji.com/logo.png",
+    telephone: "+90-216-572-50-40",
+    email: "info@afnteknoloji.com",
     description:
-      "Web tasarım, yazılım geliştirme ve sosyal medya yönetimi hizmetleri sunan dijital ajans. AFN Teknoloji markasıdır.",
+      "İstanbul Maltepe merkezli dijital medya ajansı: kurumsal web tasarım, özel yazılım geliştirme ve sosyal medya yönetimi hizmetleri. AFN Teknoloji markasıdır.",
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
     parentOrganization: {
       "@type": "Organization",
       name: "AFN Teknoloji",
@@ -38,9 +48,12 @@ export default function SchemaMarkup() {
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "ProfessionalService",
     "@id": "https://medya.afnteknoloji.com/#localbusiness",
     name: "AFN Medya",
+    alternateName: "AFN Medya — Dijital Medya Ajansı İstanbul",
+    description:
+      "Maltepe / İstanbul merkezli dijital medya ajansı. Kurumsal web tasarım, özel yazılım geliştirme ve sosyal medya yönetimi; İstanbul Anadolu ve Avrupa Yakası'nda yerinde, Türkiye genelinde çevrim içi hizmet.",
     image: "https://medya.afnteknoloji.com/logo.png",
     telephone: "+90-216-572-50-40",
     email: "info@afnteknoloji.com",
@@ -67,6 +80,22 @@ export default function SchemaMarkup() {
         closes: "18:00",
       },
     ],
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "AdministrativeArea", name: "İstanbul Anadolu Yakası" },
+      { "@type": "AdministrativeArea", name: "İstanbul Avrupa Yakası" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
+    availableLanguage: ["tr", "en"],
+    parentOrganization: {
+      "@type": "Organization",
+      name: "AFN Teknoloji",
+      url: "https://afnteknoloji.com",
+    },
+    sameAs: [
+      "https://afnteknoloji.com",
+      "https://www.linkedin.com/company/afn-teknoloji-bili%C5%9Fim-destek-ve-dan%C4%B1%C5%9Fmanl%C4%B1k-hizmetleri/",
+    ],
   };
 
   const serviceSchema = {
@@ -78,10 +107,10 @@ export default function SchemaMarkup() {
       name: "AFN Medya",
       url: "https://medya.afnteknoloji.com",
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Turkey",
-    },
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Dijital Ajans Hizmetleri",
@@ -90,9 +119,9 @@ export default function SchemaMarkup() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Web Tasarım",
+            name: "Kurumsal Web Tasarım",
             description:
-              "Kurumsal web sitesi, e-ticaret ve açılış sayfası tasarımı; hızlı, mobil uyumlu ve SEO dostu modern web siteleri",
+              "Kurumsal web sitesi, e-ticaret ve açılış sayfası tasarımı; hızlı, mobil uyumlu ve SEO dostu modern web siteleri. İstanbul ve Türkiye geneli.",
           },
         },
         {

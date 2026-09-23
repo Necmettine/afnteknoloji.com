@@ -12,6 +12,17 @@ export const faqItems: FaqItem[] = [
       "Satış ekibinin her gün elle yaptığı tekrarlı adımları otomatikleştiriyoruz: web formundan veya telefondan gelen talebin CRM'de potansiyel müşteri kaydına dönüşmesi, teklifin şablondan üretilip PDF olarak gönderilmesi, teklif sonrası hatırlatma zincirinin kendiliğinden işlemesi, fırsat aşaması değiştiğinde ilgili kişiye görev açılması, sözleşme yenileme ve vade tarihlerinin önceden uyarı vermesi ve dönemsel satış raporunun belirlenen saatte e-postayla düşmesi. Amaç, satışçının zamanını veri girişine değil görüşmeye ayırmasıdır.",
   },
   {
+    question:
+      "İstanbul'da satış ve CRM otomasyonu yapan firma arıyoruz, yerinde çalışıyor musunuz?",
+    answer:
+      "Evet. Ofisimiz Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe/İstanbul adresindedir. Keşif toplantısı ve devreye alma çalışmalarını İstanbul'un hem Anadolu Yakası hem Avrupa Yakası'ndaki firmalarda yerinde yapıyoruz; kurulum, entegrasyon ve sonrasındaki destek Türkiye genelinde uzaktan yürütülüyor. Görüşme için +90 216 572 50 40 numarasını arayabilir veya info@afnteknoloji.com adresine yazabilirsiniz.",
+  },
+  {
+    question: "Teklif otomasyonu nedir, hangi adımları kapsar?",
+    answer:
+      "Teklif otomasyonu, teklifin hazırlanmasından sonucunun kapanmasına kadar olan adımların kurala bağlanmasıdır. Fırsata bağlı ürün ve fiyat satırlarından kurumsal şablonla PDF teklif üretilir, numaralandırılır ve e-posta ile gönderilir; revizyonlar sürüm sürüm izlenir. Gönderimin ardından 3., 7. ve 14. günde hatırlatma zinciri devreye girer, müşteri yanıt verdiği anda zincir durur. Geçerlilik bitimine yaklaşan teklifler uyarı üretir, yanıtsız kalanlarda kayıp sebebi sorulur; böylece hiçbir teklif takipsiz kalmaz.",
+  },
+  {
     question: "Mevcut CRM'imiz varsa üzerine kurulabilir mi?",
     answer:
       "Evet. Çalışan bir CRM'iniz varsa onu değiştirmeye çalışmıyoruz; otomasyon katmanını mevcut sistemin üzerine kuruyoruz. Kullandığınız CRM API veya veritabanı erişimi veriyorsa kayıt açma, aşama güncelleme, görev atama ve rapor çekme işlemlerini oradan yürütürüz. API'si kapalı bir ürün kullanıyorsanız, hangi süreçlerin taşınmasının daha doğru olduğunu keşif toplantısında birlikte değerlendiriyoruz.",

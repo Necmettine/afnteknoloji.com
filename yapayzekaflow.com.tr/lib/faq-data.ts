@@ -46,4 +46,16 @@ export const faqItems: FaqItem[] = [
     answer:
       "Mantıklıdır, hatta çoğu zaman daha hızlı geri döner. Küçük ekiplerde süreç bilgisi tek kişinin başında durur; o kişi izne çıktığında akış durur. Otomasyon bu bilgiyi sistemin içine yazar. 10-15 kişilik bir şirkette bile satın alma onayı, izin talebi ve gelen evrak kaydı gibi üç akış, haftada birkaç saatlik takip yükünü ortadan kaldırır. Küçük ekiplerde tek bir akışla başlamayı öneriyoruz: en çok e-posta trafiği yaratan süreci seçip devreye alıyor, ölçtükten sonra diğerlerine geçiyoruz.",
   },
+  {
+    question:
+      "İstanbul'da iş akışı otomasyonu yapan firma arıyoruz, nasıl çalışıyorsunuz?",
+    answer:
+      "Yapay Zeka Flow, Maltepe/İstanbul merkezli AFN Teknoloji'nin iş akışı otomasyonu markasıdır. İstanbul'un Anadolu yakası ve Avrupa yakasındaki kurumlarda keşif toplantısını ve devreye alma çalışmasını yerinde yapıyoruz; Türkiye genelindeki müşterilere ise uzaktan hizmet veriyoruz. Çalışma şekli her yerde aynı: önce mevcut süreci olduğu gibi haritalıyoruz, ardından akışı yazılı olarak tasarlayıp onayınıza sunuyoruz, sonra tek bir departmanda gerçek veriyle pilot başlatıyoruz. Pilot süresince eski yöntem paralel devam eder; sonuç karşılaştırıldıktan sonra diğer birimlere yaygınlaştırılır. İlk görüşme için telefon veya e-posta yeterlidir, hazırlık yapmanıza gerek yoktur.",
+  },
+  {
+    question:
+      "Yapay zeka otomasyonu ile iş akışı otomasyonu arasındaki fark nedir?",
+    answer:
+      "İş akışı otomasyonu, sürecin omurgasıdır: tetikleyici, koşul, aksiyon, bildirim ve kayıt adımları kural tabanlı çalışır; aynı girdi her zaman aynı sonucu verir ve her adım denetlenebilir. Yapay zeka otomasyonu ise bu omurganın içindeki, kural yazmanın zor olduğu dar noktaları kapatır: taranmış bir belgeden alan okumak, serbest metinle yazılmış bir talebi doğru ekibe yönlendirmek, uzun bir yazışmayı onaycı için özetlemek gibi. Pratikte ikisi ayrı ürün değildir; sağlıklı kurgu, kuralların taşıdığı bir akışın gerektiği yerlerde yapay zeka adımlarıyla desteklenmesidir. Finansal etkisi olan veya onay gerektiren hiçbir adım modele bırakılmaz.",
+  },
 ];

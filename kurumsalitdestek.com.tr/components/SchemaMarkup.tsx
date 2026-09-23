@@ -9,6 +9,21 @@ export default function SchemaMarkup() {
     url: SITE_URL,
     description:
       "Şirketlerin bilgi teknolojileri departmanını sözleşmeli olarak dışarıdan yöneten yönetilen BT hizmeti (BT dış kaynak) sağlayıcısı. Kullanıcı ve cihaz yönetimi, lisans ve abonelik takibi, yedekleme denetimi, güvenlik yönetimi, envanter ve aylık yönetim raporlaması. AFN Teknoloji markasıdır.",
+    telephone: NAP.phoneSchema,
+    email: NAP.email,
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
+    knowsAbout: [
+      "Yönetilen BT hizmetleri",
+      "BT dış kaynak (IT outsourcing)",
+      "Kurumsal IT destek",
+      "Microsoft 365 lisans ve abonelik yönetimi",
+      "Yedekleme denetimi ve geri dönüş testi",
+      "Ağ ve uç nokta güvenliği yönetimi",
+      "BT envanteri ve garanti takibi",
+    ],
     parentOrganization: {
       "@type": "Organization",
       name: "AFN Teknoloji",
@@ -51,7 +66,7 @@ export default function SchemaMarkup() {
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": `${SITE_URL}/#localbusiness`,
     name: SITE_NAME,
     legalName: NAP.legalName,
@@ -72,10 +87,20 @@ export default function SchemaMarkup() {
       latitude: NAP.geo.latitude,
       longitude: NAP.geo.longitude,
     },
+    sameAs: [
+      PARENT_SITE,
+      "https://itdestekistanbul.com.tr",
+      "https://sunucubakimi.com.tr",
+      "https://www.linkedin.com/company/afn-teknoloji-bili%C5%9Fim-destek-ve-dan%C4%B1%C5%9Fmanl%C4%B1k-hizmetleri/",
+    ],
     areaServed: [
       { "@type": "City", name: "İstanbul" },
+      { "@type": "AdministrativeArea", name: "İstanbul Anadolu Yakası" },
+      { "@type": "AdministrativeArea", name: "İstanbul Avrupa Yakası" },
+      { "@type": "AdministrativeArea", name: "Maltepe" },
       { "@type": "Country", name: "Türkiye" },
     ],
+    openingHours: "Mo-Fr 09:00-18:00",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -96,10 +121,10 @@ export default function SchemaMarkup() {
       name: SITE_NAME,
       url: SITE_URL,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Türkiye",
-    },
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Yönetilen BT Hizmet Kataloğu",

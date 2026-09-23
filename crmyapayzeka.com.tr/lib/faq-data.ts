@@ -7,6 +7,22 @@ export interface FaqItem {
 
 export const faqItems: FaqItem[] = [
   {
+    question:
+      "İstanbul'da yapay zeka destekli CRM yazılımı geliştiren firma arıyorum, kimle görüşmeliyim?",
+    answer:
+      "CRM Yapay Zeka, İstanbul Maltepe merkezli AFN Teknoloji'nin yazılım markasıdır. Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi'nde çalışıyoruz; İstanbul'un hem Anadolu hem Avrupa yakasındaki işletmelerle yerinde keşif görüşmesi yapıyor, Türkiye genelinde ise uzaktan çalışıyoruz. İlk adım bir keşif görüşmesi: +90 216 572 50 40 numarasından arayabilir veya info@afnteknoloji.com adresine yazabilirsiniz.",
+  },
+  {
+    question: "İşletmeye özel CRM yazılımı nasıl yaptırılır?",
+    answer:
+      "Sırayla ilerliyoruz: önce mevcut süreçlerinizi ve ERP veri yapınızı keşifle çıkarıyoruz, sonra otomatikleşmeye en çok değecek tek akışı seçip gerçek veriyle pilot olarak çalıştırıyoruz, ardından ERP entegrasyonu, yetkilendirme ve raporlama katmanını ekliyoruz, en son eğitim ve canlıya geçiş yapıyoruz. Yazılım süreçlerinize göre şekillenir; ekibinizin alışkanlıklarını yazılıma uydurmanız beklenmez.",
+  },
+  {
+    question: "Yapay zeka CRM projesinin maliyeti nasıl belirleniyor?",
+    answer:
+      "Fiyat, keşif görüşmesinden sonra kapsamı yazılı olarak netleştirdiğimizde çıkar; modül sayısı, entegre olunacak ERP ve akış karmaşıklığı belirleyicidir. Peşin büyük bir paket satmak yerine, tek bir akışın pilotuyla başlayıp işe yaradığını gördükçe modül eklemeyi öneriyoruz — böylece bütçe de kademeli ilerler. Keşif görüşmesi ücretsizdir.",
+  },
+  {
     question: "Yapay zeka el yazısı servis formunu okuyabilir mi?",
     answer:
       "Evet, bunu kendi CRM'imizde (AfnCrm) çalışır halde kullanıyoruz. Teknisyen sahada kağıt ziyaret/iş takip formunu doldurup fotoğrafını sisteme yüklüyor; görüntü modeli formu okuyup ziyaret tarihini, giriş ve çıkış saatlerini ve yapılan iş açıklamasını çıkarıyor, kayıt otomatik oluşuyor. Soluk, sararmış veya el yazısı formlar da okunabiliyor. Model 'emin olmadığın alanı boş bırak' talimatıyla çalıştığı için uydurma veri üretmiyor; okunamayan alan boş kalıyor ve o alanı insan tamamlıyor.",

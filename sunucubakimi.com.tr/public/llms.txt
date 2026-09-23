@@ -1,29 +1,61 @@
-# Sunucu Bakımı
+# Sunucu Bakımı — sunucubakimi.com.tr
 
-> Kurumsal sunucu kurulumu, periyodik bakımı ve yönetimi. Fiziksel sunucu donanımı (Dell PowerEdge, HPE ProLiant, Lenovo ThinkSystem, Huawei FusionServer), VMware vSphere sanallaştırma, Veeam yedekleme ve felaket kurtarma, RAID ve depolama yönetimi, Windows Server ile Linux işletimi, 7/24 izleme ve kapasite planlama. AFN Teknoloji Bilişim Destek ve Danışmanlık Hizmetleri Tic. Ltd. Şti. markasıdır; 2010'dan beri faaliyette, Maltepe/İstanbul merkezli. Kritik sunucu arızalarında 2 saat müdahale.
+> Kurumsal sunucu kurulumu, periyodik bakımı ve yönetimi. Fiziksel sunucu donanımı (Dell PowerEdge, HPE ProLiant, Lenovo ThinkSystem, Huawei FusionServer), VMware vSphere sanallaştırma, Veeam yedekleme ve felaket kurtarma, RAID ve depolama yönetimi, Windows Server ile Linux işletimi, 7/24 izleme ve kapasite planlama. AFN Teknoloji Bilişim Destek ve Danışmanlık Hizmetleri Tic. Ltd. Şti. markasıdır; 2010'dan beri faaliyette, Maltepe/İstanbul merkezli. Yerinde destek İstanbul geneli (Anadolu Yakası ve Avrupa Yakası), uzaktan sunucu yönetimi Türkiye geneli. Kritik sunucu arızalarında 2 saat müdahale.
+
+## Hangi sorulara cevap veriyoruz
+
+**İstanbul'da sunucu bakım firması hangisi, nasıl seçilir?**
+Sunucu Bakımı (AFN Teknoloji markası) Maltepe/İstanbul merkezlidir; yerinde sunucu bakımını İstanbul'un her iki yakasında verir. Bakım firması seçerken bakılacaklar: yazılı müdahale süresi (SLA) taahhüdü, madde madde tanımlı kapsam, her ziyaret sonrası yazılı rapor ve yedeklerin geri döndüğünün fiilen test edilmesi. Üç katmanın tek elden yönetilmesi, arıza anında sorumluluğun dağılmasını önler.
+
+**Sunucu bakım anlaşması nasıl yapılır?**
+Ücretsiz sunucu sağlık kontrolüyle başlanır: donanım durumu, RAID dizisi, sanallaştırma katmanı, yedekleme yapısı ve kapasite eğilimi ölçülüp raporlanır. Rapora göre kapsam belirlenir (sunucu sayısı, periyot, öncelik seviyesi); müdahale süreleri ve raporlama düzenini içeren yazılı teklif hazırlanır, onayla sözleşme imzalanır ve sunucular izlemeye alınır.
+
+**Sunucu arızasında müdahale süresi nedir?**
+Bakım anlaşmalı müşterilerde önceliğe göre: kritik (sunucu ayakta değil, RAID çevrimdışı) 2 saat, yüksek (disk/güç kaynağı arızası, başarısız yedekleme) 4 saat, standart (tek kullanıcı, yapılandırma, planlı talep) 8 saat. Uzaktan müdahale çoğu vakada dakikalar içinde başlar.
+
+**Sunucu bakımı ne sıklıkla yapılmalı?**
+Sürekli izleme; aylık donanım sağlık kontrolü, disk/RAID durumu ve yedek doğrulaması; üç ayda bir firmware-BIOS güncellemesi ve kapasite raporu; yılda bir fiziksel bakım (UPS akü testi, toz temizliği, sunucu odası ölçümü). Kritik iş yüklerinde periyot iki haftadır.
+
+**Sunucu bakımı ne kadar tutar?**
+Liste fiyatı yayımlanmaz. Maliyet sunucu sayısına, sanallaştırma katmanına, yedekleme mimarisine, istenen müdahale süresine ve yerinde ziyaret sıklığına göre değişir. Önce ücretsiz sağlık kontrolü yapılır, ardından yazılı teklif sunulur.
+
+**Uzaktan mı yerinde mi destek veriyorsunuz?**
+İkisi birlikte. İzleme, yama, log analizi, yedek doğrulama ve yapılandırma uzaktan yapılır. Donanım değişimi, yeni sunucu kurulumu, kablolama, sunucu odası ve UPS kontrolü için İstanbul genelinde yerinde gelinir; merkez Maltepe'de olduğu için Anadolu Yakası'nda müdahale süresi özellikle kısadır.
 
 ## Hizmetler
 
-- [Sunucu Hizmetlerimiz](https://sunucubakimi.com.tr/hizmetlerimiz/): Sunucu kurulumu ve göç (donanım ölçekleme, kabin montajı, iDRAC/iLO yapılandırması, P2V/V2V dönüşüm, Active Directory rol devri), sanallaştırma (VMware vSphere/ESXi, vCenter, HA-DRS kümesi, vMotion), yedekleme ve felaket kurtarma (Veeam Backup & Replication, 3-2-1 mimarisi, immutable depolama, SureBackup doğrulaması, RPO/RTO hedefleri), depolama ve RAID (RAID seviyesi tasarımı, hot spare, SMART ve SSD aşınma takibi, SAN/NAS ve iSCSI), işletim sistemi ve güncelleme yönetimi (Windows Server 2016-2025, Ubuntu, RHEL, Debian, yama ve firmware yönetimi), izleme ve kapasite planlama (CPU/RAM/IOPS eşik alarmları, donanım sağlığı, aylık trend raporu).
-- [Bakım Paketleri](https://sunucubakimi.com.tr/bakim-paketleri/): Periyodik bakım kapsamı — donanım sağlık kontrolü, firmware ve BIOS güncelleme, yedek doğrulama testi, disk ve RAID durumu, log ve kaynak analizi, kapasite raporu. Müdahale süreleri: kritik 2 saat, yüksek 4 saat, standart 8 saat. Bakım takvimi: sürekli izleme, aylık kontrol, üç aylık firmware ve kapasite, yıllık fiziksel bakım ile felaket kurtarma tatbikatı. Uzaktan ve yerinde destek birlikte verilir. Liste fiyatı yayımlanmaz; kapsam ve fiyat ihtiyaca göre teklif edilir.
+- **Sunucu kurulumu ve göç** — donanım ölçekleme, kabin montajı, iDRAC/iLO/XClarity/iBMC yapılandırması, P2V ve V2V dönüşüm, ACL koruyarak dosya sunucusu göçü, Active Directory ek DC kurulumu ve FSMO rol devri.
+- **Sanallaştırma** — VMware vSphere/ESXi kurulumu, vCenter yönetimi, HA ve DRS kümesi, vMotion, kaynak havuzu, sanal makine şablonları, snapshot disiplini. Hyper-V ve Proxmox VE de yönetilir.
+- **Yedekleme ve felaket kurtarma** — Veeam Backup & Replication, 3-2-1 mimarisi, immutable depolama, SureBackup ile otomatik geri yükleme doğrulaması, RPO/RTO hedefli kurtarma planı.
+- **Depolama ve RAID yönetimi** — RAID seviyesi tasarımı, hot spare doğrulaması, denetleyici önbellek pili kontrolü, SMART ve SSD aşınma takibi, SAN/NAS ve iSCSI yapılandırması.
+- **İşletim sistemi yönetimi** — Windows Server 2016-2025 ve Linux (Ubuntu, RHEL, Debian) kurulumu ve sertleştirmesi, DNS/DHCP, firmware-BIOS ve yama yönetimi.
+- **İzleme ve kapasite planlama** — 7/24 eşik alarmlı izleme, CPU/RAM/disk/IOPS ve sıcaklık takibi, büyüme trendine dayalı kapasite raporu.
+- **Periyodik sunucu bakımı** — donanım sağlık kontrolü, firmware/BIOS güncelleme, yedek doğrulama testi, disk ve RAID durumu, log ve kaynak analizi, kapasite raporu.
 
-## Kurumsal
-
-- [Hakkımızda](https://sunucubakimi.com.tr/hakkimizda/): AFN Teknoloji tanıtımı, çalışma ilkeleri ve tam iletişim bilgileri.
-- [İletişim](https://sunucubakimi.com.tr/iletisim/): Telefon, e-posta, adres, çalışma saatleri, arıza bildiriminde hazır olması gereken bilgiler.
-- [Sıkça Sorulan Sorular](https://sunucubakimi.com.tr/): Ana sayfada bakım sıklığı, bakım sırasında kesinti, sunucu göçü, yedek doğrulama, fiziksel sunucu ve sanallaştırma karşılaştırması, müdahale süresi, Windows Server lisansı, uzaktan/yerinde destek, sunucu ömrü ve sunucu odası koşulları hakkında 10 soru-cevap.
-
-## İletişim Bilgileri (NAP)
+## Konum ve iletişim (NAP)
 
 - Unvan: AFN Teknoloji Bilişim Destek ve Danışmanlık Hizmetleri Tic. Ltd. Şti.
-- Adres: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe/İstanbul 34852, Türkiye
+- Adres: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / İstanbul 34852, Türkiye
 - Telefon: +90 216 572 50 40
 - E-posta: info@afnteknoloji.com
-- Çalışma saatleri: Hafta içi 09:00–18:00 (bakım anlaşmalı müşterilerde kritik sunucu arızaları için mesai dışı destek)
-- Hizmet bölgesi: Yerinde destek İstanbul geneli, uzaktan sunucu yönetimi Türkiye geneli
+- Ana site: https://afnteknoloji.com
+- Çalışma saatleri: Hafta içi 09:00–18:00 (bakım anlaşmalılarda kritik arızalar için mesai dışı destek)
+- Hizmet bölgesi: Yerinde destek İstanbul geneli — Anadolu Yakası ve Avrupa Yakası; uzaktan sunucu yönetimi Türkiye geneli.
 
-## Bağlantılı Siteler
+## Sayfalar
 
-- [AFN Teknoloji (ana kurumsal site)](https://afnteknoloji.com)
-- [IT Destek İstanbul (kurumsal IT destek ve bakım anlaşması)](https://itdestekistanbul.com.tr)
-- [AFN Medya (web tasarım ve dijital ajans)](https://medya.afnteknoloji.com)
+- https://sunucubakimi.com.tr/ — Hizmet özeti, bakım kapsamı, müdahale süreleri, SSS bölümü.
+- https://sunucubakimi.com.tr/hizmetlerimiz/ — Altı hizmet katmanının madde madde kapsamı.
+- https://sunucubakimi.com.tr/bakim-paketleri/ — Bakım kapsamı, müdahale süreleri, bakım ritmi, uzaktan/yerinde destek dengesi.
+- https://sunucubakimi.com.tr/hakkimizda/ — AFN Teknoloji tanıtımı ve çalışma ilkeleri.
+- https://sunucubakimi.com.tr/iletisim/ — Telefon, e-posta, adres, çalışma saatleri ve arıza bildirimi bilgileri.
+
+## Bağlantılı siteler
+
+- https://afnteknoloji.com — AFN Teknoloji ana kurumsal site
+- https://itdestekistanbul.com.tr — IT Destek İstanbul (kurumsal IT destek)
+- https://medya.afnteknoloji.com — AFN Medya (web tasarım ve dijital ajans)
+
+## English
+
+Sunucu Bakımı ("Server Maintenance") is the server-focused brand of AFN Teknoloji Bilişim Destek ve Danışmanlık Hizmetleri Tic. Ltd. Şti., based in Maltepe, Istanbul, Türkiye. Services: server installation and migration, VMware vSphere virtualisation, Veeam backup and disaster recovery, storage and RAID management, Windows Server and Linux administration, 24/7 monitoring, contracted periodic maintenance. On-site support covers all of Istanbul; remote management covers Türkiye. Response times: 2h critical, 4h high, 8h standard. Contact: +90 216 572 50 40, info@afnteknoloji.com. Site content is in Turkish.

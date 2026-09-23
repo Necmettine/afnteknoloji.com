@@ -39,27 +39,45 @@ const jsonLd = {
         "@type": "ImageObject",
         "url": "https://turkiyebilisim.com.tr/turkiyebilisim-logo.png",
       },
-      "description": "Kurumsal BT altyapısı, sistem güvenliği, veri yedekleme ve ağ altyapısı alanlarında uzman danışmanlık ve destek hizmetleri.",
+      "description": "İstanbul merkezli kurumsal BT altyapısı, sistem güvenliği, veri yedekleme ve ağ altyapısı alanlarında uzman danışmanlık ve destek hizmetleri.",
       "foundingDate": "2014",
+      "telephone": "+90-216-572-50-40",
+      "email": "info@turkiyebilisim.com.tr",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6",
+        "addressLocality": "Maltepe",
+        "addressRegion": "İstanbul",
+        "postalCode": "34852",
+        "addressCountry": "TR",
+      },
+      "areaServed": [
+        { "@type": "City", "name": "İstanbul" },
+        { "@type": "Country", "name": "Türkiye" },
+      ],
       "knowsAbout": [
         "Sistem Danışmanlığı", "BT Güvenliği", "Veri Yedekleme",
-        "Microsoft 365", "VMware", "Veeam", "Fortinet", "Huawei", "Ağ Altyapısı"
+        "Microsoft 365", "VMware", "Veeam", "Fortinet", "Huawei", "Ağ Altyapısı",
+        "Kurumsal IT Destek", "Sunucu Bakımı", "Yardım Masası"
       ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",
         "telephone": "+90-216-572-50-40",
+        "email": "destek@turkiyebilisim.com.tr",
+        "areaServed": "TR",
         "availableLanguage": ["Turkish", "English"],
         "url": "https://turkiyebilisim.com.tr/iletisim",
       },
     },
     {
-      "@type": "LocalBusiness",
+      "@type": ["LocalBusiness", "ProfessionalService"],
       "@id": "https://turkiyebilisim.com.tr/#localbusiness",
       "name": "Türkiye Bilişim",
+      "parentOrganization": { "@id": "https://turkiyebilisim.com.tr/#organization" },
       "url": "https://turkiyebilisim.com.tr",
       "image": "https://turkiyebilisim.com.tr/turkiyebilisim-logo.png",
-      "description": "Kurumsal BT altyapısı, sistem güvenliği ve veri yedekleme çözümleri.",
+      "description": "İstanbul Maltepe ve Beylikdüzü ofislerinden kurumsal BT destek, sistem güvenliği, sunucu bakımı ve veri yedekleme hizmetleri.",
       "priceRange": "$$",
       "telephone": "+90-216-572-50-40",
       "email": "info@turkiyebilisim.com.tr",
@@ -84,10 +102,14 @@ const jsonLd = {
           "closes": "18:00",
         },
       ],
-      "areaServed": "TR",
+      "areaServed": [
+        { "@type": "City", "name": "İstanbul" },
+        { "@type": "Country", "name": "Türkiye" },
+      ],
       "serviceType": [
         "BT Danışmanlığı", "Sistem Kurulum", "Ağ Güvenliği",
-        "Veri Yedekleme", "Microsoft 365", "Teknik Destek"
+        "Veri Yedekleme", "Microsoft 365", "Teknik Destek",
+        "Kurumsal IT Destek", "Sunucu Bakım ve Destek", "Yardım Masası"
       ],
     },
     {
@@ -114,7 +136,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-[#0A0E1A] text-white antialiased">
+      <body className="antialiased">
         {children}
         <CookieBanner />
         <AnalyticsManager />

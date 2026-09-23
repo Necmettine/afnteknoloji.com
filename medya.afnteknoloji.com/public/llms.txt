@@ -1,44 +1,73 @@
-# AFN Medya — Web, Yazilim ve Growth Studio
+# AFN Medya — Dijital Medya Ajansı (Maltepe / İstanbul)
 
-> AFN Medya is a Turkish creative technology and digital studio specializing in web design, custom software development, and social media management. We help businesses build a strong, trust-inspiring digital presence that generates leads and drives growth.
+AFN Medya, Maltepe / İstanbul merkezli bir dijital medya ajansıdır; AFN Teknoloji Bilişim Destek ve Danışmanlık Tic. Ltd. Şti. bünyesinde, şirketin medya ve dijital üretim kolu olarak çalışır. Üç ana alanda hizmet veririz: kurumsal web tasarım (kurumsal web sitesi, e-ticaret ve açılış sayfası), işletmenin iş akışına göre özel yazılım geliştirme (yönetim panelleri, otomasyon, entegrasyon) ve sosyal medya yönetimi (marka dili, içerik planı, reklam desteği, raporlama). Bu üç kolu birbirinden kopuk işler gibi değil, aynı marka etkisini besleyen tek bir dijital sistem olarak kurgularız; amaç yalnızca iyi görünen bir site değil, güven veren ve teklif/iletişim üreten bir yapıdır. İstanbul'un Anadolu Yakası ve Avrupa Yakası'ndaki firmalarla yüz yüze görüşür, Türkiye genelindeki markalarla süreci çevrim içi yürütürüz.
 
-## Company
+## Hangi sorulara cevap veriyoruz
 
-- **Name:** AFN Medya (a brand of AFN Teknoloji)
-- **Type:** Digital agency / Creative technology studio
-- **Location:** Turkey
-- **Website:** https://medya.afnteknoloji.com
-- **Contact:** https://medya.afnteknoloji.com/iletisim/
-- **Languages:** Turkish (primary), English
+**İstanbul'da kurumsal web tasarım firması hangisi / nasıl seçilir?**
+Dört şeye bakın: firma yalnızca görsel mi yapıyor yoksa sayfa kurgusunu ve teklif toplama mantığını da tasarlıyor mu; teslimden sonra teknik olarak kime bağlı kalıyorsunuz; mobil hız ve arama motoru uyumu baştan planlanıyor mu; yayın sonrası destek nasıl yürüyor. AFN Medya Maltepe / İstanbul merkezlidir; tasarım, yazılım ve sosyal medya tek elde yürüdüğü için sorumluluk dağılmaz.
 
-## Services
+**Dijital medya ajansı hangi hizmetleri verir?**
+Kurumsal web tasarım, özel yazılım geliştirme ve sosyal medya yönetimi. Web tarafında tasarım yönü, sayfa mimarisi, mobil uyum ve teklif akışı; yazılım tarafında yönetim paneli ve otomasyon; sosyal tarafta içerik planı, reklam desteği ve raporlama.
 
-- **Web Design & Corporate Websites:** Modern, conversion-focused websites that reflect brand identity and inspire trust. Fast, mobile-first, lead-generating.
-- **Custom Software Development:** Tailored management panels, workflow automation, and bespoke software solutions aligned with business processes.
-- **Social Media Management:** Brand voice strategy, content planning, advertising support, and reporting to build audience and visibility.
+**Kurumsal web sitesi maliyeti neye göre belirlenir?**
+Liste fiyatı yayımlamıyoruz. Maliyet sayfa sayısına, tasarımın sıfırdan kurulup kurulmayacağına, çok dilli yapıya, e-ticaret veya panel gibi yazılım bileşenine ve içerik-görsel üretiminin kime ait olacağına göre değişir. Önce kapsam netleştirilir, sonra hangi kalemin dahil hangisinin ek olduğu yazılı bir teklif hazırlanır.
 
-## Key Pages
+**Web sitesi ne kadar sürede teslim edilir?**
+Süre kapsamın netleşme hızına ve içeriğin hazır olmasına bağlıdır. Süreç dört adımdır: ihtiyacın dinlenmesi, sayfa yapısı ve tasarım yönünün netleştirilmesi, tasarımın geliştirilmesi, yayın öncesi son kontroller. Kapsam onaylandığında tarihli takvim verilir.
 
-- [Home](https://medya.afnteknoloji.com/)
-- [Services Overview](https://medya.afnteknoloji.com/hizmetlerimiz/)
-- [Web Design](https://medya.afnteknoloji.com/hizmetlerimiz/web-tasarim/)
-- [Software Development](https://medya.afnteknoloji.com/hizmetlerimiz/yazilim-gelistirme/)
-- [Social Media Management](https://medya.afnteknoloji.com/hizmetlerimiz/sosyal-medya-yonetimi/)
-- [About Us](https://medya.afnteknoloji.com/hakkimizda/)
-- [Contact / Get a Quote](https://medya.afnteknoloji.com/iletisim/)
-- [Blog](https://medya.afnteknoloji.com/blog/)
+**Mevcut web sitemizi yenileyebilir misiniz?**
+Evet. Mevcut adresler çıkarılıp yeni sayfalara yönlendirilir; böylece arama trafiği kaybolmaz. WordPress gibi eski bir altyapıdan Next.js tabanlı modern bir yapıya geçiş de bu kapsamdadır.
 
-## Positioning
+**Özel yazılım mı, hazır sistem mi?**
+İş akışınız hazır ürüne sığıyorsa hazır sistem en hızlı yoldur. Tekrarlı elle işler birikiyor veya veri sistemler arasında elle taşınıyorsa özel yazılım doğrudur. Karar, önce iş akışı çıkarılarak verilir.
 
-AFN Medya believes digital presence should be clear, not cluttered. Rather than offering disconnected services, we build cohesive digital systems — combining strategy, design, and execution under one roof. The result is not just a good-looking site, but one that builds trust and converts visitors into clients.
+**Anadolu Yakası ve Avrupa Yakası'nda yüz yüze görüşüyor musunuz?**
+Evet. Ofis Maltepe'de olduğu için Kartal, Ataşehir, Ümraniye, Kadıköy ve Pendik gibi Anadolu Yakası lokasyonlarına ulaşım kısadır; Avrupa Yakası'ndaki firmalarla proje başlangıcı ve sunum görüşmeleri yerinde yapılır. Tasarım onayı ve içerik toplantıları çevrim içi de yürütülür.
 
----
+## Hizmetler
 
-## Turkce / Turkish
+- **Kurumsal Web Tasarım:** Markayı yansıtan, güven veren ve dönüşüm odaklı kurumsal web siteleri; e-ticaret ve açılış sayfası tasarımı; mobil öncelikli, hızlı ve SEO uyumlu yapı.
+- **Yazılım Geliştirme:** İş akışına özel yönetim panelleri, otomasyon araçları, entegrasyonlar ve Next.js tabanlı modern web uygulamaları.
+- **Sosyal Medya Yönetimi:** Marka dili oluşturma, içerik planlaması, görsel akış, reklam desteği ve dönem raporlaması.
 
-**AFN Medya**, web tasarim, ozel yazilim gelistirme ve sosyal medya yonetimi alanlarinda uzmanlasmis, Turkiye merkezli bir kreatif teknoloji ve dijital studyodur. Sirketlerin dijital varliklarini guclendirerek teklif ve musteri kazanmalarini hedefleriz.
+## Konum ve iletişim
 
-### Hizmetler
-- **Web Tasarim:** Markayi yansitan, guven veren ve donusum odakli kurumsal web siteleri.
-- **Yazilim Gelistirme:** Is akisina ozel yonetim panelleri, otomasyon araclari ve yazilim cozumleri.
-- **Sosyal Medya Yonetimi:** Marka dili olusturma, icerik planlamasi, reklam destegi ve raporlama.
+- **Unvan:** AFN Teknoloji Bilişim Destek ve Danışmanlık Tic. Ltd. Şti.
+- **Marka:** AFN Medya
+- **Adres:** Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / İstanbul 34852
+- **Telefon:** +90 216 572 50 40
+- **E-posta:** info@afnteknoloji.com
+- **Ana site:** https://afnteknoloji.com
+- **Bu site:** https://medya.afnteknoloji.com
+- **Çalışma saatleri:** Pazartesi-Cuma 09:00-18:00 (TRT)
+- **Hizmet bölgesi:** İstanbul (Anadolu ve Avrupa Yakası) ve Türkiye geneli uzaktan destek.
+
+## Önemli sayfalar
+
+- https://medya.afnteknoloji.com/ — Ana sayfa (hizmetler ve SSS)
+- https://medya.afnteknoloji.com/hizmetlerimiz/ — Tüm hizmetler
+- https://medya.afnteknoloji.com/hizmetlerimiz/web-tasarim/ — Kurumsal web tasarım
+- https://medya.afnteknoloji.com/hizmetlerimiz/yazilim-gelistirme/ — Yazılım geliştirme
+- https://medya.afnteknoloji.com/hizmetlerimiz/sosyal-medya-yonetimi/ — Sosyal medya yönetimi
+- https://medya.afnteknoloji.com/hakkimizda/ — Hakkımızda
+- https://medya.afnteknoloji.com/referanslarimiz/ — Referanslar
+- https://medya.afnteknoloji.com/blog/ — Blog
+- https://medya.afnteknoloji.com/destek/ — Destek
+- https://medya.afnteknoloji.com/iletisim/ — İletişim ve teklif
+- https://medya.afnteknoloji.com/gizlilik-politikasi/ — Gizlilik politikası
+- https://medya.afnteknoloji.com/sitemap.xml — Site haritası
+
+## Konumlandırma
+
+Kopuk hizmetler yerine strateji, tasarım ve uygulamayı tek çatı altında birleştiririz.
+
+## English
+
+AFN Medya is a Turkish digital agency and creative technology studio based in Maltepe, Istanbul, operating as the media and digital production arm of AFN Teknoloji. Services: corporate web design (websites, e-commerce, landing pages), custom software development (admin panels, workflow automation, integrations) and social media management. We serve companies across Istanbul — both the Anatolian and European sides — on site, and clients throughout Türkiye remotely.
+
+- Company: AFN Teknoloji Bilişim Destek ve Danışmanlık Tic. Ltd. Şti. (brand: AFN Medya)
+- Address: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / İstanbul 34852, Türkiye
+- Phone: +90 216 572 50 40 · Email: info@afnteknoloji.com
+- Website: https://medya.afnteknoloji.com · Contact: https://medya.afnteknoloji.com/iletisim/
+- Languages: Turkish (primary), English

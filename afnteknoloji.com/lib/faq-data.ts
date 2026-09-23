@@ -17,6 +17,27 @@ export const faqs = [
     ],
   },
   {
+    category: "Konum ve Bölge",
+    questions: [
+      {
+        q: "İstanbul'da kurumsal IT destek firması arıyoruz, nerelere yerinde hizmet veriyorsunuz?",
+        a: "İstanbul'un hem Anadolu hem Avrupa yakasına yerinde destek veriyoruz. Merkez ofisimiz Maltepe Zümrütevler'de; Avrupa yakasında Beylikdüzü, Trakya bölgesinde ise Malkara ofisimiz bulunuyor. Türkiye'nin geri kalanına uzaktan destek sağlıyor, gerektiğinde yerinde müdahale planlıyoruz.",
+      },
+      {
+        q: "Sunucu bakım anlaşması nasıl yapılır?",
+        a: "Önce ücretsiz bir envanter çıkarıyoruz: kaç kullanıcı, kaç sunucu, hangi cihaz ve lisanslar var. Ardından kullanıcı ve cihaz sayısına göre aylık sabit ücretli bir bakım sözleşmesi hazırlıyoruz. Sözleşme; sunucu kurulum ve güncellemeleri, performans izleme, kapasite planlaması, VMware ve Hyper-V yönetimi ile periyodik kontrolleri kapsar. Hangi işin aylık bakıma dahil, hangisinin proje bazlı olduğu yazılı olarak belirtilir.",
+      },
+      {
+        q: "Bilgi işlem departmanımızı dış kaynağa verebilir miyiz?",
+        a: "Evet. Şirketinizin bilgi işlem sorumluluğunu tek sözleşmeyle üstleniyoruz: kullanıcı yardım masası, sunucu, ağ, güvenlik duvarı, yedekleme ve Microsoft 365 yönetimi dahil. Kendi BT personeliniz varsa iç ekip günlük işleri yürütür, biz sunucu, ağ ve güvenlik tarafında uzman desteği veririz.",
+      },
+      {
+        q: "Ofisinize nasıl ulaşabiliriz?",
+        a: "Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / İstanbul 34852 adresindeyiz. Telefon: +90 216 572 50 40, e-posta: info@afnteknoloji.com. Hafta içi 09:00–18:00 arası açığız, acil durumlarda 7/24 ulaşabilirsiniz.",
+      },
+    ],
+  },
+  {
     category: "Teknik Destek",
     questions: [
       {

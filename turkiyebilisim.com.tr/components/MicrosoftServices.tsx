@@ -95,9 +95,9 @@ const services = [
 
 export default function MicrosoftServices() {
   return (
-    <section className="section-shell relative overflow-hidden py-24" style={{ background: "linear-gradient(135deg, #050810 0%, #0D1525 50%, #050810 100%)" }}>
-      <div className="absolute inset-0 opacity-[0.04]"
-        style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+    <section className="section-shell relative overflow-hidden py-24" style={{ background: "linear-gradient(135deg, #EFF6FF 0%, #E0F2FE 50%, #F0F9FF 100%)" }}>
+      <div className="absolute inset-0 opacity-[0.6]"
+        style={{ backgroundImage: "radial-gradient(circle, rgba(6,182,212,0.08) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
@@ -106,7 +106,7 @@ export default function MicrosoftServices() {
             <span className="text-[#06B6D4] text-sm font-semibold tracking-widest uppercase">Microsoft Silver Partner</span>
           </div>
           <h2 className="text-4xl font-extrabold mb-4">Microsoft Silver Partner <span className="text-gradient">Hizmetlerimiz</span></h2>
-          <p className="mx-auto max-w-2xl text-base leading-7 text-slate-400">
+          <p className="mx-auto max-w-2xl text-base leading-7 text-slate-600">
             Microsoft 365, CSP Exchange, SharePoint, OneDrive, Azure Yedekleme ve daha fazlası için
             lisans, kurulum ve destek hizmeti.
           </p>
@@ -140,8 +140,8 @@ function ServiceCard({ name, icon, desc }: { name: string; icon: string; desc: s
       <div className="mb-4 group-hover:scale-110 transition-transform w-10 h-10">
         {Icon ? <Icon size={40} /> : null}
       </div>
-      <h3 className="font-bold text-white mb-2">{name}</h3>
-      <p className="text-sm leading-7 text-slate-400">{desc}</p>
+      <h3 className="font-bold text-slate-900 mb-2">{name}</h3>
+      <p className="text-sm leading-7 text-slate-600">{desc}</p>
     </div>
   );
 }

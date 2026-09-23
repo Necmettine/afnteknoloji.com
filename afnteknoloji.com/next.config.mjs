@@ -1,4 +1,4 @@
-/** @type {import('next').NextConfig} */
+﻿/** @type {import('next').NextConfig} */
 const securityHeaders = [
   {
     key: "X-Frame-Options",
@@ -163,6 +163,38 @@ const nextConfig = {
       {
         source: "/1-sanallastirma.html",
         destination: "/hizmetlerimiz",
+        permanent: true,
+      },
+      // Eski ASP sitesinden kalan ve hâlâ arama indekslerinde duran adresler.
+      // 404 döndükleri için link değeri akmıyordu; kalıcı yönlendirmeyle karşılıklarına bağlanır.
+      {
+        source: "/indexe.asp",
+        destination: "/en",
+        permanent: true,
+      },
+      {
+        source: "/index.asp",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/Referanslar.asp",
+        destination: "/referanslarimiz",
+        permanent: true,
+      },
+      {
+        source: "/Ag-guvenligi-cozumleri.asp",
+        destination: "/cozumlerimiz/ag-ve-internet-guvenligi-cozumleri",
+        permanent: true,
+      },
+      {
+        source: "/hizmetler:n(\\d*).html",
+        destination: "/hizmetlerimiz",
+        permanent: true,
+      },
+      {
+        source: "/index.html",
+        destination: "/",
         permanent: true,
       },
     ];

@@ -22,24 +22,40 @@ export default function SchemaMarkup() {
       postalCode: NAP.postalCode,
       addressCountry: "TR",
     },
+    telephone: NAP.phoneSchema,
+    email: NAP.email,
     contactPoint: [
       {
         "@type": "ContactPoint",
         telephone: NAP.phoneSchema,
+        email: NAP.email,
         contactType: "customer service",
         availableLanguage: ["Turkish", "English"],
         areaServed: "TR",
       },
+    ],
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
+    knowsAbout: [
+      "İş akışı otomasyonu",
+      "Onay süreci otomasyonu",
+      "Yapay zeka otomasyonu",
+      "ERP entegrasyonu",
+      "Doküman ve belge akışı otomasyonu",
     ],
     sameAs: [PARENT_SITE, ...SISTER_SITES.map((site) => site.url)],
   };
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["ProfessionalService", "LocalBusiness"],
     "@id": `${SITE_URL}/#localbusiness`,
     name: SITE_NAME,
     legalName: NAP.legalName,
+    description:
+      "Maltepe/İstanbul merkezli iş akışı ve onay süreci otomasyonu: talep-onay zincirleri, doküman akışları, ERP ve e-posta sistemleri arasında veri köprüleri. İstanbul'un Anadolu ve Avrupa yakasında yerinde, Türkiye genelinde uzaktan hizmet.",
     telephone: NAP.phoneSchema,
     email: NAP.email,
     url: SITE_URL,
@@ -57,10 +73,13 @@ export default function SchemaMarkup() {
       latitude: NAP.geo.latitude,
       longitude: NAP.geo.longitude,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Türkiye",
-    },
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "AdministrativeArea", name: "İstanbul Anadolu Yakası" },
+      { "@type": "AdministrativeArea", name: "İstanbul Avrupa Yakası" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
+    openingHours: "Mo-Fr 09:00-18:00",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -69,6 +88,12 @@ export default function SchemaMarkup() {
         closes: "18:00",
       },
     ],
+    parentOrganization: {
+      "@type": "Organization",
+      name: "AFN Teknoloji",
+      url: PARENT_SITE,
+    },
+    sameAs: [PARENT_SITE, ...SISTER_SITES.map((site) => site.url)],
   };
 
   const serviceSchema = {
@@ -81,10 +106,10 @@ export default function SchemaMarkup() {
       name: SITE_NAME,
       url: SITE_URL,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Türkiye",
-    },
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "İş Akışı Otomasyonu Hizmetleri",

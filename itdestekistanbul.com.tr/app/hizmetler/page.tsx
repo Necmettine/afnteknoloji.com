@@ -113,6 +113,12 @@ export default function HizmetlerPage() {
             yönetimine kadar tüm kurumsal bilişim ihtiyaçlarınız için tek
             muhatap.
           </p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-400">
+            Yerinde teknik destek İstanbul&apos;un tüm ilçelerini kapsar.
+            Maltepe&apos;deki merkezimizden Anadolu Yakası ve Avrupa
+            Yakası&apos;ndaki ofislere ekip yönlendiriyor, Türkiye genelindeki
+            şubelerinize uzaktan destek veriyoruz.
+          </p>
         </div>
       </section>
 

@@ -9,6 +9,8 @@ export default function SchemaMarkup() {
     url: SITE_URL,
     description:
       "Satış süreci ve CRM otomasyonu: potansiyel müşteri kaydı, teklif üretimi, hatırlatma zincirleri, görev atama, tahsilat takibi ve ERP entegrasyonu. AFN Teknoloji markasıdır.",
+    telephone: NAP.phoneSchema,
+    email: NAP.email,
     parentOrganization: {
       "@type": "Organization",
       name: "AFN Teknoloji",
@@ -42,9 +44,12 @@ export default function SchemaMarkup() {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    additionalType: "https://schema.org/ProfessionalService",
     "@id": `${SITE_URL}/#localbusiness`,
     name: SITE_NAME,
     legalName: NAP.legalName,
+    description:
+      "Maltepe/İstanbul merkezli satış süreci ve CRM otomasyonu hizmeti: potansiyel müşteri kaydı, teklif üretimi ve takip zinciri, görev atama, vade ve sözleşme uyarıları, Wolvox/Netsis ERP senkronu. İstanbul'un Anadolu ve Avrupa Yakası'nda yerinde, Türkiye genelinde uzaktan.",
     telephone: NAP.phoneSchema,
     email: NAP.email,
     url: SITE_URL,
@@ -62,10 +67,18 @@ export default function SchemaMarkup() {
       latitude: NAP.geo.latitude,
       longitude: NAP.geo.longitude,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Türkiye",
-    },
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "AdministrativeArea", name: "İstanbul Anadolu Yakası" },
+      { "@type": "AdministrativeArea", name: "İstanbul Avrupa Yakası" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
+    sameAs: [
+      PARENT_SITE,
+      "https://crmyapayzeka.com.tr",
+      "https://itdestekistanbul.com.tr",
+      "https://www.linkedin.com/company/afn-teknoloji-bili%C5%9Fim-destek-ve-dan%C4%B1%C5%9Fmanl%C4%B1k-hizmetleri/",
+    ],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -85,10 +98,10 @@ export default function SchemaMarkup() {
       name: SITE_NAME,
       url: SITE_URL,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Türkiye",
-    },
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Satış ve CRM Otomasyonu Hizmetleri",

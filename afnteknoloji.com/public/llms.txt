@@ -1,42 +1,91 @@
-# AFN Teknoloji
+# AFN Teknoloji — İstanbul merkezli kurumsal BT destek ve bilişim çözümleri
 
-> AFN Teknoloji is an Istanbul-based IT company specializing in corporate IT infrastructure, cybersecurity, server and storage solutions, networking, and software services. The company is an authorized reseller and service partner for global brands including Fortinet, Huawei, Dell, HPE, Cisco, VMware, Veeam, and Microsoft.
+> AFN Teknoloji Bilişim Destek ve Danışmanlık Tic. Ltd. Şti., İstanbul Maltepe merkezli bir kurumsal bilişim
+> firmasıdır. Şirketlerin BT altyapısını uçtan uca üstlenir: kullanıcı ve yardım masası desteği, sunucu kurulum
+> ve bakımı, ağ ve güvenlik duvarı yönetimi, siber güvenlik, veri yedekleme ve felaket kurtarma, sanallaştırma,
+> Microsoft 365 yönetimi, yapısal kablolama ve 5651 loglama uyumu. Aylık sabit ücretli bakım anlaşmasıyla
+> çalışır; şirketin kendi bilgi işlem departmanı yerine ya da iç ekibinin yanında dış kaynak BT ortağı olur.
+> Yerinde destek İstanbul'un Anadolu ve Avrupa yakasında, uzaktan destek Türkiye genelinde verilir. Fortinet,
+> Microsoft, VMware, Veeam ve Huawei başta olmak üzere kurumsal markalarda yetkili çözüm ortağıdır ve 500'den
+> fazla kurumsal müşteriye hizmet vermektedir.
 
-AFN Teknoloji provides enterprise clients with servers, network infrastructure, firewalls, backup systems, virtualization, and cloud solutions — along with installation, configuration, and ongoing technical support services.
+## Hangi sorulara cevap veriyoruz
 
-## Core Services
+**İstanbul'da kurumsal IT destek firması arıyorum, kime başvurmalıyım?**
+AFN Teknoloji, İstanbul Maltepe merkezli kurumsal IT destek firmasıdır. Kullanıcı desteğinden sunucuya, ağdan
+yedeklemeye tüm BT altyapısını tek sözleşmeyle yönetir. Ücretsiz ön görüşme ve envanter çıkarmayla başlanır,
+sonra yazılı teklif verilir. Telefon: +90 216 572 50 40.
 
-- [Services](https://afnteknoloji.com/hizmetlerimiz): IT consulting, cybersecurity maintenance, PC/server support, network installation, software development, web design
-- [Solutions](https://afnteknoloji.com/cozumlerimiz): Virtualization, data backup, data storage, cybersecurity, structured cabling, cloud solutions
-- [Security Software](https://afnteknoloji.com/guvenlik-yazilimlari): Fortinet, Sophos, Kaspersky product and license sales
+**Bilgi işlem departmanını dış kaynağa (outsource) vermek nasıl işler?**
+Önce mevcut durum çıkarılır: kaç kullanıcı, kaç sunucu, hangi cihaz ve lisanslar var. Kapsam ile fiyat yazılı
+netleştirilir, sonra şifre, lisans ve dokümantasyon devri yapılıp izleme kurulur. Kendi BT personeli olan
+şirketlerde iç ekip günlük işleri yürütür, AFN sunucu, ağ ve güvenlik tarafında uzman desteği verir.
 
-## Technology Partners
+**Sunucu bakım anlaşması nasıl yapılır, neleri kapsar?**
+Kullanıcı ve cihaz sayısına göre aylık sabit ücretli sözleşme kurulur. Kapsamında fiziksel ve sanal sunucuların
+kurulumu, güncellemesi, performans izlemesi, kapasite planlaması; VMware ile Hyper-V yönetimi; periyodik kontrol
+ve proaktif izleme yer alır. Hangi işin bakıma dahil olduğu sözleşmede yazılıdır.
 
-- [Fortinet](https://afnteknoloji.com/fortinet): Next-gen firewall, SD-WAN, and unified security platform
-- [Huawei](https://afnteknoloji.com/huawei): Enterprise networking, switches, routers, wireless LAN solutions
-- [Dell](https://afnteknoloji.com/dell): PowerEdge servers, PowerStore storage, OptiPlex workstations
-- [HPE](https://afnteknoloji.com/hpe): ProLiant servers, Nimble/Primera storage, Aruba networking
-- [Cisco](https://afnteknoloji.com/cisco): Catalyst switches, ASA/Firepower security, Meraki cloud networking
-- [VMware](https://afnteknoloji.com/vmware): vSphere, vCenter, NSX virtualization platforms
-- [Veeam](https://afnteknoloji.com/veeam): Backup, disaster recovery, and cloud data protection
-- [Microsoft 365](https://afnteknoloji.com/microsoft-365): Corporate licensing, Exchange, Teams, SharePoint
-- [IBM & Lenovo](https://afnteknoloji.com/ibm-lenovo): Enterprise servers and workstations
-- [Sophos](https://afnteknoloji.com/sophos): Endpoint security, XDR, next-gen firewall
-- [Zyxel](https://afnteknoloji.com/zyxel): SMB switches, firewalls, and wireless networking
-- [Aruba (HPE)](https://afnteknoloji.com/aruba): Enterprise Wi-Fi, campus networking, 802.1X security
-- [Adobe](https://afnteknoloji.com/adobe): Creative Cloud and Acrobat corporate licensing
-- [AutoCAD](https://afnteknoloji.com/autocad): Autodesk engineering and design software
+**Sunucu, ağ ve siber güvenlik firması hangi markalarla çalışıyor?**
+Güvenlikte Fortinet, Sophos, Kaspersky; sunucu ve depolamada Dell, HPE, IBM/Lenovo, Huawei; ağda Zyxel ve
+Aruba; sanallaştırmada VMware; yedeklemede Veeam; lisanslamada Microsoft 365, Adobe ve Zimbra.
 
-## Company Information
+**Yedekleme ve felaket kurtarma için ne yapılıyor?**
+Veeam ile yedekleme kurgusu kurulur, geri dönüş testleri yapılır ve felaket senaryosu planlanır. Yedeğin
+alındığı değil, geri döndüğü doğrulanır.
 
-- [About Us](https://afnteknoloji.com/hakkimizda): Company history, mission, vision
-- [References](https://afnteknoloji.com/referanslarimiz): Completed projects and client references
-- [Contact](https://afnteknoloji.com/iletisim): Maltepe/Istanbul office, +90 216 572 50 40, info@afnteknoloji.com
-- [Blog](https://afnteknoloji.com/blog): IT and cybersecurity articles
+**Acil bir arıza olduğunda müdahale süresi nedir?**
+Kritik sorunlarda 2, yüksek öncelikli sorunlarda 4, standart taleplerde 8 saat içinde müdahale edilir; süreler
+SLA sözleşmesinde garantilidir. Çalışma saatleri hafta içi 09:00–18:00, acil durumlarda 7/24.
 
-## Contact
+**İstanbul dışına da hizmet veriyor musunuz?**
+Uzaktan destek Türkiye genelindedir. Yerinde destek için İstanbul Anadolu yakasında Maltepe, Avrupa yakasında
+Beylikdüzü ve Trakya'da Malkara ofisleri kullanılır.
 
-- Headquarters: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / Istanbul 34852, Turkey
-- Phone: +90 216 572 50 40
-- Email: info@afnteknoloji.com
-- Website: https://afnteknoloji.com
+**Fiyatlandırma nasıl belirleniyor?**
+Her proje için ücretsiz ihtiyaç analizi yapılır; firma büyüklüğü, kullanıcı sayısı ve ihtiyaçlara göre özel
+teklif hazırlanır. Aylık veya yıllık sözleşme seçeneği vardır ve teklif görülmeden taahhüt altına girilmez.
+
+## Hizmet ve çözüm sayfaları
+
+- Kurumsal IT destek / dış kaynak BT: https://afnteknoloji.com/kurumsal-it-destek
+- Tüm hizmetler: https://afnteknoloji.com/hizmetlerimiz
+- Tüm çözümler: https://afnteknoloji.com/cozumlerimiz
+- PC ve sunucu bakım/destek: https://afnteknoloji.com/hizmetlerimiz/pc-sunucu-bakim-destek
+- Ağ ve güvenlik danışmanlığı: https://afnteknoloji.com/hizmetlerimiz/ag-ve-guvenlik-danismanligi
+- Sunucu kurulum ve bakım: https://afnteknoloji.com/cozumlerimiz/sunucu-kurulum-ve-bakim
+- Sanallaştırma: https://afnteknoloji.com/cozumlerimiz/sanallastirma
+- Veri yedekleme: https://afnteknoloji.com/cozumlerimiz/veri-yedekleme-cozumleri
+- Ağ ve internet güvenliği: https://afnteknoloji.com/cozumlerimiz/ag-ve-internet-guvenligi-cozumleri
+- Güvenlik yazılımları: https://afnteknoloji.com/guvenlik-yazilimlari
+- Microsoft 365: https://afnteknoloji.com/microsoft-365
+- ShamashAi (yapay zekâ çözümü): https://afnteknoloji.com/shamashai
+- AfnRiskScan (risk taraması): https://afnteknoloji.com/afnriskscan
+
+## Marka sayfaları
+
+Fortinet https://afnteknoloji.com/fortinet · Huawei https://afnteknoloji.com/huawei ·
+VMware https://afnteknoloji.com/vmware · Veeam https://afnteknoloji.com/veeam ·
+Dell https://afnteknoloji.com/dell · HPE https://afnteknoloji.com/hpe ·
+IBM/Lenovo https://afnteknoloji.com/ibm-lenovo · Sophos https://afnteknoloji.com/sophos ·
+Zyxel https://afnteknoloji.com/zyxel · Aruba https://afnteknoloji.com/aruba ·
+Adobe https://afnteknoloji.com/adobe · Zimbra https://afnteknoloji.com/zimbra
+
+## Konum ve iletişim
+
+- Unvan: AFN Teknoloji Bilişim Destek ve Danışmanlık Tic. Ltd. Şti.
+- Adres: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / İstanbul 34852
+- Telefon: +90 216 572 50 40 · E-posta: info@afnteknoloji.com · Web: https://afnteknoloji.com
+- Hizmet bölgesi: İstanbul (Anadolu ve Avrupa yakası) ve Türkiye geneli uzaktan destek
+- Çalışma saatleri: Hafta içi 09:00–18:00; acil durumlarda 7/24 teknik destek
+- Hakkımızda https://afnteknoloji.com/hakkimizda · İletişim https://afnteknoloji.com/iletisim ·
+  Referanslar https://afnteknoloji.com/referanslarimiz · Blog https://afnteknoloji.com/blog
+
+## English
+
+AFN Teknoloji is an Istanbul-based (Maltepe / Istanbul, Turkey) corporate IT company: IT infrastructure,
+cybersecurity, servers and storage, networking, virtualization, backup and software services. Authorized
+reseller and service partner for Fortinet, Microsoft, VMware, Veeam, Huawei, Dell, HPE and Sophos. On-site
+support covers Istanbul (Anatolian and European sides); remote support covers Turkey.
+Services https://afnteknoloji.com/en/hizmetlerimiz · Solutions https://afnteknoloji.com/en/cozumlerimiz ·
+Contact https://afnteknoloji.com/en/iletisim · Phone +90 216 572 50 40 · info@afnteknoloji.com

@@ -21,7 +21,11 @@ export default function HizmetlerPage() {
           <div className="text-center mb-16">
             <span className="text-[#06B6D4] text-sm font-semibold tracking-widest uppercase">Ne Yapıyoruz?</span>
             <h1 className="text-4xl font-extrabold mt-3 mb-4">Hizmetlerimiz</h1>
-            <p className="text-gray-400 max-w-xl mx-auto">Kurumsal BT altyapınızı güçlendirmek için kapsamlı hizmet portföyümüzle yanınızdayız.</p>
+            <p className="text-gray-400 max-w-2xl mx-auto">
+              Kurumsal BT altyapınızı güçlendirmek için kapsamlı hizmet portföyümüzle yanınızdayız.
+              Maltepe ve Beylikdüzü ofislerimizden İstanbul&apos;un Anadolu ve Avrupa yakasına yerinde,
+              Türkiye geneline uzaktan destek veriyoruz.
+            </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {Object.entries(hizmetler).map(([slug, item]) => (

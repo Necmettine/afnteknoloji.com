@@ -6,7 +6,22 @@ export default function SchemaMarkup() {
     "@type": "Organization",
     name: SITE_NAME,
     alternateName: NAP.legalName,
+    legalName: NAP.legalName,
     url: SITE_URL,
+    telephone: NAP.phoneSchema,
+    email: NAP.email,
+    knowsAbout: [
+      "Sunucu bakımı",
+      "Periyodik sunucu bakımı",
+      "Sunucu bakım anlaşması",
+      "Sunucu kurulumu",
+      "Sunucu yönetimi",
+      "VMware vSphere sanallaştırma",
+      "Veeam yedekleme ve felaket kurtarma",
+      "RAID ve depolama yönetimi",
+      "Windows Server yönetimi",
+      "Linux sunucu yönetimi",
+    ],
     description:
       "Sunucu kurulumu, periyodik bakımı ve yönetimi: fiziksel sunucu donanımı, VMware vSphere sanallaştırma, Veeam yedekleme, RAID ve depolama, Windows Server ile Linux işletimi. AFN Teknoloji markasıdır.",
     parentOrganization: {
@@ -41,7 +56,7 @@ export default function SchemaMarkup() {
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": `${SITE_URL}/#localbusiness`,
     name: SITE_NAME,
     legalName: NAP.legalName,
@@ -62,10 +77,24 @@ export default function SchemaMarkup() {
       latitude: NAP.geo.latitude,
       longitude: NAP.geo.longitude,
     },
-    areaServed: {
-      "@type": "City",
-      name: "İstanbul",
+    parentOrganization: {
+      "@type": "Organization",
+      name: NAP.brandName,
+      url: PARENT_SITE,
     },
+    sameAs: [
+      PARENT_SITE,
+      "https://itdestekistanbul.com.tr",
+      "https://medya.afnteknoloji.com",
+      "https://www.linkedin.com/company/afn-teknoloji-bili%C5%9Fim-destek-ve-dan%C4%B1%C5%9Fmanl%C4%B1k-hizmetleri/",
+    ],
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "AdministrativeArea", name: "İstanbul Anadolu Yakası" },
+      { "@type": "AdministrativeArea", name: "İstanbul Avrupa Yakası" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
+    openingHours: "Mo-Fr 09:00-18:00",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -85,10 +114,10 @@ export default function SchemaMarkup() {
       name: SITE_NAME,
       url: SITE_URL,
     },
-    areaServed: {
-      "@type": "City",
-      name: "İstanbul",
-    },
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Sunucu Kurulum, Bakım ve Yönetim Hizmetleri",

@@ -3,8 +3,12 @@ import Footer from "@/components/Footer";
 import { ArrowRight, Code2, Globe, MessageCircleMore } from "lucide-react";
 
 export const metadata = {
-  title: "Hizmetlerimiz | AFN Medya",
-  description: "AFN Medya'nin web tasarim, yazilim gelistirme ve sosyal medya yonetimi hizmetlerini inceleyin.",
+  title: "Hizmetlerimiz | Kurumsal Web Tasarım, Yazılım ve Sosyal Medya — AFN Medya",
+  description:
+    "AFN Medya'nin web tasarim, yazilim gelistirme ve sosyal medya yonetimi hizmetlerini inceleyin. Maltepe / İstanbul merkezli dijital medya ajansı; İstanbul ve Türkiye geneline hizmet.",
+  alternates: {
+    canonical: "https://medya.afnteknoloji.com/hizmetlerimiz/",
+  },
 };
 
 const services = [
@@ -46,6 +50,10 @@ export default function HizmetlerPage() {
             <p className="mt-5 text-base leading-8 text-white/66">
               AFN Medya olarak hizmetleri birbirinden kopuk isler gibi degil, ayni marka etkisini besleyen tek bir sistem
               olarak planliyoruz.
+            </p>
+            <p className="mt-4 text-base leading-8 text-white/60">
+              Maltepe / İstanbul&apos;daki ofisimizden çalışıyoruz; Anadolu Yakası ve Avrupa Yakası&apos;ndaki firmalarla
+              yüz yüze, Türkiye genelindeki markalarla çevrim içi ilerliyoruz.
             </p>
           </div>
 

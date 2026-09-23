@@ -133,6 +133,13 @@ export default function HizmetlerimizPage() {
             donanım, sanallaştırma, yedekleme, depolama, işletim sistemi ve
             izleme. Her katmanın kendi kontrol listesi, ölçütü ve raporu var.
           </p>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-400">
+            Hizmetleri Maltepe&apos;deki merkezimizden yürütüyoruz: kurulum,
+            donanım değişimi ve sunucu odası çalışmaları için İstanbul genelinde
+            — Anadolu Yakası ve Avrupa Yakası fark etmeksizin — yerinde
+            geliyoruz; izleme, güncelleme ve yedek doğrulama gibi kalemleri
+            Türkiye genelindeki sunucular için uzaktan sağlıyoruz.
+          </p>
           <nav aria-label="Hizmet bölümleri" className="mt-8 flex flex-wrap gap-3">
             {serviceBlocks.map((block) => (
               <a

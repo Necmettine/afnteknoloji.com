@@ -124,6 +124,11 @@ export default function HomePage() {
             ekibiyiz. Aynı yaklaşımla, ERP verinizin üzerinde gerçekten çalışan
             sistemler kuruyoruz.
           </p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-400">
+            İstanbul Maltepe&apos;deki ofisimizden çalışıyoruz; Anadolu ve Avrupa
+            yakasındaki firmalarla keşif görüşmesini yerinde yapıyor, Türkiye
+            genelinde uzaktan destek veriyoruz.
+          </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
               href={NAP.phoneHref}
@@ -282,7 +287,8 @@ export default function HomePage() {
           <p className="mx-auto mt-3 max-w-xl text-gray-400">
             Ekibinizin her gün elle tekrarladığı bir iş varsa, muhtemelen
             otomatikleştirilebilir. Ücretsiz keşif görüşmesi için bizi arayın
-            veya AFN Teknoloji iletişim sayfasından yazın.
+            veya AFN Teknoloji iletişim sayfasından yazın. İstanbul içindeki
+            firmalarla ilk görüşmeyi yerinde yapmayı tercih ediyoruz.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a

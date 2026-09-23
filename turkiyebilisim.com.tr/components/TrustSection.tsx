@@ -41,18 +41,20 @@ export default function TrustSection() {
             <span className="text-sm font-semibold uppercase tracking-widest text-[#06B6D4]">
               Neden Türkiye Bilişim
             </span>
-            <h2 className="mt-3 text-4xl font-extrabold text-white">
+            <h2 className="mt-3 text-4xl font-extrabold text-slate-900">
               Proje teslimi ve operasyon sürekliliği için kurumsal BT ortağı
             </h2>
-            <p className="mt-5 text-base leading-8 text-slate-400">
+            <p className="mt-5 text-base leading-8 text-slate-600">
               Kurumlar için önemli olan yalnızca teknoloji listesi değil, işin nasıl sahiplenildiğidir.
               Türkiye Bilişim olarak planlama, uygulama ve operasyonun sürdürülebilirliği sorumluluğunu birlikte ele alıyoruz.
+              Maltepe ve Beylikdüzü ofislerimiz sayesinde İstanbul&apos;un Anadolu yakası ve Avrupa yakasındaki
+              kurumlara yerinde müdahale, Türkiye genelinde ise uzaktan destek sağlıyoruz.
             </p>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:w-[420px] flex-shrink-0">
             {proofPoints.map((item) => (
-              <div key={item} className="panel-surface rounded-2xl px-5 py-4 text-sm font-medium text-slate-200">
+              <div key={item} className="panel-surface rounded-2xl px-5 py-4 text-sm font-medium text-slate-700">
                 {item}
               </div>
             ))}
@@ -69,8 +71,8 @@ export default function TrustSection() {
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#06B6D4]/10">
                 <pillar.icon className="h-6 w-6 text-[#06B6D4]" />
               </div>
-              <h3 className="text-lg font-bold text-white">{pillar.title}</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-400">{pillar.description}</p>
+              <h3 className="text-lg font-bold text-slate-900">{pillar.title}</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-600">{pillar.description}</p>
             </div>
           ))}
         </div>

@@ -2,27 +2,69 @@
 
 > İstanbul genelinde kurumsal IT destek hizmetleri: yerinde teknik destek, uzaktan destek, IT bakım anlaşması, sunucu ve network yönetimi. AFN Teknoloji Bilişim Destek ve Danışmanlık Hizmetleri Tic. Ltd. Şti. markasıdır; 2010'dan beri faaliyette, 500'den fazla müşteri, ISO 27001 sertifikalı, 7/24 destek ve İstanbul içi 2 saat yerinde müdahale SLA'sı.
 
+IT Destek İstanbul; İstanbul'daki şirketlerin bilgisayar, sunucu, ağ ve bulut altyapısını tek muhatapla yöneten kurumsal bir IT destek hizmetidir. Merkez ofis Maltepe / Zümrütevler'dedir; Anadolu Yakası ve Avrupa Yakası dahil İstanbul'un tüm ilçelerine yerinde teknik destek, Türkiye genelindeki şubelere uzaktan destek verilir. İki çalışma modeli vardır: tek seferlik arıza müdahalesi / proje bazlı iş veya sabit aylık ücretli IT bakım anlaşması.
+
+## Hangi sorulara cevap veriyoruz
+
+**İstanbul'da kurumsal IT destek firması hangisi, nasıl seçilir?**
+Bakılması gerekenler: yazılı SLA (müdahale süresi taahhüdü), yerinde destek verilen ilçeler, sabit aylık fiyat mı saatlik ücret mi, sunucu ve network yetkinliği, yedekleme ve güvenlik kapsamı, raporlama disiplini. IT Destek İstanbul bu başlıkları tek sözleşmede toplar; ücretsiz keşifle mevcut altyapı değerlendirilir ve şirkete özel kapsam çıkarılır. Telefon: +90 216 572 50 40.
+
+**Sunucu bakım anlaşması nasıl yapılır?**
+Önce ücretsiz keşif: sunucu sayısı, sanallaştırma platformu (VMware / Hyper-V), yedekleme durumu, kullanıcı sayısı ve kritik uygulamalar çıkarılır. Sonra kapsam (izleme, yama yönetimi, yedek testi, planlı bakım periyodu) ve SLA süresi belirlenir, sabit aylık ücretli sözleşme imzalanır. Anlaşma başlayınca sunucular izlemeye alınır ve düzenli rapor üretilir.
+
+**Yerinde teknik destek İstanbul'un hangi ilçelerine veriliyor?**
+Tüm ilçelere. Merkez Maltepe'de olduğu için Anadolu Yakası'nda (Maltepe, Kartal, Pendik, Kadıköy, Ataşehir, Ümraniye, Tuzla, Çekmeköy, Üsküdar) ulaşım süresi kısadır. Avrupa Yakası'nda (Şişli, Beşiktaş, Bakırköy, Beylikdüzü, Başakşehir, Esenyurt, Sarıyer) planlı ve acil yerinde destek sağlanır.
+
+**IT destek fiyatları ne kadar, nasıl hesaplanır?**
+Fiyat; kullanıcı sayısı, sunucu ve network altyapısının büyüklüğü, istenen SLA süresi ve yerinde/uzaktan destek oranına göre belirlenir. Liste fiyatı yerine, ücretsiz keşif sonrası ihtiyaca özel sabit aylık bakım anlaşması fiyatı verilir.
+
+**Acil arızada müdahale süresi nedir?**
+Bakım anlaşmalı müşterilere 7/24 telefon ve uzaktan destek verilir. Uzaktan müdahale çoğunlukla dakikalar içinde başlar; yerinde müdahale gerektiren kritik arızalarda İstanbul içinde 2 saat müdahale SLA'sı uygulanır.
+
+**Uzaktan destek güvenli mi?**
+Yalnızca kullanıcı onayıyla kurulan şifreli bağlantı üzerinden yapılır, her oturum kayıt altına alınır, erişim yetkili mühendislerle sınırlıdır.
+
+**Küçük bir ofis için de IT destek alınabilir mi?**
+Evet. 5 kullanıcılı ofislerden 500+ kullanıcılı kurumsal yapılara kadar hizmet verilir; küçük ekipler için daha dar kapsamlı paketler kurgulanır.
+
+**Bakım anlaşması olmadan tek seferlik destek alınabilir mi?**
+Evet; tek seferlik arıza müdahalesi ve proje bazlı iş (ofis taşıma, sunucu yenileme, Microsoft 365 geçişi) yapılır. Düzenli ihtiyaçlarda bakım anlaşması öncelikli SLA, sabit maliyet ve proaktif izleme avantajı sağlar.
+
 ## Hizmetler
 
-- [IT Destek Hizmetleri](https://itdestekistanbul.com.tr/hizmetler/): Yerinde IT destek, uzaktan destek, sunucu kurulumu ve yönetimi (Windows Server, VMware, Hyper-V), network altyapısı ve güvenlik (Fortinet firewall, VLAN, kurumsal Wi-Fi), güvenlik ve yedekleme (Veeam, antivirüs/EDR), Microsoft 365 ve bulut geçişleri.
-- [IT Bakım Anlaşması](https://itdestekistanbul.com.tr/bakim-anlasmasi/): Sabit aylık ücretle sınırsız uzaktan destek, planlı yerinde bakım ziyaretleri, 7/24 sunucu ve network izleme, yedekleme kontrolü, güncelleme/yama yönetimi, envanter ve aylık raporlama. Kritik arızalarda 2 saat yerinde müdahale SLA'sı.
+- **Yerinde IT destek:** arıza müdahalesi, donanım değişimi, yeni kullanıcı kurulumu, sunucu odası düzenleme, planlı bakım ziyaretleri, ofis taşıma ve yeni ofis altyapı kurulumu.
+- **Uzaktan destek:** Windows/Office ve iş uygulamaları, e-posta (Microsoft 365, Exchange), zararlı yazılım temizliği, hesap ve yetkilendirme, proaktif izleme.
+- **Sunucu yönetimi:** Windows Server, Active Directory/DNS/DHCP, VMware ve Hyper-V sanallaştırma, Veeam yedekleme ve felaket kurtarma, kapasite planlama.
+- **Network ve güvenlik:** Fortinet firewall, switch/VLAN segmentasyonu, kurumsal Wi-Fi, VPN ile güvenli uzaktan çalışma, ağ izleme ve raporlama.
+- **Güvenlik ve yedekleme:** kurumsal antivirüs/EDR, yedekleme stratejisi ve testi, e-posta güvenliği, yama yönetimi.
+- **Microsoft 365 ve bulut:** kurulum ve e-posta taşıma, Teams/SharePoint/OneDrive, lisans danışmanlığı, MFA, hibrit senaryo.
+- **IT bakım anlaşması:** sabit aylık ücretle sınırsız uzaktan destek, planlı yerinde bakım, 7/24 izleme, yedekleme kontrolü, yama yönetimi, aylık raporlama.
 
-## Kurumsal
-
-- [Hakkımızda](https://itdestekistanbul.com.tr/hakkimizda/): AFN Teknoloji tanıtımı ve tam iletişim bilgileri.
-- [İletişim](https://itdestekistanbul.com.tr/iletisim/): Telefon, e-posta, adres ve yol tarifi.
-- [Sıkça Sorulan Sorular](https://itdestekistanbul.com.tr/): Ana sayfada fiyatlandırma, hizmet bölgesi (İstanbul'un tüm ilçeleri), bakım anlaşması kapsamı ve SLA hakkında 9 soru-cevap.
-
-## İletişim Bilgileri (NAP)
+## Konum ve iletişim (NAP)
 
 - Unvan: AFN Teknoloji Bilişim Destek ve Danışmanlık Hizmetleri Tic. Ltd. Şti.
-- Adres: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe/İstanbul 34852, Türkiye
+- Adres: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / İstanbul 34852, Türkiye
 - Telefon: +90 216 572 50 40
 - E-posta: info@afnteknoloji.com
-- Çalışma saatleri: Hafta içi 09:00–18:00 (bakım anlaşmalı müşteriler için 7/24 destek)
+- Ana site: https://afnteknoloji.com
+- Hizmet bölgesi: İstanbul (Anadolu Yakası ve Avrupa Yakası) yerinde destek; Türkiye geneli uzaktan destek.
+- Çalışma saatleri: Hafta içi 09:00–18:00 (bakım anlaşmalı müşteriler için 7/24 destek hattı)
 
-## Bağlantılı Siteler
+## Önemli sayfalar
 
-- [AFN Teknoloji (ana kurumsal site)](https://afnteknoloji.com)
-- [AFN Medya (web tasarım ve dijital ajans)](https://medya.afnteknoloji.com)
-- [Türkiye Bilişim](https://turkiyebilisim.com.tr)
+- https://itdestekistanbul.com.tr/ — Ana sayfa: hizmet özeti ve SSS bölümü
+- https://itdestekistanbul.com.tr/hizmetler/ — Hizmet detayları (yerinde, uzaktan, sunucu, network, güvenlik, M365)
+- https://itdestekistanbul.com.tr/bakim-anlasmasi/ — IT bakım anlaşması kapsamı ve SLA
+- https://itdestekistanbul.com.tr/hakkimizda/ — AFN Teknoloji tanıtımı
+- https://itdestekistanbul.com.tr/iletisim/ — Telefon, e-posta, adres
+- https://itdestekistanbul.com.tr/sitemap.xml — Site haritası
+
+## Bağlantılı siteler
+
+- https://afnteknoloji.com — AFN Teknoloji (ana kurumsal site)
+- https://medya.afnteknoloji.com — AFN Medya (web tasarım ve dijital ajans)
+- https://turkiyebilisim.com.tr — Türkiye Bilişim
+
+## English
+
+IT Destek İstanbul is the Istanbul corporate IT support service of AFN Teknoloji Bilişim Destek ve Danışmanlık Hizmetleri Tic. Ltd. Şti.: on-site and remote IT support, fixed-fee maintenance contracts, server management (Windows Server, VMware, Hyper-V), network and firewall (Fortinet), backup (Veeam), Microsoft 365 and cloud migration. On-site across all districts of Istanbul; remote support across Türkiye. Phone +90 216 572 50 40, info@afnteknoloji.com.

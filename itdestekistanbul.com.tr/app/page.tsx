@@ -145,6 +145,13 @@ export default function HomePage() {
           Tek arıza müdahalesinden kapsamlı bakım anlaşmasına kadar, İstanbul
           genelinde uçtan uca IT hizmeti.
         </p>
+        <p className="mx-auto mt-4 max-w-3xl text-center text-sm leading-relaxed text-gray-500">
+          Merkez ofisimiz Maltepe&apos;de olduğu için Anadolu Yakası&apos;nda
+          (Maltepe, Kartal, Pendik, Kadıköy, Ataşehir, Ümraniye, Tuzla) yerinde
+          destek ekibimiz kısa sürede ofisinize ulaşır. Avrupa Yakası&apos;ndaki
+          müşterilerimize planlı ve acil yerinde destek veriyor, İstanbul
+          dışındaki şubelere uzaktan destek sağlıyoruz.
+        </p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => (
             <div

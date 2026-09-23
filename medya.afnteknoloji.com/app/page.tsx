@@ -1,13 +1,14 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroBg from "@/components/HeroBg";
-import { ArrowRight, Code2, Globe, LineChart, MessageCircleMore, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Code2, Globe, LineChart, MessageCircleMore, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
+import { faqItems } from "@/lib/faq-data";
 
 export const metadata: Metadata = {
   title: "AFN Medya | Web Tasarım, Yazılım Geliştirme ve Sosyal Medya Yönetimi",
   description:
-    "AFN Medya; kurumsal web sitesi tasarımı, özel yazılım geliştirme ve sosyal medya yönetimi ile markanızı dijitalde büyütür. AFN Teknoloji güvencesiyle.",
+    "AFN Medya; kurumsal web sitesi tasarımı, özel yazılım geliştirme ve sosyal medya yönetimi ile markanızı dijitalde büyütür. Maltepe / İstanbul merkezli dijital medya ajansı, AFN Teknoloji güvencesiyle.",
   alternates: {
     canonical: "https://medya.afnteknoloji.com/",
   },
@@ -41,8 +42,25 @@ const highlights = [
 ];
 
 export default function HomePage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <main className="bg-[#06101d]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Header />
 
       <section className="relative overflow-hidden pt-32">
@@ -57,6 +75,10 @@ export default function HomePage() {
             <p className="mt-6 max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
               Web sitesi, yazilim ve sosyal medya tarafini tek tek parcalara bolmeden; birbirini tamamlayan guclu bir
               dijital sistem olarak kurguluyoruz. Sonuc sadece guzel gorunmek degil, guven vermek ve is getirmek oluyor.
+            </p>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-white/60">
+              Maltepe / İstanbul&apos;daki ofisimizden çalışıyoruz. Anadolu Yakası ve Avrupa Yakası&apos;ndaki firmalarla
+              projeyi yüz yüze konuşuyor, Türkiye genelindeki markalarla süreci çevrim içi yürütüyoruz.
             </p>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -130,6 +152,10 @@ export default function HomePage() {
             <h2 className="mt-4 font-display text-4xl font-black tracking-[-0.04em] text-white md:text-5xl">
               Her hizmet, ayni markaya ait tek bir guclu his uretmeli.
             </h2>
+            <p className="mt-5 text-base leading-8 text-white/62">
+              İstanbul merkezli bir dijital medya ajansı olarak kurumsal web tasarım, özel yazılım geliştirme ve sosyal
+              medya yönetimini aynı ekiple yürütüyoruz.
+            </p>
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -149,6 +175,36 @@ export default function HomePage() {
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                 </span>
               </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#06101d] py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-[var(--accent)]">Sıkça Sorulan Sorular</p>
+          <h2 className="mt-4 font-display text-4xl font-black tracking-[-0.04em] text-white md:text-5xl">
+            Kurumsal web tasarım, yazılım ve sosyal medya hakkında en çok sorulanlar.
+          </h2>
+          <p className="mt-5 text-base leading-8 text-white/62">
+            İstanbul&apos;da dijital medya ajansı ararken en çok karşılaştığımız soruları ve kısa cevaplarını topladık.
+          </p>
+
+          <div className="mt-10 space-y-4">
+            {faqItems.map((item) => (
+              <details
+                key={item.question}
+                className="group rounded-[28px] border border-white/10 bg-white/[0.04] p-6 transition hover:border-[var(--accent)]/35"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+                  {item.question}
+                  <ChevronDown
+                    className="h-5 w-5 shrink-0 text-[var(--accent)] transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-4 text-sm leading-7 text-white/68">{item.answer}</p>
+              </details>
             ))}
           </div>
         </div>

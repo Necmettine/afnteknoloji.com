@@ -25,14 +25,14 @@ export default function ServicesAccordion() {
   return (
     <section id="hizmetler" className="section-shell py-24">
       <style>{`
-        details.acc-item { border-radius: 24px; overflow: hidden; border: 1px solid rgba(148,163,184,0.14); background: linear-gradient(180deg, rgba(12, 19, 34, 0.94), rgba(7, 12, 24, 0.9)); box-shadow: 0 18px 70px rgba(2, 8, 23, 0.22); margin-bottom: 14px; }
-        details.acc-item summary { display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; cursor: pointer; color: #fff; font-weight: 700; font-size: 16px; list-style: none; -webkit-tap-highlight-color: transparent; user-select: none; }
+        details.acc-item { border-radius: 24px; overflow: hidden; border: 1px solid #E2E8F0; background: #ffffff; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06); margin-bottom: 14px; }
+        details.acc-item summary { display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; cursor: pointer; color: #1e293b; font-weight: 700; font-size: 16px; list-style: none; -webkit-tap-highlight-color: transparent; user-select: none; }
         details.acc-item summary::-webkit-details-marker { display: none; }
         details.acc-item summary::marker { display: none; }
-        details.acc-item[open] summary { color: #67E8F9; background: rgba(6,182,212,0.08); border-bottom: 1px solid rgba(255,255,255,0.06); }
-        details.acc-item .acc-arrow { transition: transform 0.25s; flex-shrink: 0; color: #9ca3af; }
+        details.acc-item[open] summary { color: #0891B2; background: rgba(6,182,212,0.05); border-bottom: 1px solid #E2E8F0; }
+        details.acc-item .acc-arrow { transition: transform 0.25s; flex-shrink: 0; color: #94a3b8; }
         details.acc-item[open] .acc-arrow { transform: rotate(180deg); color: #06B6D4; }
-        details.acc-item .acc-body { padding: 18px 26px 24px; color: #94a3b8; font-size: 15px; line-height: 1.9; }
+        details.acc-item .acc-body { padding: 18px 26px 24px; color: #475569; font-size: 15px; line-height: 1.9; }
       `}</style>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -45,9 +45,9 @@ export default function ServicesAccordion() {
             <p className="max-w-2xl leading-8 text-slate-400">Kurumsal BT altyapınızı güçlendirmek ve dijital dönüşüm yolculuğunuzda yanınızda olmak için kapsamlı hizmetler sunuyoruz.</p>
           </div>
           <div className="grid flex-shrink-0 gap-4 sm:grid-cols-3 lg:w-[440px]">
-            <div className="panel-surface rounded-2xl px-5 py-4"><div className="text-3xl font-black text-[#06B6D4]">500+</div><div className="mt-1 text-sm text-slate-400">Mutlu müşteri</div></div>
-            <div className="panel-surface rounded-2xl px-5 py-4"><div className="text-3xl font-black text-[#06B6D4]">10+</div><div className="mt-1 text-sm text-slate-400">Yıl deneyim</div></div>
-            <div className="panel-surface rounded-2xl px-5 py-4"><div className="text-3xl font-black text-[#06B6D4]">7/24</div><div className="mt-1 text-sm text-slate-400">Teknik destek</div></div>
+            <div className="panel-surface rounded-2xl px-5 py-4"><div className="text-3xl font-black text-[#0E7490]">500+</div><div className="mt-1 text-sm text-slate-500">Mutlu müşteri</div></div>
+            <div className="panel-surface rounded-2xl px-5 py-4"><div className="text-3xl font-black text-[#0E7490]">10+</div><div className="mt-1 text-sm text-slate-500">Yıl deneyim</div></div>
+            <div className="panel-surface rounded-2xl px-5 py-4"><div className="text-3xl font-black text-[#0E7490]">7/24</div><div className="mt-1 text-sm text-slate-500">Teknik destek</div></div>
           </div>
         </div>
 

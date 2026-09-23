@@ -47,6 +47,21 @@ export const faqItems: FaqItem[] = [
       "Evet, tek seferlik arıza müdahalesi ve proje bazlı hizmet de veriyoruz. Ancak düzenli bakım anlaşması; öncelikli SLA, sabit maliyet ve proaktif izleme avantajları sayesinde uzun vadede hem daha ekonomik hem de daha güvenlidir.",
   },
   {
+    question: "İstanbul'da kurumsal IT destek firması nasıl seçilir?",
+    answer:
+      "Kurumsal IT destek firması seçerken şu başlıklara bakın: yazılı SLA (müdahale süresi taahhüdü), yerinde destek verilen ilçeler, sabit aylık fiyat mı saatlik ücret mi, sunucu ve network yetkinliği, yedekleme ve güvenlik kapsamı, envanter ve raporlama disiplini. AFN Teknoloji bu başlıkların tamamını tek sözleşmede toplar; Maltepe'deki merkezimizden Anadolu Yakası ve Avrupa Yakası'ndaki ofislere yerinde, Türkiye genelindeki şubelere uzaktan destek veririz. Ücretsiz keşifle mevcut altyapınızı değerlendirip şirketinize özel kapsam çıkarıyoruz.",
+  },
+  {
+    question: "Sunucu bakım anlaşması nasıl yapılır?",
+    answer:
+      "Önce ücretsiz keşif yapılır: sunucu sayısı, sanallaştırma platformu (VMware veya Hyper-V), mevcut yedekleme durumu, kullanıcı sayısı ve kritik uygulamalar çıkarılır. Ardından kapsam (izleme, yama yönetimi, yedek testi, planlı bakım periyodu) ve SLA süresi belirlenir ve sabit aylık ücretli sözleşme imzalanır. Anlaşma başladığında sunucularınız izlemeye alınır, yedekler düzenli test edilir ve size aylık rapor sunulur.",
+  },
+  {
+    question: "Ofis taşıma veya yeni ofis kurulumunda IT altyapısını siz mi kuruyorsunuz?",
+    answer:
+      "Evet. İstanbul içinde ofis taşımalarında mevcut sunucu, network ve kullanıcı bilgisayarlarının sökülüp yeni adreste kurulmasını, yeni ofislerde ise kabinet, switch, kablosuz ağ, internet ve firewall kurulumunu üstleniyoruz. Anadolu Yakası ve Avrupa Yakası fark etmeksizin taşınma günü yerinde ekip bulunduruyoruz.",
+  },
+  {
     question: "Neden AFN Teknoloji'yi tercih etmeliyim?",
     answer:
       "2010'dan beri kurumsal bilişim alanında hizmet veriyoruz; 500'den fazla müşteriye ulaştık. ISO 27001 sertifikalı süreçlerimiz, 7/24 erişilebilir destek ekibimiz ve İstanbul içi 2 saat müdahale SLA'mız ile IT altyapınızı tek elden, ölçülebilir bir kaliteyle yönetiyoruz.",

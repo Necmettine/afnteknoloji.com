@@ -109,7 +109,9 @@ export default function NasilCalisirPage() {
           <p className="mt-4 max-w-3xl text-lg text-flow-light/80">
             İş akışı otomasyonu yeni bir program satın almak değil; mevcut
             sistemlerinizin arasına bir işleyiş katmanı koymaktır. Aşağıda bu
-            katmanı nasıl kurduğumuzu teknik ayrıntısıyla anlattık.
+            katmanı nasıl kurduğumuzu teknik ayrıntısıyla anlattık. Keşif ve
+            devreye alma çalışmasını İstanbul&apos;da (Anadolu ve Avrupa yakası)
+            yerinde, Türkiye&apos;nin diğer illerinde uzaktan yürütüyoruz.
           </p>
         </div>
       </section>

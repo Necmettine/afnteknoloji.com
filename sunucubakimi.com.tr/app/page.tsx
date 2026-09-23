@@ -167,6 +167,12 @@ export default function HomePage() {
             sanallaştırma katmanına, RAID dizisinden yedekleme zincirine kadar
             tüm sunucu altyapınızı tek elden işletiyoruz.
           </p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-gray-400">
+            Maltepe&apos;deki merkezimizden İstanbul genelinde yerinde sunucu
+            bakımı veriyoruz; Anadolu Yakası ve Avrupa Yakası&apos;ndaki sunucu
+            odalarına planlı bakım ziyareti ve arıza müdahalesi yapıyor, uzaktan
+            sunucu yönetimini Türkiye geneline sağlıyoruz.
+          </p>
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
             <a
               href={NAP.phoneHref}
@@ -268,6 +274,10 @@ export default function HomePage() {
         <p className="mt-3 max-w-2xl text-gray-400">
           Her bakım ziyareti aynı kontrol listesiyle yürütülür ve sonuçlar
           raporlanır; böylece sunucunun durumu tahmine değil ölçüme dayanır.
+          İstanbul&apos;daki sunucu odalarında bu ziyaretleri yerinde
+          yapıyoruz; izleme, yama ve yedek doğrulama kalemleri ise uzaktan
+          yürütüldüğü için Türkiye&apos;nin her ilindeki sunucuyu
+          kapsayabiliyoruz.
         </p>
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {maintenanceScope.map((item) => (

@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { ArrowRight, CheckCircle2, LucideIcon } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, LucideIcon } from "lucide-react";
 
 type ServiceLandingProps = {
   eyebrow: string;
@@ -14,6 +14,11 @@ type ServiceLandingProps = {
     text: string;
   }>;
   process: string[];
+  /** Opsiyonel: verilirse sayfada gorunen SSS bolumu + FAQPage JSON-LD basilir. */
+  faq?: Array<{
+    question: string;
+    answer: string;
+  }>;
 };
 
 export default function ServiceLanding({
@@ -25,9 +30,31 @@ export default function ServiceLanding({
   benefits,
   sections,
   process,
+  faq,
 }: ServiceLandingProps) {
+  const faqSchema = faq?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faq.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      }
+    : null;
+
   return (
     <main>
+      {faqSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      ) : null}
       <Header />
 
       <section className="relative overflow-hidden bg-[var(--bg)] pt-32">
@@ -105,6 +132,35 @@ export default function ServiceLanding({
               ))}
             </div>
           </div>
+
+          {faq?.length ? (
+            <div className="mt-16 rounded-[36px] border border-white/10 bg-white/[0.03] p-6 lg:p-8">
+              <div className="max-w-3xl">
+                <p className="section-eyebrow">Sıkça sorulan sorular</p>
+                <h2 className="font-display mt-4 text-4xl font-black tracking-[-0.04em] text-white md:text-5xl">
+                  Bu hizmetle ilgili en çok sorulanlar.
+                </h2>
+              </div>
+
+              <div className="mt-10 space-y-4">
+                {faq.map((item) => (
+                  <details
+                    key={item.question}
+                    className="group rounded-[28px] border border-white/10 bg-black/20 p-6 transition hover:border-[var(--accent)]/35"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+                      {item.question}
+                      <ChevronDown
+                        className="h-5 w-5 shrink-0 text-[var(--accent)] transition-transform group-open:rotate-180"
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <p className="mt-4 text-sm leading-7 text-[var(--soft)]">{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           <div className="mt-16 overflow-hidden rounded-[40px] border border-white/10 bg-[linear-gradient(135deg,#ff6a3d_0%,#ff9b54_55%,#ffd35c_100%)] px-6 py-12 text-black sm:px-10 lg:px-14 lg:py-16">
             <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">

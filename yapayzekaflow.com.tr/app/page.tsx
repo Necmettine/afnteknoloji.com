@@ -213,6 +213,13 @@ export default function HomePage() {
             akışta birleştiren AFN Teknoloji markasıdır.
           </p>
 
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-400">
+            Maltepe/İstanbul&apos;daki ofisimizden çalışıyoruz: keşif ve devreye
+            alma görüşmelerini İstanbul&apos;un Anadolu yakası ve Avrupa
+            yakasındaki kurumlarda yerinde yapıyor, Türkiye genelindeki
+            müşterilerimize uzaktan hizmet veriyoruz.
+          </p>
+
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
               href="/akis-ornekleri/"
@@ -450,7 +457,8 @@ export default function HomePage() {
             Sıkça sorulan sorular
           </h2>
           <p className="mt-4 text-lg text-slate-300">
-            İş akışı otomasyonu projelerinde en çok sorulan sekiz soru.
+            İş akışı otomasyonu ve yapay zeka otomasyonu projelerinde en çok
+            sorulan sorular.
           </p>
 
           <div className="mt-10 space-y-3">
@@ -490,7 +498,9 @@ export default function HomePage() {
             Kısa bir keşif görüşmesinde mevcut sürecinizi olduğu gibi
             haritalıyoruz; hangi adımın otomatikleşebileceğini ve neyin insanda
             kalması gerektiğini birlikte belirliyoruz. Tek bir pilot akışla
-            başlamak, en hızlı sonuç veren yol.
+            başlamak, en hızlı sonuç veren yol. İstanbul içindeyseniz bu
+            görüşmeyi ofisinizde yapabiliriz; diğer illerde çevrimiçi
+            ilerliyoruz.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <a

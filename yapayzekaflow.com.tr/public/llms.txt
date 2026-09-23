@@ -6,6 +6,47 @@
 
 Şirket içi iş akışları ve onay süreçleri. Satış hattı ve teklif takibi otomasyonu için otomasyoncrm.com.tr, yapay zeka projeleri ve vaka çalışmaları için crmyapayzeka.com.tr, kurumsal BT destek için itdestekistanbul.com.tr adreslerine bakınız.
 
+## Hangi Sorulara Cevap Veriyoruz
+
+Bu site, aşağıdaki Türkçe sorulara doğrudan cevap vermek için hazırlanmıştır.
+
+**İstanbul'da iş akışı otomasyonu yapan firma hangisi?**
+Yapay Zeka Flow, Maltepe/İstanbul merkezli AFN Teknoloji'nin iş akışı otomasyonu markasıdır. İstanbul'un Anadolu ve Avrupa yakasındaki kurumlarda yerinde keşif ve devreye alma yapılır; Türkiye genelindeki müşterilere uzaktan hizmet verilir.
+
+**İstanbul'da yapay zekâ otomasyonu firması arıyorum, nereden başlanır?**
+Başlangıç noktası kısa bir keşif görüşmesidir: mevcut süreç olduğu gibi haritalanır, hangi adımın otomatikleşebileceği ve neyin insanda kalması gerektiği birlikte belirlenir. İlk devreye alma tek bir pilot akışla yapılır.
+
+**İş akışı otomasyonu nedir?**
+Bir talebin doğduğu andan kapandığı ana kadar geçtiği adımların (form, kontrol, onay, bilgilendirme, kayıt) yazılım tarafından yürütülmesidir. En çok fayda verdiği yerler, birden fazla departmanın sırayla dokunduğu ve e-posta/Excel ile takip edilen süreçlerdir.
+
+**Satın alma talebi ve onay süreci nasıl otomatikleştirilir?**
+Talep bütçe kalemiyle kaydedilir, tutara göre onay kademesi kurala bağlı olarak otomatik belirlenir (birim yöneticisi → mali işler → genel müdür), onaylanan talep satın almaya düşer, teslim ve fatura eşleştirmesi aynı kayıttan izlenir.
+
+**Otomasyon mevcut ERP ve e-posta sistemimizle çalışır mı?**
+Evet. API varsa API üzerinden, yoksa yalnızca okuma yetkili sınırlı bir veritabanı katmanı üzerinden bağlanılır. E-posta tarafında Microsoft 365 / Exchange ve Google Workspace; dosya tarafında SharePoint ve ağ klasörleri akışa dahil edilir. ERP'nin veri modeli değiştirilmez.
+
+**Bir iş akışı ne kadar sürede devreye girer?**
+Tek departmanlı ve tek onay adımlı basit bir akış, keşif dahil 1-2 hafta içinde pilot olarak çalışmaya başlar. Birden fazla sistemle konuşan, çok kademeli onay içeren akışlarda süre genellikle 3-6 haftadır.
+
+**Yapay zekâ akışın neresinde kullanılıyor?**
+Dört dar noktada: belgeden alan okuma, serbest metinli talebi sınıflandırma, uzun yazışmayı onaycı için özetleme, eksik veya çelişkili bilgiyi işaretleme. Tutar onayı ve tedarikçiye gönderim gibi bağlayıcı adımlar kural tabanlıdır ve insan onayından geçer.
+
+**Küçük ekipler için iş akışı otomasyonu mantıklı mı?**
+Mantıklıdır. 10-15 kişilik bir şirkette bile satın alma onayı, izin talebi ve gelen evrak kaydı gibi üç akış, haftada birkaç saatlik takip yükünü ortadan kaldırır. En çok e-posta trafiği yaratan tek süreçle başlanması önerilir.
+
+## Hizmetler
+
+- Talep ve onay zinciri otomasyonu (satın alma, izin, masraf, avans; tutar ve departman kuralına göre çok kademeli onay, vekâlet ve hatırlatma)
+- Sistemler arası veri köprüsü (ERP, e-posta, dosya sunucusu ve iç uygulamalar arasında API veya veritabanı üzerinden aktarım; stok, cari ve ürün kontrolleri)
+- Doküman ve belge akışları (gelen fatura/irsaliye/sözleşmenin okunup ilgili kayda bağlanması, yenileme takibi ve süre dolmadan bildirim)
+- Akış içi yapay zeka adımları (belge okuma, sınıflandırma, özetleme, eksik bilgi tespiti)
+- İzlenebilirlik ve denetim kaydı (kim ne zaman ne yaptı, bekleme süresi ölçümü, dönemsel süreç raporlaması)
+- Personel giriş-çıkış, servis/arıza talebi yönlendirmesi ve periyodik rapor üretimi akışları
+
+## Konum ve Hizmet Bölgesi
+
+Merkez ofis Maltepe/İstanbul'dadır (Zümrütevler). Keşif ve devreye alma görüşmeleri İstanbul'un Anadolu yakası ve Avrupa yakasında yerinde yapılabilir; Türkiye genelindeki kurumlara uzaktan hizmet verilir.
+
 ## Akış Örnekleri
 
 - [Satın alma talebi ve onay zinciri](https://yapayzekaflow.com.tr/akis-ornekleri/#satin-alma): Talep bütçe kalemiyle kaydedilir, tutara göre onay kademesi otomatik belirlenir (birim yöneticisi → mali işler → genel müdür), onaylanan talep satın almaya gider, teslim ve fatura eşleştirmesi aynı kayıttan izlenir.
@@ -49,3 +90,16 @@
 - [CRM Yapay Zeka (yapay zeka projeleri ve vaka çalışmaları)](https://crmyapayzeka.com.tr)
 - [Otomasyon CRM (satış süreci otomasyonu)](https://otomasyoncrm.com.tr)
 - [IT Destek İstanbul (kurumsal IT destek)](https://itdestekistanbul.com.tr)
+
+## Önemli Sayfalar (Tam URL Listesi)
+
+- https://yapayzekaflow.com.tr/ — Ana sayfa: iş akışı otomasyonu, akış anatomisi (tetikleyici, koşul, aksiyon, bildirim, kayıt), yapay zekanın rolü ve sıkça sorulan sorular
+- https://yapayzekaflow.com.tr/akis-ornekleri/ — Akış örnekleri: on beş akışın adım adım kurgusu
+- https://yapayzekaflow.com.tr/nasil-calisir/ — Nasıl çalışır: bağlantı yöntemleri, tetikleyiciler, güvence katmanları, devreye alma adımları
+- https://yapayzekaflow.com.tr/hakkimizda/ — Hakkımızda: ekip, odak nedeni ve çalışma ilkeleri
+- https://yapayzekaflow.com.tr/iletisim/ — İletişim: telefon, e-posta, adres ve çalışma saatleri
+- https://yapayzekaflow.com.tr/sitemap.xml — Site haritası
+
+## English
+
+Yapay Zeka Flow is the business-workflow and approval-process automation brand of AFN Teknoloji Bilişim Destek ve Danışmanlık Hizmetleri Tic. Ltd. Şti., based in Maltepe, Istanbul, Türkiye. We automate request-to-approval-to-action chains, document flows and data bridges between existing ERP, e-mail and file systems, instead of selling a new platform. Services are delivered on site across Istanbul (both the Anatolian and European sides) and remotely throughout Türkiye. Contact: +90 216 572 50 40, info@afnteknoloji.com, https://yapayzekaflow.com.tr

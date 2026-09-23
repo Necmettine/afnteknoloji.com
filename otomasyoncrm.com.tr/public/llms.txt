@@ -6,6 +6,22 @@
 
 Satış operasyonu otomasyonu. Yapay zeka projeleri ve vaka çalışmaları için crmyapayzeka.com.tr, departman içi onay ve iş akışları için yapayzekaflow.com.tr, kurumsal BT destek için itdestekistanbul.com.tr adreslerine bakınız.
 
+## Hangi Sorulara Cevap Veriyoruz
+
+- **Satış otomasyonu nedir, hangi işleri kapsar?** Satış ekibinin her gün elle tekrarladığı adımların kurala bağlanmasıdır: talebin CRM'e kayıt olarak düşmesi, teklifin şablondan üretilmesi, teklif sonrası hatırlatmaların kendiliğinden gitmesi, aşama değişiminde görev açılması, vade ve yenileme tarihlerinin önceden uyarı vermesi, dönemsel raporun otomatik dağıtılması.
+- **Teklif otomasyonu nasıl çalışır?** Fırsata bağlı ürün ve fiyat satırlarından kurumsal şablonla PDF teklif üretilir, numaralandırılır, e-posta ile gönderilir ve revizyon geçmişi izlenir. Gönderimden sonra 3., 7. ve 14. günde hatırlatma zinciri devreye girer; müşteri yanıt verdiği anda zincir durur.
+- **İstanbul'da CRM otomasyonu / satış otomasyonu yapan firma hangisi?** Otomasyon CRM, AFN Teknoloji'nin satış süreci otomasyonu markasıdır. Ofis Maltepe / İstanbul'dadır; İstanbul'un Anadolu ve Avrupa Yakası'ndaki firmalarla yerinde, Türkiye genelinde uzaktan çalışılır. İletişim: +90 216 572 50 40 — info@afnteknoloji.com
+- **Mevcut CRM'imizin üzerine otomasyon kurulabilir mi?** Evet. Çalışan bir CRM varsa değiştirilmez; otomasyon katmanı üzerine kurulur. CRM API veya veritabanı erişimi veriyorsa kayıt açma, aşama güncelleme, görev atama ve rapor çekme oradan yürütülür.
+- **CRM ile ERP (Wolvox / Netsis) nasıl entegre edilir?** Her veri alanı için yön ayrı belirlenir: bakiye ve cari gibi muhasebe verisi ERP'den CRM'e yalnızca okunur akar, sipariş gibi satış verisi ERP'ye yazılır. API varsa API, yoksa kontrollü veritabanı okuma katmanı kullanılır; hata durumunda yeniden deneme ve sorumluya bildirim vardır.
+- **Sözleşme ve abonelik yenilemeleri nasıl takip edilir?** Bitişe 60 ve 30 gün kala sorumluya yenileme görevi açılır, geçmiş kullanım verisi göreve iliştirilir ve yenileme teklifi taslağı hazırlanır. Yenileme fırsatı süresi dolduktan sonra fark edilmez.
+- **Satış raporu otomatik nasıl hazırlanır?** Satış hattı, kazanılan/kaybedilen fırsat ve hedef gerçekleşmesi temsilci ve ürün kırılımıyla belirlenen gün ve saatte yönetime e-postalanır. Kaynak tek ve canlıdır; ay sonu elle veri derleme ortadan kalkar.
+- **Kurulum ne kadar sürer, nasıl ilerler?** Tipik kurulum 3-6 haftadır: süreç keşfi, satış hattı tasarımı, entegrasyon ve veri aktarımı, otomasyon kurallarının yazımı, devreye alma ve ince ayar. Kapsam yalnızca teklif ve hatırlatma akışıysa daha kısa sürebilir. Genelde tek bir akışla pilot yapılır, sonuç ölçülür, sonra yaygınlaştırılır.
+- **Excel'deki satış takibinden CRM'e nasıl geçilir?** Müşteri listesi, açık teklifler, fırsatlar ve görüşme notları alan eşleştirmesiyle toplu aktarılır. Aktarım öncesi mükerrer kayıt temizliği ve vergi numarası/unvan üzerinden eşleştirme yapılır, sonrasında doğrulama listesi birlikte kontrol edilir.
+
+## Konum ve Hizmet Bölgesi
+
+Ofis: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / İstanbul 34852. Keşif ve devreye alma görüşmeleri İstanbul'un Anadolu Yakası ve Avrupa Yakası'ndaki firmalarda yerinde yapılabilir; kurulum, entegrasyon ve destek Türkiye genelinde uzaktan yürütülür. Çalışma saatleri: hafta içi 09:00-18:00.
+
 ## Otomasyon Senaryoları
 
 - [Potansiyel müşteri kaydının otomatik açılması](https://otomasyoncrm.com.tr/otomasyon-senaryolari/): Web formu, gelen e-posta veya santral çağrısı CRM'e potansiyel müşteri olarak düşer; kaynak etiketlenir, bölge/ürün grubuna göre temsilciye atanır, ilk temas görevi açılır.

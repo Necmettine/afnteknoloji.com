@@ -26,6 +26,7 @@ const linksTr: Record<string, { label: string; href: string }[]> = {
     { label: "5651 Loglama", href: "/cozumlerimiz/5651-loglama" },
   ],
   Hizmetlerimiz: [
+    { label: "Kurumsal IT Destek (İstanbul)", href: "/kurumsal-it-destek" },
     { label: "Sistem Danışmanlığı", href: "/hizmetlerimiz/sistem-danismanligi" },
     { label: "BT Güvenlik", href: "/hizmetlerimiz/bt-guvenlik-sistemleri-bakim-destek" },
     { label: "PC-Sunucu Destek", href: "/hizmetlerimiz/pc-sunucu-bakim-destek" },
@@ -58,6 +59,7 @@ const linksEn: Record<string, { label: string; href: string }[]> = {
     { label: "5651 Logging", href: "/en/cozumlerimiz/5651-loglama" },
   ],
   Services: [
+    { label: "Corporate IT Support (Istanbul)", href: "/kurumsal-it-destek" },
     { label: "System Consulting", href: "/en/hizmetlerimiz/sistem-danismanligi" },
     { label: "IT Security", href: "/en/hizmetlerimiz/bt-guvenlik-sistemleri-bakim-destek" },
     { label: "PC-Server Support", href: "/en/hizmetlerimiz/pc-sunucu-bakim-destek" },
@@ -66,6 +68,21 @@ const linksEn: Record<string, { label: string; href: string }[]> = {
     { label: "Antivirus / EDR & XDR", href: "/en/guvenlik-yazilimlari" },
   ],
 };
+
+// AFN grup siteleri. Arama motorlari (ve Brave uzerinden Claude) bu alan adlarini YALNIZ link
+// takip ederek kesfedebiliyor; ana siteden link verilmedigi surece indekse hic girmiyorlar.
+const grupSiteleri: { label: string; href: string; not: string }[] = [
+  { label: "İstanbul IT Destek", href: "https://itdestekistanbul.com.tr", not: "Yerinde ve uzaktan IT destek" },
+  { label: "Kurumsal IT Destek", href: "https://kurumsalitdestek.com.tr", not: "Dış kaynak bilgi işlem" },
+  { label: "Sunucu Bakımı", href: "https://sunucubakimi.com.tr", not: "Sunucu bakım ve izleme" },
+  { label: "Türkiye Bilişim", href: "https://turkiyebilisim.com.tr", not: "Kurumsal BT çözümleri" },
+  { label: "AFN Medya", href: "https://medya.afnteknoloji.com", not: "Web tasarım ve dijital medya" },
+  { label: "CRM Yapay Zekâ", href: "https://crmyapayzeka.com.tr", not: "Yapay zekâ destekli CRM" },
+  { label: "Otomasyon CRM", href: "https://otomasyoncrm.com.tr", not: "Teklif ve satış otomasyonu" },
+  { label: "Yapay Zekâ Flow", href: "https://yapayzekaflow.com.tr", not: "İş akışı otomasyonu" },
+  { label: "ShamashAi", href: "https://shamashai.com.tr", not: "Yapay zekâ ürünü" },
+  { label: "Risk Taraması", href: "https://risktarama.com.tr", not: "Siber risk analizi" },
+];
 
 const socials = [
   {
@@ -191,6 +208,27 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+        </div>
+
+        {/* AFN grup siteleri — hem ziyaretçi için, hem de arama motorlarının bu alan adlarını
+            keşfedebilmesi için (link verilmediği sürece indekslenmiyorlar) */}
+        <div className="mt-12 pt-8 border-t border-white/5">
+          <h4 className="font-bold text-white mb-3 text-sm tracking-wide">
+            {isEn ? "AFN Group Sites" : "AFN Grup Siteleri"}
+          </h4>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {grupSiteleri.map((site) => (
+              <li key={site.href}>
+                <a
+                  href={site.href}
+                  title={site.not}
+                  className="text-gray-500 hover:text-[#F5A623] transition-colors text-sm"
+                >
+                  {site.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Güvenli ödeme şeridi — kartlı ödeme kuruluş logoları ve güvenlik ibareleri */}

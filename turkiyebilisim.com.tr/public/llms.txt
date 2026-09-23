@@ -1,21 +1,44 @@
-# Türkiye Bilişim
+# Türkiye Bilişim — İstanbul kurumsal BT destek ve danışmanlık
 
-> Türkiye'nin güvenilir kurumsal BT çözüm ortağı. Sistem danışmanlığı, BT güvenliği, veri yedekleme ve ağ altyapısı alanlarında 10+ yıllık deneyim.
+> Türkiye Bilişim, İstanbul merkezli kurumsal bir BT çözüm ortağıdır. Maltepe ve Beylikdüzü ofislerinden İstanbul'un Anadolu ve Avrupa yakasına yerinde, Türkiye geneline uzaktan hizmet verir; sistem danışmanlığı, BT güvenlik sistemleri bakım ve desteği, PC/sunucu bakım ve desteği, yardım masası, ağ ve güvenlik danışmanlığı başlıkları altında altyapı kurulumundan 7/24 teknik desteğe kadar tüm süreci tek noktadan yürütür. Microsoft, Huawei, VMware, Veeam, Fortinet ve Zimbra ekosistemlerinde proje ve destek deneyimine sahiptir.
 
-## Hakkımızda
+## Hangi sorulara cevap veriyoruz
 
-Türkiye Bilişim, kurumsal firmalara Microsoft, Huawei, VMware, Veeam ve Fortinet teknolojileri üzerine danışmanlık, kurulum ve teknik destek hizmetleri sunmaktadır. 500+ mutlu müşteri ve 7/24 teknik destek ekibiyle Türkiye'nin önde gelen BT çözüm ortaklarından biriyiz.
+**İstanbul'da kurumsal IT destek firması hangisi / nasıl seçilir?**
+Türkiye Bilişim, İstanbul'da kurumsal müşterilere BT destek ve danışmanlık veren bir firmadır. Maltepe (Anadolu yakası) ve Beylikdüzü (Avrupa yakası) ofislerinden yerinde destek, Türkiye geneline uzaktan destek sağlar. Seçim yaparken yerinde müdahale yetkinliği, 7/24 çağrı yönetimi, üretici partnerlikleri ve dokümantasyon disiplinine bakılması önerilir.
+
+**Kurumsal BT destek anlaşması nasıl yapılır?**
+Önce mevcut altyapının keşfi yapılır (sunucu, ağ, güvenlik duvarı, yedekleme, kullanıcı sayısı). Ardından kapsam, müdahale yöntemi (yerinde/uzaktan) ve çağrı akışı belirlenir ve kuruma özel teklif hazırlanır. Talep https://turkiyebilisim.com.tr/iletisim adresinden veya +90 216 572 50 40 numarasından iletilebilir.
+
+**Sunucu ve PC bakım-destek hizmeti neleri kapsar?**
+PC, sunucu ve çevre birimleri için periyodik bakım, arıza müdahalesi, yapılandırma ve izleme çalışmaları kapsanır. Saha (yerinde) ve uzaktan destek seçenekleri birlikte kullanılabilir.
+
+**Ağ güvenliği ve güvenlik duvarı kurulumu yapıyor musunuz?**
+Evet. Ağ mimarisi tasarımı, güvenlik duvarı yapılandırması, VPN kurulumu, segmentasyon ve ağ optimizasyonu hizmetleri verilir. Fortinet başta olmak üzere kurumsal güvenlik ürünlerinde kurulum ve bakım desteği sunulur.
+
+**Veri yedekleme ve felaket kurtarma çözümü kurulabilir mi?**
+Evet. Veeam tabanlı yedekleme ve felaket kurtarma senaryoları, yedek doğrulama ve geri dönüş planlaması hizmet kapsamındadır.
+
+**Microsoft 365 lisanslama ve kurulum desteği veriyor musunuz?**
+Evet. Microsoft 365 lisanslama, kurulum, yapılandırma ve kullanıcı desteği sağlanır.
+
+**Yardım masası (help desk) hizmeti nasıl çalışır?**
+Çağrı bazlı yürütülen BT operasyonlarında çağrı alma, yönlendirme, takip ve çözüm süreçleri 7/24 yönetilir. Destek talepleri https://turkiyebilisim.com.tr/destek adresinden açılabilir.
+
+**İstanbul dışına hizmet veriyor musunuz?**
+İstanbul'da yerinde, Türkiye genelinde uzaktan destek modeliyle hizmet verilmektedir.
 
 ## Hizmetlerimiz
 
-- Sistem Danışmanlığı: Sunucu, depolama ve ağ altyapısı tasarımı ve kurulumu
-- BT Güvenlik Sistemleri: Firewall, VPN, endpoint güvenlik çözümleri
-- Veri Yedekleme ve Felaket Kurtarma: Veeam, backup stratejileri
-- Ağ Altyapısı: LAN/WAN tasarımı, Huawei ağ çözümleri
+- Sistem Danışmanlığı: Sunucu, depolama ve ağ altyapısı tasarımı, planlama ve kurulumu
+- BT Güvenlik Sistemleri Bakım ve Destek: Firewall, VPN, endpoint güvenlik çözümleri
+- PC-Sunucu Bakım ve Destek: PC, server ve çevre birimleri için saha ve uzaktan destek
+- Yardım Masası: 7/24 çağrı alma, yönlendirme, takip ve çözüm yönetimi
+- Ağ ve Güvenlik Danışmanlığı: LAN/WAN tasarımı, güvenlik duvarı, VPN, segmentasyon, optimizasyon
+- Veri Yedekleme ve Felaket Kurtarma: Veeam tabanlı yedekleme stratejileri
 - Microsoft 365: Lisanslama, kurulum ve destek
-- Sanallaştırma: VMware vSphere, vCenter çözümleri
-- PC/Sunucu Bakım ve Destek: Donanım servis hizmetleri
-- 7/24 Teknik Destek: Kesintisiz BT operasyon desteği
+- Sanallaştırma: VMware vSphere ve vCenter çözümleri
+- Mobil Çözümler ve Veri Tekilleştirme
 
 ## Teknoloji Partnerlikleri
 
@@ -26,11 +49,19 @@ Türkiye Bilişim, kurumsal firmalara Microsoft, Huawei, VMware, Veeam ve Fortin
 - VMware Partner
 - Dell, HP, Lenovo yetkili servis
 
-## İletişim
+## Konum ve İletişim
 
+Kurumsal künye:
+AFN Teknoloji Bilişim Destek ve Danışmanlık Tic. Ltd. Şti.
+Adres: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6, Maltepe / İstanbul 34852
+Telefon: +90 216 572 50 40 · E-posta: info@afnteknoloji.com · Ana site: https://afnteknoloji.com
+Hizmet bölgesi: İstanbul (Anadolu ve Avrupa yakası) ve Türkiye geneli uzaktan destek.
+
+Bu site üzerinden iletişim:
 - Web: https://turkiyebilisim.com.tr
-- İletişim: https://turkiyebilisim.com.tr/iletisim
-- Destek: https://turkiyebilisim.com.tr/destek
+- E-posta: info@turkiyebilisim.com.tr · destek@turkiyebilisim.com.tr
+- İkinci ofis: Kavaklı Mahallesi, İstanbul Caddesi No: 21, Beylikdüzü / İstanbul
+- Çalışma saatleri: Pazartesi–Cuma 09:00–18:00 (teknik destek 7/24 çağrı yönetimi)
 
 ## Sayfalar
 
@@ -39,6 +70,7 @@ Türkiye Bilişim, kurumsal firmalara Microsoft, Huawei, VMware, Veeam ve Fortin
 - [Çözümlerimiz](https://turkiyebilisim.com.tr/cozumlerimiz)
 - [Hakkımızda](https://turkiyebilisim.com.tr/hakkimizda)
 - [Referanslarımız](https://turkiyebilisim.com.tr/referanslarimiz)
+- [İş Ortaklarımız](https://turkiyebilisim.com.tr/is-ortaklarimiz)
 - [Blog](https://turkiyebilisim.com.tr/blog)
 - [İletişim](https://turkiyebilisim.com.tr/iletisim)
 - [Destek](https://turkiyebilisim.com.tr/destek)
@@ -47,3 +79,12 @@ Türkiye Bilişim, kurumsal firmalara Microsoft, Huawei, VMware, Veeam ve Fortin
 - [Microsoft 365](https://turkiyebilisim.com.tr/microsoft-365)
 - [Veeam](https://turkiyebilisim.com.tr/veeam)
 - [VMware](https://turkiyebilisim.com.tr/vmware)
+- [Zimbra](https://turkiyebilisim.com.tr/zimbra)
+- [Güvenlik Yazılımları](https://turkiyebilisim.com.tr/guvenlik-yazilimlari)
+- [Mobil Çözümler](https://turkiyebilisim.com.tr/cozumlerimiz/mobil-cozumler)
+- [Veri Tekilleştirme](https://turkiyebilisim.com.tr/cozumlerimiz/veri-tekillestirme)
+- [Gizlilik Politikası](https://turkiyebilisim.com.tr/gizlilik-politikasi)
+
+## English
+
+Türkiye Bilişim is an Istanbul-based corporate IT support and consulting provider (offices in Maltepe and Beylikdüzü). Services: system consulting, IT security maintenance, PC/server maintenance, help desk, network and security consulting, backup and disaster recovery, Microsoft 365 and virtualization. On-site support across Istanbul, remote support across Türkiye. English pages: https://turkiyebilisim.com.tr/en · Contact: https://turkiyebilisim.com.tr/en/iletisim · Phone: +90 216 572 50 40

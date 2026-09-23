@@ -4,43 +4,130 @@ Disallow: /admin/
 Disallow: /teklif-yanit/
 Disallow: /api/
 
+# ---------------------------------------------------------------
 # AI asistan ve LLM tarayicilarina acik izin
+# (ChatGPT, Claude, Perplexity, Gemini, Copilot vb. kaynak gosterebilsin)
+# ---------------------------------------------------------------
+
+# OpenAI / ChatGPT
 User-agent: GPTBot
 Allow: /
 Disallow: /admin/
 Disallow: /teklif-yanit/
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
+# Anthropic / Claude
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin/
 Disallow: /teklif-yanit/
+Disallow: /api/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
+# Perplexity
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
+# Google (Gemini / AI Overviews)
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
+# Apple Intelligence
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
+# Microsoft Bing / Copilot
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# Common Crawl
 User-agent: CCBot
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# Amazon
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# DuckDuckGo AI
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# Brave Leo
+User-agent: Bravebot
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
 # LLM ozet dosyasi: https://turkiyebilisim.com.tr/llms.txt
 

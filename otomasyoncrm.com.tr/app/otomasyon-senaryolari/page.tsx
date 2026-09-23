@@ -267,6 +267,11 @@ export default function OtomasyonSenaryolariPage() {
             Genelde tek bir akışla pilot yapıyoruz: en çok zaman kaybettiren
             işi otomatikleştirip sonucu ölçüyor, sonra yaygınlaştırıyoruz.
           </p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm text-ops-light/65">
+            Süreç keşfini İstanbul içinde yerinde yapıyoruz: Maltepe merkezli
+            ekibimiz Anadolu Yakası ve Avrupa Yakası fark etmeksizin firmanıza
+            geliyor, Türkiye genelindeki kurumlarla ise uzaktan çalışıyoruz.
+          </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <a
               href={NAP.phoneHref}

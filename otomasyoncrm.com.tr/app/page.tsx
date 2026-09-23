@@ -191,6 +191,12 @@ export default function HomePage() {
             kadar satış hattınızın her adımı CRM içinde kendiliğinden ilerlesin.
             Satış temsilcisi veri girmekle değil, görüşmeyle uğraşsın.
           </p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ops-light/70">
+            Maltepe / İstanbul merkezliyiz. Keşif ve devreye alma görüşmelerini
+            İstanbul içinde — Anadolu Yakası ve Avrupa Yakası fark etmeksizin —
+            yerinde yapıyor, kurulum ve desteği Türkiye genelinde uzaktan
+            yürütüyoruz.
+          </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <a
@@ -390,6 +396,11 @@ export default function HomePage() {
             Ücretsiz keşif görüşmesinde mevcut akışınızı adım adım çıkarıyor,
             hangi adımların bugünkü sisteminizle bile otomatikleşebileceğini
             söylüyoruz. Sonrasında yazılı kapsam ve fiyat teklifi paylaşıyoruz.
+          </p>
+          <p className="mx-auto mt-4 max-w-xl text-sm text-ops-light/60">
+            Ofis: Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6,
+            Maltepe / İstanbul 34852. İstanbul içinde yerinde, Türkiye genelinde
+            uzaktan çalışıyoruz.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a

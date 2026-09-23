@@ -5,6 +5,7 @@ import MicrosoftServices from "@/components/MicrosoftServices";
 import ServicesAccordion from "@/components/ServicesAccordion";
 import TrustSection from "@/components/TrustSection";
 import LogoCarousel from "@/components/LogoCarousel";
+import FaqSection from "@/components/FaqSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 
@@ -22,6 +23,7 @@ export default function Home() {
       <ServicesAccordion />
       <TrustSection />
       <LogoCarousel />
+      <FaqSection />
       <CTASection />
       <Footer />
     </main>

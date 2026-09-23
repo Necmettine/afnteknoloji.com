@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Clock, HeadphonesIcon, MapPin, Phone, ShieldCheck, Users } from "lucide-react";
 
 import ContactForm from "@/components/ContactForm";
+import FAQSchema from "@/components/FAQSchema";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 
@@ -71,7 +72,17 @@ const steps = [
   },
 ];
 
+// Bu dizi hem asagidaki gorunur "Sik sorulanlar" bolumunu hem de FAQPage
+// isaretlemesini besler; ikisi her zaman ayni icerigi tasir.
 const faqs = [
+  {
+    q: "İstanbul'da kurumsal IT destek firması arıyoruz, hangi bölgelere yerinde geliyorsunuz?",
+    a: "İstanbul'un hem Anadolu hem Avrupa yakasına yerinde destek veriyoruz. Merkez ofisimiz Maltepe Zümrütevler'de, Avrupa yakasındaki ofisimiz Beylikdüzü'nde, Trakya bölgesindeki ofisimiz ise Malkara'da. Bu yapı sayesinde yaka fark etmeksizin yerinde müdahale planlayabiliyoruz; İstanbul dışında uzaktan destek Türkiye genelinde geçerli.",
+  },
+  {
+    q: "Sunucu bakım anlaşması nasıl yapılır?",
+    a: "Ücretsiz envanter çıkarmayla başlıyoruz; kullanıcı ve cihaz sayısına göre aylık sabit ücretli bir sözleşme hazırlıyoruz. Sözleşme fiziksel ve sanal sunucuların kurulumunu, güncellemesini, performans izlemesini ve kapasite planlamasını; VMware ile Hyper-V yönetimini ve periyodik kontrolleri kapsar. Hangi işin bakıma dahil, hangisinin proje bazlı olduğu yazılı olarak belirtilir.",
+  },
   {
     q: "Kendi BT personelimiz var, yine de çalışabilir miyiz?",
     a: "Evet. Birçok müşterimizde iç ekip günlük işleri yürütür, biz sunucu, ağ ve güvenlik tarafında uzman desteği veririz. Kapsamı iç ekibinizin yükünü azaltacak şekilde kurguluyoruz.",
@@ -93,6 +104,8 @@ const faqs = [
 export default function KurumsalItDestekPage() {
   return (
     <main>
+      {/* Sayfadaki gorunur SSS bolumuyle birebir ayni icerik */}
+      <FAQSchema items={faqs} />
       <Header />
 
       {/* Hero: arama niyetini karsilayan baslik + formu ayni ekranda tut */}
@@ -108,7 +121,9 @@ export default function KurumsalItDestekPage() {
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--soft)]">
                 Kullanıcı destekten sunucuya, ağdan yedeklemeye kadar tüm bilişim altyapınızı tek sözleşmeyle
-                yönetiyoruz. 2008'den beri 500'den fazla kurumsal müşteriye hizmet veriyoruz.
+                yönetiyoruz. 2008'den beri 500'den fazla kurumsal müşteriye hizmet veriyoruz. Maltepe'deki
+                merkez ofisimiz ve Beylikdüzü ofisimiz sayesinde İstanbul'un hem Anadolu hem Avrupa yakasına
+                yerinde destek veriyor, Türkiye genelinde uzaktan çalışıyoruz.
               </p>
 
               <div className="mt-8 space-y-3">

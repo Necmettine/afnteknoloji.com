@@ -8,6 +8,13 @@
     logo: "https://afnteknoloji.com/logo.png",
     description:
       "Kurumsal BT altyapısı, sistem güvenliği, Microsoft, Huawei, VMware, Veeam ve Fortinet çözümleri için uzman danışmanlık ve destek hizmetleri.",
+    legalName: "AFN Teknoloji Bilişim Destek ve Danışmanlık Tic. Ltd. Şti.",
+    telephone: "+90-216-572-50-40",
+    email: "info@afnteknoloji.com",
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
     foundingDate: "2010",
     numberOfEmployees: {
       "@type": "QuantitativeValue",
@@ -75,14 +82,34 @@
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    // ProfessionalService, LocalBusiness'in alt tipi. Ikisini birlikte vermek
+    // "Istanbul kurumsal IT destek firmasi" gibi yerel/hizmet niyetli
+    // sorgularda isletmenin dogru kategoride anlasilmasini sagliyor.
+    "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": "https://afnteknoloji.com/#localbusiness",
     name: "AFN Teknoloji",
+    legalName: "AFN Teknoloji Bilişim Destek ve Danışmanlık Tic. Ltd. Şti.",
+    description:
+      "İstanbul Maltepe merkezli kurumsal IT destek ve bilişim firması: yerinde ve uzaktan BT desteği, sunucu kurulum ve bakımı, ağ ve güvenlik duvarı yönetimi, siber güvenlik, veri yedekleme, sanallaştırma ve Microsoft 365 yönetimi.",
     image: "https://afnteknoloji.com/logo.png",
+    logo: "https://afnteknoloji.com/logo.png",
     telephone: "+90-216-572-50-40",
     email: "info@afnteknoloji.com",
     url: "https://afnteknoloji.com",
     priceRange: "$$",
+    currenciesAccepted: "TRY",
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "AdministrativeArea", name: "İstanbul Anadolu Yakası" },
+      { "@type": "AdministrativeArea", name: "İstanbul Avrupa Yakası" },
+      { "@type": "Country", name: "Türkiye" },
+    ],
+    knowsLanguage: ["tr", "en"],
+    sameAs: [
+      "https://www.linkedin.com/company/afn-teknoloji-bili%C5%9Fim-destek-ve-dan%C4%B1%C5%9Fmanl%C4%B1k-hizmetleri/",
+      "https://twitter.com/afnteknoloji",
+      "https://www.facebook.com/afnteknoloji",
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Zümrütevler Mah. Hanımeli Cad. Tuna İş Merkezi No:13 K:3 D:6",
@@ -119,10 +146,10 @@
       name: "AFN Teknoloji",
       url: "https://afnteknoloji.com",
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Turkey",
-    },
+    areaServed: [
+      { "@type": "City", name: "İstanbul" },
+      { "@type": "Country", name: "Turkey" },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "BT Hizmetleri",

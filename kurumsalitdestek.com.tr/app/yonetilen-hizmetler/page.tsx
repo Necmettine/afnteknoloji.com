@@ -133,6 +133,12 @@ export default function YonetilenHizmetlerPage() {
             için birlikte belirlenir; ihtiyacınız olmayan bir başlık için ödeme
             yapmazsınız.
           </p>
+          <p className="mt-4 max-w-3xl text-base text-mit-sand/70">
+            Hizmetin gündelik işleyişi uzaktan yürür; yerinde müdahale gerektiren
+            işler için Maltepe&rsquo;deki ofisimizden İstanbul&rsquo;un Anadolu
+            Yakası ve Avrupa Yakası&rsquo;na gidiyoruz. Türkiye&rsquo;nin diğer
+            illerindeki şirketler bu kapsamı uzaktan yönetimle kullanır.
+          </p>
         </div>
       </section>
 

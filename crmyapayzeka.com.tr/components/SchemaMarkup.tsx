@@ -1,12 +1,29 @@
 import { NAP, PARENT_SITE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export default function SchemaMarkup() {
+  // Yalnizca gercekten var olan profiller — uydurma profil eklenmez
+  const sameAsProfiles = [
+    PARENT_SITE,
+    "https://itdestekistanbul.com.tr",
+    "https://medya.afnteknoloji.com",
+    "https://www.linkedin.com/company/afn-teknoloji-bili%C5%9Fim-destek-ve-dan%C4%B1%C5%9Fmanl%C4%B1k-hizmetleri/",
+  ];
+
+  // Hizmet bolgesi: Istanbul (iki yaka) + Turkiye geneli uzaktan
+  const areaServedTr = [
+    { "@type": "City", name: "İstanbul" },
+    { "@type": "Country", name: "Türkiye" },
+  ];
+
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
     alternateName: NAP.legalName,
+    legalName: NAP.legalName,
     url: SITE_URL,
+    telephone: NAP.phoneSchema,
+    email: NAP.email,
     description:
       "Yapay zeka destekli CRM kurulumu, ERP entegrasyonu (Wolvox, Netsis), iş akışı ve doküman otomasyonu ile yapay zeka danışmanlığı. AFN Teknoloji markasıdır.",
     parentOrganization: {
@@ -31,17 +48,13 @@ export default function SchemaMarkup() {
         areaServed: "TR",
       },
     ],
-    sameAs: [
-      PARENT_SITE,
-      "https://itdestekistanbul.com.tr",
-      "https://medya.afnteknoloji.com",
-      "https://www.linkedin.com/company/afn-teknoloji-bili%C5%9Fim-destek-ve-dan%C4%B1%C5%9Fmanl%C4%B1k-hizmetleri/",
-    ],
+    areaServed: areaServedTr,
+    sameAs: sameAsProfiles,
   };
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["ProfessionalService", "LocalBusiness"],
     "@id": `${SITE_URL}/#localbusiness`,
     name: SITE_NAME,
     legalName: NAP.legalName,
@@ -62,9 +75,14 @@ export default function SchemaMarkup() {
       latitude: NAP.geo.latitude,
       longitude: NAP.geo.longitude,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Türkiye",
+    description:
+      "İstanbul Maltepe merkezli yazılım ekibi: yapay zeka destekli CRM kurulumu, Wolvox ve Netsis ERP entegrasyonu, iş akışı ve teklif otomasyonu. İstanbul'un Anadolu ve Avrupa yakasında yerinde, Türkiye genelinde uzaktan çalışır.",
+    areaServed: areaServedTr,
+    sameAs: sameAsProfiles,
+    parentOrganization: {
+      "@type": "Organization",
+      name: "AFN Teknoloji",
+      url: PARENT_SITE,
     },
     openingHoursSpecification: [
       {
@@ -85,10 +103,7 @@ export default function SchemaMarkup() {
       name: SITE_NAME,
       url: SITE_URL,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Türkiye",
-    },
+    areaServed: areaServedTr,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Yapay Zeka, CRM ve Otomasyon Hizmetleri",

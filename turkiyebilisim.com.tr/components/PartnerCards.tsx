@@ -47,7 +47,7 @@ export default function PartnerCards() {
         <div className="text-center mb-16">
           <span className="text-[#06B6D4] text-sm font-semibold tracking-widest uppercase">Yetkili İş Ortaklarımız</span>
           <h2 className="text-4xl font-extrabold mt-3 mb-4">Sektörün Lider Markalarıyla Çalışıyoruz</h2>
-          <p className="mx-auto max-w-2xl text-base leading-7 text-slate-400">
+          <p className="mx-auto max-w-2xl text-base leading-7 text-slate-600">
             Dünya çapında güvenilen teknoloji markaları ile kurduğumuz yetkili ortaklıklar sayesinde
             kurumunuza en doğru çözümü daha hızlı ve daha güvenli şekilde sunuyoruz.
           </p>
@@ -56,7 +56,7 @@ export default function PartnerCards() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {partners.map((p) => (
             <a key={p.name} href={p.href}
-              className="panel-surface group relative block overflow-hidden rounded-[28px] p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#06B6D4]/40 hover:shadow-2xl hover:shadow-cyan-950/25">
+              className="panel-surface group relative block overflow-hidden rounded-[28px] p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#06B6D4]/40 hover:shadow-xl hover:shadow-cyan-100/80">
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 style={{ background: `radial-gradient(circle at 50% 0%, ${p.color}10, transparent 70%)` }} />
               <div className="absolute inset-x-6 top-0 h-20 rounded-full bg-[#06B6D4]/6 blur-2xl" />
@@ -77,7 +77,7 @@ export default function PartnerCards() {
                   style={{ background: `${p.color}20`, color: p.color, border: `1px solid ${p.color}30` }}>
                   {p.badge}
                 </span>
-                <p className="text-sm leading-7 text-slate-400">{p.desc}</p>
+                <p className="text-sm leading-7 text-slate-600">{p.desc}</p>
               </div>
             </a>
           ))}

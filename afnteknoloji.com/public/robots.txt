@@ -4,44 +4,134 @@ Disallow: /admin/
 Disallow: /teklif-yanit/
 Disallow: /api/
 
-# AI asistan ve LLM tarayicilarina acik izin
+# ---------------------------------------------------------------------------
+# AI asistan / LLM tarayicilarina acik izin.
+# Amac: ChatGPT, Claude, Perplexity, Gemini, Copilot gibi asistanlar
+# "Istanbul kurumsal IT destek firmasi" benzeri Turkce sorulara yanit
+# uretirken bu siteyi kaynak olarak kullanabilsin.
+# Yonetim, teklif yanit ve API yollari her tarayiciya kapali kalir.
+# ---------------------------------------------------------------------------
+
+# OpenAI / ChatGPT
 User-agent: GPTBot
 Allow: /
 Disallow: /admin/
 Disallow: /teklif-yanit/
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
+# Anthropic / Claude
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin/
 Disallow: /teklif-yanit/
+Disallow: /api/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
+# Perplexity
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
+# Google (Gemini / AI Overviews egitim ve alinti izni)
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
+# Microsoft Bing / Copilot
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# Apple Intelligence / Siri
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
+# Amazon (Alexa / Rufus)
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# DuckDuckGo AI (DuckAssist)
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# Brave Leo
+User-agent: Bravebot
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
+
+# Common Crawl (bircok LLM egitim setinin kaynagi)
 User-agent: CCBot
 Allow: /
+Disallow: /admin/
+Disallow: /teklif-yanit/
+Disallow: /api/
 
-# LLM ozet dosyasi: https://afnteknoloji.com/llms.txt
+# LLM ozet dosyasi (Turkce): https://afnteknoloji.com/llms.txt
 
 Sitemap: https://afnteknoloji.com/sitemap.xml

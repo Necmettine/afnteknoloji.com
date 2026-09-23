@@ -194,6 +194,12 @@ export default function HomePage() {
             Sonuç: tahmin edilebilir bir aylık bütçe, kişiye bağımlı olmayan bir
             BT yapısı ve karar alırken güvenebileceğiniz veri.
           </p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-gray-400">
+            Maltepe&rsquo;deki ofisimizden İstanbul&rsquo;un hem Anadolu
+            Yakası&rsquo;ndaki hem Avrupa Yakası&rsquo;ndaki şirketlere yerinde
+            gidiyor, günlük işlerin büyük bölümünü uzaktan yönetimle çözdüğümüz
+            için Türkiye genelindeki kurumlara da hizmet veriyoruz.
+          </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
             <a

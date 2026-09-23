@@ -43,6 +43,8 @@ export default function TrustSection() {
             <p className="text-base leading-relaxed text-gray-400">
               Bilişim danışmanlığında en kritik konu sadece teknoloji listesi vermek değil, kuruma nasıl yaklaştığınızı göstermektir.
               AFN Teknoloji olarak projeyi planlama, uygulama ve sonrasında ayakta tutma sorumluluğunu birlikte ele alıyoruz.
+              İstanbul Maltepe merkezli ekibimiz, Anadolu yakası ve Avrupa yakasındaki kurumlara yerinde destek verir;
+              Türkiye genelindeki müşterilerimize ise uzaktan bağlantıyla aynı hizmeti sunar.
             </p>
           </div>
         </div>

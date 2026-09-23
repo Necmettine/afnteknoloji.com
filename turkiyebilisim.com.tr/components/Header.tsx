@@ -289,7 +289,7 @@ export default function Header() {
       <style>{`
         #hmb-toggle { display: none; }
         .hmb-close { display: none; }
-        .mobile-nav-css { display: none; position: fixed; top: 80px; left: 0; right: 0; bottom: 0; z-index: 998; background: #0D1220; overflow-y: auto; }
+        .mobile-nav-css { display: none; position: fixed; top: 80px; left: 0; right: 0; bottom: 0; z-index: 998; background: #ffffff; overflow-y: auto; border-top: 1px solid #e2e8f0; }
         #hmb-toggle:checked ~ .mobile-nav-css { display: block; }
         #hmb-toggle:checked ~ header .hmb-open  { display: none; }
         #hmb-toggle:checked ~ header .hmb-close { display: block; }
@@ -299,10 +299,10 @@ export default function Header() {
       <input type="checkbox" id="hmb-toggle" />
 
       <header
-        className={`fixed top-0 left-0 right-0 z-[999] transition-colors duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-[999] transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/10 bg-[#08111d]/88 shadow-[0_18px_45px_rgba(2,8,23,0.35)] backdrop-blur-xl"
-            : "bg-[#08111d]/72 backdrop-blur-md"
+            ? "border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-xl"
+            : "bg-white/80 backdrop-blur-md"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -317,9 +317,9 @@ export default function Header() {
               />
             </a>
 
-            <nav ref={navRef} className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2 py-2 lg:flex">
+            <nav ref={navRef} className="hidden items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-2 lg:flex shadow-sm">
               <a href={homeHref}
-                className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-white/5 hover:text-[#06B6D4]">
+                className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#06B6D4]">
                 {isEn ? "Home" : "Anasayfa"}
               </a>
 
@@ -340,7 +340,7 @@ export default function Header() {
                       aria-expanded={isActive}
                       aria-haspopup="true"
                       className={`flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                        isActive ? "bg-white/5 text-[#06B6D4]" : "text-gray-300 hover:bg-white/5 hover:text-[#06B6D4]"
+                        isActive ? "bg-slate-50 text-[#06B6D4]" : "text-slate-700 hover:bg-slate-50 hover:text-[#06B6D4]"
                       }`}
                     >
                       {menu.label}
@@ -349,7 +349,7 @@ export default function Header() {
 
                     {isActive && (
                       <div
-                        className="absolute top-full z-[1000] mt-3 rounded-[28px] border border-white/10 bg-[#0B1322]/95 p-5 shadow-2xl shadow-black/50 backdrop-blur-xl"
+                        className="absolute top-full z-[1000] mt-3 rounded-[28px] border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/80"
                         style={{
                           left: "50%",
                           transform: "translateX(-50%)",
@@ -359,21 +359,21 @@ export default function Header() {
                       >
                         <a
                           href={menu.href}
-                          className="mb-3 flex items-center gap-1 text-xs text-gray-500 transition-colors hover:text-[#06B6D4]"
+                          className="mb-3 flex items-center gap-1 text-xs text-slate-500 transition-colors hover:text-[#06B6D4]"
                         >
                           {allLabel} {menu.label} →
                         </a>
                         <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${colCount}, 1fr)` }}>
                           {menu.cols.map((col) => (
                             <div key={col.title}>
-                              <div className="text-xs font-bold text-[#06B6D4] tracking-widest uppercase mb-3 pb-2 border-b border-white/10">
+                              <div className="text-xs font-bold text-[#06B6D4] tracking-widest uppercase mb-3 pb-2 border-b border-slate-100">
                                 {col.title}
                               </div>
                               <ul className="space-y-0.5">
                                 {col.items.map((item) => (
                                   <li key={item.href}>
                                     <a href={item.href}
-                                      className="group flex items-center gap-2 rounded-xl px-2 py-2 text-sm text-gray-300 transition-colors hover:bg-white/5 hover:text-[#06B6D4]">
+                                      className="group flex items-center gap-2 rounded-xl px-2 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#06B6D4]">
                                       <span className="text-base leading-none">{item.icon}</span>
                                       <span>{item.label}</span>
                                     </a>
@@ -390,7 +390,7 @@ export default function Header() {
               })}
 
               <a href={supportHref}
-                className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:bg-white/5 hover:text-[#06B6D4]">
+                className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#06B6D4]">
                 {isEn ? "Support" : "Destek"}
               </a>
 
@@ -412,9 +412,9 @@ export default function Header() {
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
                 width: 52, height: 52,
-                background: "rgba(255,255,255,0.08)",
-                border: "1px solid rgba(255,255,255,0.15)",
-                borderRadius: 10, cursor: "pointer", color: "#fff",
+                background: "#f1f5f9",
+                border: "1px solid #e2e8f0",
+                borderRadius: 10, cursor: "pointer", color: "#334155",
                 WebkitTapHighlightColor: "transparent",
               }}
               aria-label="Menu"
@@ -440,24 +440,24 @@ export default function Header() {
 
       <div className="mobile-nav-css">
         <div style={{ padding: "16px 20px" }}>
-          <a href={homeHref} style={{ display: "block", padding: "14px 0", color: "#fff", fontWeight: 700, fontSize: 16, borderBottom: "1px solid rgba(255,255,255,0.06)", textDecoration: "none" }}>
+          <a href={homeHref} style={{ display: "block", padding: "14px 0", color: "#1e293b", fontWeight: 700, fontSize: 16, borderBottom: "1px solid #e2e8f0", textDecoration: "none" }}>
             🏠 {isEn ? "Home" : "Anasayfa"}
           </a>
 
           {mobileGroups.map((menu) => (
             <div key={menu.label}>
-              <a href={menu.href} style={{ display: "block", padding: "14px 0", color: "#06B6D4", fontWeight: 700, fontSize: 16, borderBottom: "1px solid rgba(255,255,255,0.06)", textDecoration: "none" }}>
+              <a href={menu.href} style={{ display: "block", padding: "14px 0", color: "#0E7490", fontWeight: 700, fontSize: 16, borderBottom: "1px solid #e2e8f0", textDecoration: "none" }}>
                 {menu.label}
               </a>
-              <div style={{ paddingLeft: 12, borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
+              <div style={{ paddingLeft: 12, borderBottom: "1px solid #f1f5f9" }}>
                 {menu.cols.map((col) => (
                   <div key={col.title}>
-                    <div style={{ padding: "8px 0 4px", color: "#6b7280", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                    <div style={{ padding: "8px 0 4px", color: "#94a3b8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
                       {col.title}
                     </div>
                     {col.items.map((item) => (
                       <a key={item.href} href={item.href}
-                        style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 0", color: "#d1d5db", fontSize: 14, textDecoration: "none" }}>
+                        style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 0", color: "#334155", fontSize: 14, textDecoration: "none" }}>
                         <span>{item.icon}</span>
                         <span>{item.label}</span>
                       </a>
@@ -468,7 +468,7 @@ export default function Header() {
             </div>
           ))}
 
-          <a href={supportHref} style={{ display: "block", padding: "14px 0", color: "#d1d5db", fontWeight: 600, fontSize: 16, borderBottom: "1px solid rgba(255,255,255,0.06)", textDecoration: "none" }}>
+          <a href={supportHref} style={{ display: "block", padding: "14px 0", color: "#334155", fontWeight: 600, fontSize: 16, borderBottom: "1px solid #e2e8f0", textDecoration: "none" }}>
             🎧 {isEn ? "Support Request" : "Destek Talebi"}
           </a>
 

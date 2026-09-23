@@ -146,7 +146,9 @@ export default function HizmetlerimizPage() {
             Yukarıdaki başlıkların hepsi, canlı ortamda kullandığımız projelerden
             çıktı. AfnCrm, Netsis entegre sipariş portalı, ShamashAi ve
             AfnRiskScan üzerinden nasıl uyguladığımızı vaka çalışmalarımızda
-            okuyabilirsiniz.
+            okuyabilirsiniz. Ekibimiz İstanbul Maltepe merkezlidir; Anadolu ve
+            Avrupa yakasındaki kurulumlarda yerinde çalışıyor, Türkiye genelinde
+            uzaktan devam ediyoruz.
           </p>
           <Link
             href="/vaka-calismalari/"

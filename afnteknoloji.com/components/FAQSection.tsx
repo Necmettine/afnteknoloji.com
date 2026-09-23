@@ -17,9 +17,6 @@ export default function FAQSection() {
     );
   };
 
-  const currentFaqs =
-    faqs.find((f) => f.category === activeCategory)?.questions || [];
-
   return (
     <section className="py-20 bg-[#0d1221] relative overflow-hidden">
       <div className="absolute inset-0">
@@ -57,35 +54,50 @@ export default function FAQSection() {
           ))}
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-4">
-          {currentFaqs.map((faq, index) => (
+        {/*
+          Tum kategoriler DOM'a basilir, aktif olmayan sekme yalnizca CSS ile
+          gizlenir. Boylece FAQPage isaretlemesindeki her soru-cevap sunucudan
+          gelen HTML'de gercekten yer alir; arama motorlari ve AI asistanlari
+          sekmeye tiklamadan da iceriyi gorur. Gorunum degismez.
+        */}
+        <div className="max-w-3xl mx-auto">
+          {faqs.map((group) => (
             <div
-              key={index}
-              className="bg-[#0A0E1A] border border-white/5 rounded-xl overflow-hidden transition-all duration-300 hover:border-[#F5A623]/20"
+              key={group.category}
+              className={`space-y-4 ${
+                group.category === activeCategory ? "" : "hidden"
+              }`}
             >
-              <button
-                onClick={() => toggleQuestion(faq.q)}
-                className="w-full px-6 py-5 flex items-center justify-between text-left"
-              >
-                <span className="text-white font-medium pr-4">{faq.q}</span>
-                <ChevronDown
-                  className={`w-5 h-5 text-[#F5A623] flex-shrink-0 transition-transform duration-300 ${
-                    openQuestions.includes(faq.q) ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              <div
-                className={`overflow-hidden transition-all duration-300 ${
-                  openQuestions.includes(faq.q)
-                    ? "max-h-96 opacity-100"
-                    : "max-h-0 opacity-0"
-                }`}
-              >
-                <div className="px-6 pb-5 pt-0">
-                  <div className="h-px bg-white/5 mb-4" />
-                  <p className="text-gray-400 leading-relaxed">{faq.a}</p>
+              {group.questions.map((faq, index) => (
+                <div
+                  key={index}
+                  className="bg-[#0A0E1A] border border-white/5 rounded-xl overflow-hidden transition-all duration-300 hover:border-[#F5A623]/20"
+                >
+                  <button
+                    onClick={() => toggleQuestion(faq.q)}
+                    className="w-full px-6 py-5 flex items-center justify-between text-left"
+                  >
+                    <span className="text-white font-medium pr-4">{faq.q}</span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-[#F5A623] flex-shrink-0 transition-transform duration-300 ${
+                        openQuestions.includes(faq.q) ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ${
+                      openQuestions.includes(faq.q)
+                        ? "max-h-96 opacity-100"
+                        : "max-h-0 opacity-0"
+                    }`}
+                  >
+                    <div className="px-6 pb-5 pt-0">
+                      <div className="h-px bg-white/5 mb-4" />
+                      <p className="text-gray-400 leading-relaxed">{faq.a}</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
           ))}
         </div>
