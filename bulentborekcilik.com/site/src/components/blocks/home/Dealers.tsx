@@ -198,6 +198,11 @@ export async function HomeDealers({ block, ctx }: BlockProps<'homeDealers'>) {
                                 data-city={city.title}
                                 data-lat={dealer.lat}
                                 data-lng={dealer.lng}
+                                // 298 cards (~8,300 elements) sat in one layout: every forced reflow on
+                                // the page (SplitText, sliders) paid for all of them, ~190ms each. Only
+                                // the 4-5 cards in the list's window are laid out now; the rest keep
+                                // their last measured size (194px, the average, until first seen).
+                                style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 194px' }}
                               >
                                 <div className="image shrink-0 size-from-80 size-to-110 rounded-[12px] overflow-hidden">
                                   <img

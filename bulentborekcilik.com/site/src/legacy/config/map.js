@@ -53,16 +53,16 @@ const loadMapStyle = async (theme) => {
 
 // Draws the vector plate under a Leaflet map.
 const addVectorBase = async (map, theme = 'dark') => {
-   const [style, maplibre, worker] = await Promise.all([
+   const [style, maplibre] = await Promise.all([
       loadMapStyle(theme),
       import('maplibre-gl'),
-      // MapLibre 6 looks for its worker next to its own file, which a bundle does not have;
-      // let Vite bundle the worker and hand MapLibre its URL.
-      import('maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'),
       import('maplibre-gl/dist/maplibre-gl.css'),
    ])
 
-   maplibre.setWorkerUrl(worker.default)
+   // MapLibre 6 looks for its worker next to its own file, which a bundle does not have. The
+   // worker is served from public/ (scripts/copy-maplibre-worker.mjs); Vite's `?worker&url` import
+   // the old site used does not exist in Next, and the map plate never drew.
+   maplibre.setWorkerUrl('/vendor/maplibre/maplibre-gl-worker.mjs')
    await import('@maplibre/maplibre-gl-leaflet')
 
    L.maplibreGL({ style }).addTo(map)
@@ -96,3 +96,10 @@ const mapObserver = new IntersectionObserver(
 )
 
 document.querySelectorAll('.map[data-lat][data-lng]').forEach((mapEl) => mapObserver.observe(mapEl))
+
+// MapLibre is ~1 MB; parsing it the moment a map scrolls near froze the page mid-scroll. Where
+// the page has a map, fetch and parse it while the browser is idle, before anyone gets there.
+if (document.querySelector('#map, .map[data-lat][data-lng]')) {
+   const preload = () => Promise.all([import('maplibre-gl'), import('@maplibre/maplibre-gl-leaflet')]).catch(() => {})
+   'requestIdleCallback' in window ? requestIdleCallback(preload, { timeout: 4000 }) : setTimeout(preload, 2000)
+}

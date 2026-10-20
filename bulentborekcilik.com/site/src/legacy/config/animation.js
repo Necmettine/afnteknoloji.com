@@ -499,6 +499,20 @@ document.fonts.ready.then(() => {
    const elements = document.querySelectorAll('.split')
    if (!elements.length) return
 
+   // Splitting forces a layout of the whole page (~100-200ms here). Done while the browser is
+   // idle, one element at a time, it no longer lands in the middle of a scroll; the lines stay
+   // hidden (md:opacity-0) until the element comes into view and animates as before.
+   const splitLines = (el) => (el.__split ??= SplitText.create(el, { type: 'lines', linesClass: 'line', mask: 'lines' }))
+   const queue = [...elements]
+   const idle = window.requestIdleCallback ?? ((cb) => setTimeout(() => cb({ timeRemaining: () => 0 }), 200))
+   const presplit = () => {
+      const el = queue.shift()
+      if (!el) return
+      if (!el.dataset.splitDone) splitLines(el)
+      idle(presplit)
+   }
+   idle(presplit)
+
    const observer = new IntersectionObserver(
       (entries) => {
          entries.forEach((entry) => {
@@ -509,11 +523,7 @@ document.fonts.ready.then(() => {
             if (el.dataset.splitDone) return
             el.dataset.splitDone = 'true'
 
-            const split = SplitText.create(el, {
-               type: 'lines',
-               linesClass: 'line',
-               mask: 'lines',
-            })
+            const split = el.__split ?? splitLines(el)
 
             gsap.set(el, { opacity: 1 })
 
