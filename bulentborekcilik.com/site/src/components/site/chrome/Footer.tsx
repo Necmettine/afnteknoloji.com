@@ -5,7 +5,7 @@ import type { Page, Setting } from '@/payload-types'
 
 import { SubscribeForm } from '../forms/SubscribeForm'
 import { FooterMenu, LawMenu } from './Menus'
-import { PentaLogo } from './PentaLogo'
+import { AgencyCredit } from './AgencyCredit'
 import { APP_NAME, homeUrl, type Menus } from './shared'
 
 /** The icon font names X `icon-x`; every other platform matches its key. */
@@ -178,7 +178,7 @@ export async function Footer({ locale, page, settings, menus }: Props) {
               - {t('Tüm Hakları Saklıdır.')}
             </div>
             <div className="opacity-30">
-              <PentaLogo />
+              <AgencyCredit />
             </div>
           </div>
         </div>

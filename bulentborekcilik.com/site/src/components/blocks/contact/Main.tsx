@@ -5,7 +5,7 @@ import { Highlight } from '@/components/ui/Highlight'
 
 import type { BlockProps } from '../types'
 import { filled, pageHeroData, reveal } from '../general/shared'
-import { PentaLogo } from './PentaLogo'
+import { AgencyCredit } from '@/components/site/chrome/AgencyCredit'
 
 const APP_NAME = 'Bülent Börekçilik'
 
@@ -189,7 +189,7 @@ export function Main({ block, ctx }: BlockProps<'contactMain'>) {
             <div className="flex-between">
               <div className="text-from-16 text-to-18 text-white/50">{copyright}</div>
               <div>
-                <PentaLogo />
+                <AgencyCredit />
               </div>
             </div>
           </div>
@@ -198,7 +198,7 @@ export function Main({ block, ctx }: BlockProps<'contactMain'>) {
             <div className="flex-between max-md:flex-center max-md:flex-col max-md:gap-15 w-full">
               <div className="text-from-16 text-to-18 text-white/50">{copyright}</div>
               <div>
-                <PentaLogo />
+                <AgencyCredit />
               </div>
             </div>
           </div>
