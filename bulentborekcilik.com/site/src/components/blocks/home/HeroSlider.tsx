@@ -93,6 +93,9 @@ export function HomeHeroSlider({ block, ctx }: BlockProps<'homeHeroSlider'>) {
                             alt={slide.title ?? undefined}
                             className="full-cover"
                             data-swiper-parallax="70%"
+                            // The slide on screen at load is fetched with the HTML, not after the
+                            // runtime (lazysizes): it is what the visitor sees first.
+                            {...(i === 0 ? { loading: 'eager' as const, fetchPriority: 'high' as const } : {})}
                           />
                         )}
                       </div>
