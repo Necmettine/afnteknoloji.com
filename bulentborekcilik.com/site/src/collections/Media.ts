@@ -8,7 +8,20 @@ export const Media: CollectionConfig = {
   admin: { group: 'İçerik' },
   access: publicContent,
   folders: true,
-  fields: [{ name: 'alt', label: 'Alternatif Metin', type: 'text', localized: true }],
+  fields: [
+    { name: 'alt', label: 'Alternatif Metin', type: 'text', localized: true },
+    {
+      name: 'poster',
+      label: 'Kapak Görseli',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'image' } },
+      admin: {
+        condition: (data) => Boolean(data?.mimeType?.startsWith('video/')),
+        description: 'Video yüklenene kadar gösterilir; sayfa beklemeden açılır. Genelde videonun ilk karesi.',
+      },
+    },
+  ],
   upload: {
     mimeTypes: ['image/*', 'video/*', 'application/pdf'],
     imageSizes: [

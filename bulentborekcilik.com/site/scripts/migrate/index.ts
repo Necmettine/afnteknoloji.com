@@ -660,6 +660,28 @@ async function importSettings() {
   log('settings')
 }
 
+// ---------------------------------------------------------------- client decisions
+/**
+ * Changes the client asked for on top of the old content, re-applied on every import:
+ * - 20.10.2026: the home hero shows its image slides first and the video slide last, so the
+ *   page opens on a light image instead of waiting on a video.
+ */
+async function applyClientDecisions() {
+  const home = (await payload.find({ collection: 'pages', where: { placeholder: { equals: 'home' } }, limit: 1, depth: 1 })).docs[0] as any
+  if (!home) return
+  for (const locale of LOCALES) {
+    const doc = (await payload.findByID({ collection: 'pages', id: home.id, locale, depth: 1 })) as any
+    const layout = (doc.layout ?? []).map((block: any) => {
+      if (block.blockType !== 'homeHeroSlider') return block
+      const isVideoSlide = (s: any) => String(s.media?.mimeType ?? '').startsWith('video/')
+      const slides = [...(block.slides ?? []).filter((s: any) => !isVideoSlide(s)), ...(block.slides ?? []).filter(isVideoSlide)]
+      return { ...block, slides }
+    })
+    await payload.update({ collection: 'pages', id: home.id, locale, depth: 0, data: { layout, _status: 'published' } as any })
+  }
+  log('client decisions: home hero video slide moved last')
+}
+
 // ---------------------------------------------------------------- run
 await importMedia()
 await importUsers()
@@ -670,6 +692,7 @@ await importOrders()
 await importRedirects()
 await importMenus()
 await importSettings()
+await applyClientDecisions()
 
 if (missing.length) {
   log(`MISSING (${missing.length}):`)

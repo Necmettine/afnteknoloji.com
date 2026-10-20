@@ -21,6 +21,13 @@ export const isMediaDoc = (m: MediaValue): m is MediaDoc => Boolean(m && typeof 
 export const isVideo = (m: MediaValue) => isMediaDoc(m) && Boolean(m.mimeType?.startsWith('video/'))
 export const mediaUrl = (m: MediaValue): string | null => (isMediaDoc(m) ? (m.url ?? null) : null)
 
+/** A video's poster (Medya > Kapak Görseli), the 1920 copy when there is one. */
+export function posterUrl(m: MediaValue): string | undefined {
+  const poster = isMediaDoc(m) ? m.poster : null
+  if (!poster || typeof poster !== 'object') return undefined
+  return poster.sizes?.wide?.url ?? poster.url ?? undefined
+}
+
 export function mediaSrcset(m: MediaValue): string | null {
   if (!isMediaDoc(m) || isVideo(m)) return null
   const entries = Object.values(m.sizes ?? {})
@@ -75,7 +82,7 @@ export function Media({
         className={[className, lazy ? 'lazyload' : ''].filter(Boolean).join(' ') || undefined}
         {...(lazy ? { 'data-src': media.url } : { src: media.url ?? undefined })}
         preload={preload}
-        poster={poster}
+        poster={poster ?? posterUrl(media)}
         autoPlay={autoPlay}
         muted={muted}
         loop={loop}

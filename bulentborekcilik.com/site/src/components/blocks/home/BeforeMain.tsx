@@ -2,7 +2,6 @@ import type { Page, ProductionFacilitiesFacilitiesBlock } from '@/payload-types'
 
 import { FacilitiesPopups } from '../production-facilities/Facilities'
 import type { BlockContext } from '../types'
-import { HomeHeroPreloader } from './HeroSlider'
 
 /**
  * What the blocks pushed to Blade's `before-main` stack, for the shell's `beforeMain` prop:
@@ -13,7 +12,6 @@ export function BlocksBeforeMain({ blocks, ctx }: { blocks: Page['layout']; ctx:
   const list = blocks ?? []
   return (
     <>
-      {list.some((block) => block.blockType === 'homeHeroSlider') ? <HomeHeroPreloader /> : null}
       {list
         .filter((block): block is ProductionFacilitiesFacilitiesBlock => block.blockType === 'productionFacilitiesFacilities')
         .map((block, i) => (

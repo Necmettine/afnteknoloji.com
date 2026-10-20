@@ -22,7 +22,7 @@ export function Header({ locale, page, settings, menus, alternateUrl }: Props) {
   return (
     <header
       id="header"
-      className={`field-header lg:[&.home]:opacity-0 group/header fixed z-100 block border-b border-white/5 w-full bg-[#1E1E1E] duration-500 [&.scroll-up]:-translate-y-full${page?.placeholder === 'home' ? ' home' : ''}`}
+      className={`field-header group/header fixed z-100 block border-b border-white/5 w-full bg-[#1E1E1E] duration-500 [&.scroll-up]:-translate-y-full${page?.placeholder === 'home' ? ' home' : ''}`}
     >
       <div className="w-full h-14 bg-primary max-sm:h-7"></div>
       <div className="container max-lg:border-b max-lg:border-white/10 max-sm:px-20">

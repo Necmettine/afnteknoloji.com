@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 
 import { BlockRenderer } from '@/components/blocks/BlockRenderer'
-import { BlocksBeforeMain, HOME_INTRO_HTML_CLASS } from '@/components/blocks/home'
+import { BlocksBeforeMain } from '@/components/blocks/home'
 import { CartPage } from '@/components/pages/CartPage'
 import { PostPage, getPost } from '@/components/pages/PostPage'
 import { AppShell } from '@/components/site/AppShell'
@@ -158,17 +158,10 @@ export default async function SitePage({ params }: { params: Promise<Params> }) 
         ''
 
   const ctx = { locale: route.locale, t, page, settings }
-  const hasIntro = (page.layout ?? []).some((b) => b.blockType === 'homeHeroSlider')
 
   return (
     <AppShell
-      beforeMain={
-        <>
-          {/* @push('html-class'): locks the page before the first paint while the home intro plays. */}
-          {hasIntro && <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('${HOME_INTRO_HTML_CLASS}')` }} />}
-          <BlocksBeforeMain blocks={page.layout} ctx={ctx} />
-        </>
-      }
+      beforeMain={<BlocksBeforeMain blocks={page.layout} ctx={ctx} />}
       locale={route.locale}
       page={page}
       settings={settings}

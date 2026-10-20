@@ -286,6 +286,11 @@ export interface GeneralImageBlock {
 export interface Media {
   id: number;
   alt?: string | null;
+  /**
+   * Video yüklenene kadar gösterilir; sayfa beklemeden açılır. Genelde videonun ilk karesi.
+   */
+  poster?: (number | null) | Media;
+  _objectKey?: string | null;
   folder?: (number | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
@@ -1407,6 +1412,8 @@ export interface FormSubmission {
  */
 export interface PrivateFile {
   id: number;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -2260,6 +2267,8 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  poster?: T;
+  _objectKey?: T;
   folder?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2511,6 +2520,8 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
  * via the `definition` "private-files_select".
  */
 export interface PrivateFilesSelect<T extends boolean = true> {
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

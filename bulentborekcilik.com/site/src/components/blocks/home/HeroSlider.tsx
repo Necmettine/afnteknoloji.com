@@ -1,27 +1,15 @@
 import { Fragment } from 'react'
 
-import { isMediaDoc, isVideo, Media, mediaUrl } from '@/components/ui/Media'
+import { isMediaDoc, isVideo, Media, mediaUrl, posterUrl } from '@/components/ui/Media'
 import type { Setting } from '@/payload-types'
 
 import type { BlockProps } from '../types'
 import { ArrowButton } from './ArrowButton'
 import { LegacyScript } from './LegacyScript'
-import { PRELOADER_CLASS, PRELOADER_INNER, PRELOADER_STYLE } from './markup'
-import { HERO_VIDEO_SCRIPT, INTRO_SCRIPT } from './scripts'
+import { HERO_VIDEO_SCRIPT } from './scripts'
 
 const TITLE_CLASS =
-  'title min-[1025px]:translate-y-[240%] text-from-34 text-to-120 text-white font-medium tracking-[-5px] font-secondary italic max-2xl:tracking-[-3px] max-xl:tracking-[-2px] max-lg:tracking-[-1px] max-md:tracking-[-0.5px] capitalize leading-[1.1] md:max-w-800'
-
-/** The intro locks the document while it runs (html.home-intro-locked, @push('head') in the view). */
-const INTRO_LOCK_STYLE = `@media (min-width: 1025px) {
-html.home-intro-locked,
-html.home-intro-locked body {
-overflow: hidden !important;
-}
-}`
-
-/** The class the hero view pushed onto <html> (@push('html-class')); intro-script removes it when done. */
-export const HOME_INTRO_HTML_CLASS = 'home-intro-locked'
+  'title text-from-34 text-to-120 text-white font-medium tracking-[-5px] font-secondary italic max-2xl:tracking-[-3px] max-xl:tracking-[-2px] max-lg:tracking-[-1px] max-md:tracking-[-0.5px] capitalize leading-[1.1] md:max-w-800'
 
 /** Laravel's filled(): a string of only whitespace counts as empty (the editor can save a lone space). */
 const filled = (value: string | null | undefined): value is string => Boolean(value?.trim())
@@ -47,17 +35,6 @@ function heroSocials(settings: Setting) {
  * Port of page-blocks/home/partials/preloader.blade.php: the desktop intro's preloader, which the
  * view pushed to `before-main` (it sits before <main>, so main stacks above it). The shell renders
  * it through `beforeMain` (see BlocksBeforeMain).
- */
-export function HomeHeroPreloader() {
-  return (
-    <>
-      <style href="home-hero-preloader" precedence="default">
-        {PRELOADER_STYLE}
-      </style>
-      <div className={PRELOADER_CLASS} dangerouslySetInnerHTML={{ __html: PRELOADER_INNER }} />
-    </>
-  )
-}
 
 /** Port of page-blocks/home/hero-slider.blade.php + HeroSliderBlock::renderData() (hero-modul-1) and its intro-script. */
 export function HomeHeroSlider({ block, ctx }: BlockProps<'homeHeroSlider'>) {
@@ -75,14 +52,12 @@ export function HomeHeroSlider({ block, ctx }: BlockProps<'homeHeroSlider'>) {
 
   return (
     <>
-      <style href="home-intro-lock" precedence="default">
-        {INTRO_LOCK_STYLE}
-      </style>
-      <section className="following-cursor-wrapper min-[1025px]:opacity-0 min-[1025px]:scale-50 relative lg:h-[calc(100svh-95px)] max-lg:h-[calc(100svh-95px)] max-sm:w-full max-sm:h-[min(177.78vw,calc(100svh-76px))] lg:pt-96 overflow-clip">
-        <div className="black-overlay min-[1025px]:scale-50 absolute-full bg-black -z-1 max-[1024px]:hidden"></div>
-        {hasText ? <div className="cursor-overlay lg:rounded-[45px] absolute-full bg-black/30 z-5 pointer-events-none"></div> : null}
+      <section className="following-cursor-wrapper relative lg:h-[calc(100svh-95px)] max-lg:h-[calc(100svh-95px)] max-sm:w-full max-sm:h-[min(177.78vw,calc(100svh-76px))] lg:pt-96 overflow-clip">
+        <div className="black-overlay absolute-full bg-black -z-1 max-[1024px]:hidden"></div>
+        {hasText ? <div className="cursor-overlay lg:rounded-[45px] absolute-full bg-black/30 z-5 pointer-events-none" style={{ borderRadius: '0px' }}></div> : null}
         <div className="absolute-full lg:pointer-events-auto">
-          <div className="swiperHeroImage swiper-overlay lg:rounded-[45px] h-full overflow-clip">
+          {/* Square corners, as the removed intro left them (border-radius: 0px inline). */}
+          <div className="swiperHeroImage swiper-overlay lg:rounded-[45px] h-full overflow-clip" style={{ borderRadius: '0px' }}>
             <div className="swiper-wrapper">
               {slides.map((slide, i) => {
                 const media = isMediaDoc(slide.media) ? slide.media : null
@@ -102,6 +77,8 @@ export function HomeHeroSlider({ block, ctx }: BlockProps<'homeHeroSlider'>) {
                           <video
                             data-hero-src={mediaUrl(copy) ?? undefined}
                             data-hero-media={breakpoint}
+                            // Shown at once; the video takes over when it can play.
+                            poster={posterUrl(copy)}
                             preload="none"
                             muted
                             loop
@@ -211,7 +188,6 @@ export function HomeHeroSlider({ block, ctx }: BlockProps<'homeHeroSlider'>) {
           </div>
         </div>
       </section>
-      <LegacyScript code={INTRO_SCRIPT} afterRuntime />
       <LegacyScript code={HERO_VIDEO_SCRIPT} />
     </>
   )
