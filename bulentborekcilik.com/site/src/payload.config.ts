@@ -109,7 +109,9 @@ export default buildConfig({
         'private-files': { prefix: 'private' },
       } as Record<string, { prefix?: string; disablePayloadAccessControl?: true }>,
       token: process.env.BLOB_READ_WRITE_TOKEN,
-      addRandomSuffix: true,
+      // No random suffix: Payload's image-size URLs are built from the filename alone, so a suffixed
+      // blob name breaks every srcset entry. Payload already keeps filenames unique.
+      addRandomSuffix: false,
     }),
     redirectsPlugin({
       collections: ['pages', 'posts'],
