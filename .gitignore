@@ -1,3 +1,13 @@
+# --- Sirlar: bu depo PUBLIC. Hicbir .env*.local asla commit edilmemeli. ---
+# (12.11.2026: graniter.com.tr, agsltd.com.tr_v34, shamashai-cloud ve
+#  Shamashai/shamashai-web altindaki .env.local dosyalari aciktaydi.)
+**/.env.local
+**/.env.*.local
+
+# Musteri siteleri: kendi AYRI PRIVATE depolarinda tutulur, burada degil.
+# (Bu depo public; AFN'nin kendi siteleri disindakiler buraya girmemeli.)
+graniter.com.tr/
+
 # AFN Next.js
 **/node_modules/
 **/.next/
@@ -58,3 +68,6 @@ Pazarlama Satıs/
 _wf_*/
 tmp/
 output/
+
+# Faz 1 tasarim onizlemeleri — deploy edilmez, commit edilmez
+_faz1-onizleme/
