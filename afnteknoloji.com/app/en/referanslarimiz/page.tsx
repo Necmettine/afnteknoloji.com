@@ -15,8 +15,12 @@ const sectors = [
   { name: "Services", count: "100+" },
 ];
 
-const selectedCustomers = [
+// NOT: bu sayfa CRM'den BESLENMIYOR, liste koda gomulu.
+// Turkce sayfa (app/referanslarimiz) KV uzerinden CRM verisini okuyor.
+const selectedCustomers: { name: string; website?: string; sector?: string }[] = [
   { name: "Academic Hospital", website: "https://www.academichospital.com.tr" },
+  { name: "ACK Dış Ticaret" },
+  { name: "ACK Lighting" },
   { name: "ADA Shipyard", website: "https://www.ada-shipyard.com" },
   { name: "Adatech", website: "https://www.adatech.com.tr" },
   { name: "Akdeniz Entegre", website: "https://www.akdenizentegre.com.tr" },
@@ -28,6 +32,8 @@ const selectedCustomers = [
   { name: "Aveks", website: "https://www.aveks.com" },
   { name: "AYTAV", website: "https://www.aytav.com.tr" },
   { name: "Bien Seramik", website: "https://www.bienseramik.com.tr" },
+  { name: "Lumover" },
+  { name: "MarkaTekno" },
 ];
 
 const caseStudies = [
@@ -66,7 +72,7 @@ export default function EnglishReferences() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-[#F5A623] text-sm font-semibold tracking-widest uppercase">Our Customers</span>
-            <h1 className="text-4xl font-extrabold mt-3 mb-4">References</h1>
+            <h1 className="text-4xl font-extrabold mt-3 mb-4 text-white">References</h1>
             <p className="text-gray-400 max-w-2xl mx-auto">
               With 500+ enterprise customer experience, we deliver lasting solutions across infrastructure, security, and operational continuity.
             </p>
@@ -99,17 +105,26 @@ export default function EnglishReferences() {
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5A623]/10">
                       <Globe className="h-5 w-5 text-[#F5A623]" />
                     </div>
-                    <h3 className="text-base font-bold text-white">{customer.name}</h3>
+                    <div className="min-w-0">
+                        <h3 className="text-base font-bold text-white">{customer.name}</h3>
+                        {customer.sector && (
+                          <span className="mt-1 inline-block rounded-full bg-white/5 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-gray-400">
+                            {customer.sector}
+                          </span>
+                        )}
+                      </div>
                   </div>
 
-                  <a
-                    href={customer.website}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#F5A623] hover:text-[#ffd08a] transition-colors"
-                  >
-                    Visit website
-                  </a>
+                  {customer.website && (
+                    <a
+                      href={customer.website}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#F5A623] hover:text-[#ffd08a] transition-colors"
+                    >
+                      Visit website
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
@@ -148,7 +163,7 @@ export default function EnglishReferences() {
           </div>
 
           <div className="glass rounded-2xl p-10 text-center">
-            <h2 className="text-2xl font-bold mb-3">Join our reference list</h2>
+            <h2 className="text-2xl font-bold mb-3 text-white">Join our reference list</h2>
             <p className="text-gray-400 mb-8 max-w-lg mx-auto">
               Let's clarify your needs together and share a tailored roadmap and proposal.
             </p>
