@@ -1,5 +1,6 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { kvGet, kvSet } from "@/lib/redis";
+import { anahtarDogrula, basarisizDenemeFreni } from "@/lib/api-auth";
 
 const SUBSCRIBERS_KEY = "newsletter:subscribers";
 const UNSUBSCRIBED_KEY = "newsletter:unsubscribed";
@@ -122,8 +123,17 @@ export async function GET(req: NextRequest) {
   // Admin: list all subscribers
   if (action === "list") {
     const key = searchParams.get("key");
-    const adminKey = process.env.BLOG_API_KEY ?? process.env.ADMIN_KEY ?? "afn2024";
-    if (key !== adminKey) {
+    // 28.11.2026: `?? ADMIN_KEY ?? "afn2024"` zinciri kaldirildi. ADMIN_KEY artik
+    // yalnizca yonetim panellerini ve lead kayitlarini acar; bulten listesi
+    // (abone e-postalari) icin BLOG_API_KEY beklenir, varsayilan deger YOK.
+    const yetki = anahtarDogrula(key, process.env.BLOG_API_KEY);
+    if (yetki === "yapilandirilmamis") {
+      return NextResponse.json({ success: false, error: "Uç nokta yapılandırılmamış." }, { status: 503 });
+    }
+    if (yetki !== "ok") {
+      if (await basarisizDenemeFreni(req, "newsletter-list")) {
+        return NextResponse.json({ success: false, error: "Çok fazla deneme." }, { status: 429 });
+      }
       return NextResponse.json({ success: false, error: "Yetkisiz erişim." }, { status: 401 });
     }
     const subscribers = await getSubscribers();

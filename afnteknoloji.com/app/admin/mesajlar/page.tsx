@@ -38,23 +38,30 @@ export default function AdminMesajlarPage() {
   const [filter, setFilter] = useState<"all" | "contact" | "support" | "career">("all");
   const [expanded, setExpanded] = useState<string | null>(null);
 
+  // Yapıştırmada başta/sonda kalan boşluk anahtarı bozmasın
+  const temizAnahtar = () => apiKey.trim();
+
   const handleLogin = async () => {
-    if (!apiKey.trim()) { setLoginError("API key boş olamaz."); return; }
-    const res = await fetch("/api/leads", { headers: { "x-api-key": apiKey } });
+    if (!temizAnahtar()) { setLoginError("API key boş olamaz."); return; }
+    const res = await fetch("/api/leads", { headers: { "x-api-key": temizAnahtar() } });
     if (res.ok) { setLoggedIn(true); } else { setLoginError("API key hatalı."); }
   };
 
   const load = async () => {
     setLoading(true);
-    const res = await fetch("/api/leads", { headers: { "x-api-key": apiKey } });
-    if (res.ok) setLeads((await res.json()).leads ?? []);
+    const res = await fetch("/api/leads", { headers: { "x-api-key": temizAnahtar() } });
+    if (res.ok) {
+      // Uç nokta düz dizi döner; eski {leads:[...]} biçimi de kabul edilir
+      const veri = await res.json();
+      setLeads(Array.isArray(veri) ? veri : (veri?.leads ?? []));
+    }
     setLoading(false);
   };
 
   useEffect(() => { if (loggedIn) load(); }, [loggedIn]);
 
   const deleteLead = async (id: string) => {
-    await fetch(`/api/leads?id=${id}`, { method: "DELETE", headers: { "x-api-key": apiKey } });
+    await fetch(`/api/leads?id=${id}`, { method: "DELETE", headers: { "x-api-key": temizAnahtar() } });
     setLeads((prev) => prev.filter((l) => l.id !== id));
   };
 
@@ -80,7 +87,7 @@ export default function AdminMesajlarPage() {
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-              placeholder="BLOG_API_KEY değeriniz"
+              placeholder="ADMIN_KEY değeriniz"
               className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 pr-10 text-white text-sm focus:outline-none focus:border-[#F5A623]/50"
             />
             <button type="button" onClick={() => setShowKey(!showKey)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300">

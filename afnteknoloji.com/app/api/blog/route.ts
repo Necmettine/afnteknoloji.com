@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { kvGet, kvSet } from "@/lib/redis";
+import { anahtarDogrula, basarisizDenemeFreni } from "@/lib/api-auth";
 
 const KV_KEY = "blog:posts";
 const KV_SCHEDULED = "blog:scheduled";
@@ -79,10 +80,16 @@ function buildPost(body: Record<string, string>, publishDate?: Date) {
   };
 }
 
+// 28.11.2026: `|| process.env.ADMIN_KEY` yedegi kaldirildi. ADMIN_KEY yonetim
+// panellerinin ve lead kayitlarinin anahtaridir; onunla blog yazisi
+// yayinlanabilmesi iki ayri yetkiyi tek sirra bagliyordu. Blog yazmak icin
+// yalnizca BLOG_API_KEY gecerli. Karsilastirma sabit zamanli.
 function checkAuth(req: NextRequest): boolean {
-  const validKey = process.env.BLOG_API_KEY || process.env.ADMIN_KEY;
-  if (!validKey) return false;
-  return req.headers.get("x-api-key") === validKey;
+  return anahtarDogrula(req.headers.get("x-api-key"), process.env.BLOG_API_KEY) === "ok";
+}
+
+function anahtarTanimli(): boolean {
+  return typeof process.env.BLOG_API_KEY === "string" && process.env.BLOG_API_KEY.length > 0;
 }
 
 // GET — yayınlanan + planlanmış yazıları döner
@@ -98,7 +105,15 @@ export async function GET(req: NextRequest) {
 
 // DELETE — yayınlanan ya da planlanmış yazıyı sil
 export async function DELETE(req: NextRequest) {
-  if (!checkAuth(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!anahtarTanimli()) {
+    return NextResponse.json({ error: "BLOG_API_KEY tanımlı değil" }, { status: 503 });
+  }
+  if (!checkAuth(req)) {
+    if (await basarisizDenemeFreni(req, "blog")) {
+      return NextResponse.json({ error: "Çok fazla deneme" }, { status: 429 });
+    }
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
@@ -120,10 +135,13 @@ export async function DELETE(req: NextRequest) {
 // POST — hemen yayınla veya planla (publishAt varsa)
 export async function POST(req: NextRequest) {
   try {
-    if (!(process.env.BLOG_API_KEY || process.env.ADMIN_KEY)) {
+    if (!anahtarTanimli()) {
       return NextResponse.json({ error: "BLOG_API_KEY tanımlı değil" }, { status: 503 });
     }
     if (!checkAuth(req)) {
+      if (await basarisizDenemeFreni(req, "blog")) {
+        return NextResponse.json({ error: "Çok fazla deneme" }, { status: 429 });
+      }
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

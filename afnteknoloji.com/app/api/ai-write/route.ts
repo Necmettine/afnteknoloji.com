@@ -1,9 +1,19 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
+import { anahtarDogrula, basarisizDenemeFreni } from "@/lib/api-auth";
 
 export async function POST(req: NextRequest) {
   try {
     const apiKey = req.headers.get("x-api-key");
-    if (!process.env.BLOG_API_KEY || apiKey !== process.env.BLOG_API_KEY) {
+    const yetki = anahtarDogrula(apiKey, process.env.BLOG_API_KEY);
+    if (yetki === "yapilandirilmamis") {
+      return NextResponse.json({ error: "BLOG_API_KEY tanımlı değil" }, { status: 503 });
+    }
+    if (yetki !== "ok") {
+      // Bu uc nokta her cagrida ucretli bir LLM istegi yapar; kaba kuvvet
+      // denemesi hem anahtari zorlar hem fatura uretir.
+      if (await basarisizDenemeFreni(req, "ai-write")) {
+        return NextResponse.json({ error: "Çok fazla deneme" }, { status: 429 });
+      }
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

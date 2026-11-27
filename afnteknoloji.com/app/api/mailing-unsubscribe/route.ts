@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { kvGet, kvSet } from "@/lib/redis";
+import { anahtarDogrula, basarisizDenemeFreni } from "@/lib/api-auth";
 
 const KEY = "mail:unsubscribed";
 
@@ -48,8 +49,17 @@ export async function GET(req: NextRequest) {
   // Admin liste
   if (action === "list") {
     const key = searchParams.get("key");
-    const adminKey = process.env.BLOG_API_KEY ?? "afn2024";
-    if (key !== adminKey) return NextResponse.json({ error: "Yetkisiz." }, { status: 401 });
+    // 28.11.2026: `?? "afn2024"` kaldirildi — anahtar tanimsizsa uc nokta KAPALI.
+    const yetki = anahtarDogrula(key, process.env.BLOG_API_KEY);
+    if (yetki === "yapilandirilmamis") {
+      return NextResponse.json({ error: "Uç nokta yapılandırılmamış." }, { status: 503 });
+    }
+    if (yetki !== "ok") {
+      if (await basarisizDenemeFreni(req, "mailing-unsubscribe")) {
+        return NextResponse.json({ error: "Çok fazla deneme." }, { status: 429 });
+      }
+      return NextResponse.json({ error: "Yetkisiz." }, { status: 401 });
+    }
     const list = await getList();
     return NextResponse.json({ success: true, list, total: list.length });
   }
@@ -57,8 +67,16 @@ export async function GET(req: NextRequest) {
   // Admin: listeden çıkar (yeniden abone et) — action=remove&email=...&key=...
   if (action === "remove") {
     const key = searchParams.get("key");
-    const adminKey = process.env.BLOG_API_KEY ?? "afn2024";
-    if (key !== adminKey) return NextResponse.json({ error: "Yetkisiz." }, { status: 401 });
+    const yetki = anahtarDogrula(key, process.env.BLOG_API_KEY);
+    if (yetki === "yapilandirilmamis") {
+      return NextResponse.json({ error: "Uç nokta yapılandırılmamış." }, { status: 503 });
+    }
+    if (yetki !== "ok") {
+      if (await basarisizDenemeFreni(req, "mailing-unsubscribe")) {
+        return NextResponse.json({ error: "Çok fazla deneme." }, { status: 429 });
+      }
+      return NextResponse.json({ error: "Yetkisiz." }, { status: 401 });
+    }
     const target = searchParams.get("email")?.trim().toLowerCase();
     if (!target) return NextResponse.json({ error: "E-posta gerekli." }, { status: 400 });
     const list = await getList();
