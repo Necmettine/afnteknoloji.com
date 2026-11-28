@@ -1,17 +1,5 @@
 ﻿export const dynamic = "force-dynamic";
-import { existsSync, readFileSync } from "fs";
-import { join } from "path";
-import type { LeadRecord } from "@/lib/leads";
-
-function readLeads(): LeadRecord[] {
-  const leadsPath = join(process.cwd(), "data", "lead-inbox.json");
-  if (!existsSync(leadsPath)) return [];
-  try {
-    return JSON.parse(readFileSync(leadsPath, "utf-8")) as LeadRecord[];
-  } catch {
-    return [];
-  }
-}
+import { getAllLeads } from "@/lib/leads";
 
 function formatDate(iso: string): string {
   try {
@@ -40,10 +28,10 @@ interface PageProps {
 
 export default async function LeadsPage({ searchParams }: PageProps) {
   const params = await searchParams;
-  const adminKey = process.env.ADMIN_KEY ?? "afn2024";
+  const adminKey = process.env.ADMIN_KEY;
 
-  // Yetki kontrolü
-  if (params.key !== adminKey) {
+  // Yetki kontrolü - ADMIN_KEY tanımlı değilse panel kapalı kalır
+  if (!adminKey || params.key !== adminKey) {
     return (
       <div
         style={{
@@ -71,17 +59,13 @@ export default async function LeadsPage({ searchParams }: PageProps) {
           </h1>
           <p style={{ color: "#9ca3af", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
             Bu sayfaya erişmek için geçerli bir anahtar gereklidir.
-            <br />
-            <span style={{ color: "#6b7280", fontSize: 12 }}>
-              Örnek: /admin/leads?key=afn2024
-            </span>
           </p>
         </div>
       </div>
     );
   }
 
-  const leads = readLeads();
+  const leads = await getAllLeads();
 
   return (
     <div
@@ -92,6 +76,7 @@ export default async function LeadsPage({ searchParams }: PageProps) {
         color: "#e5e7eb",
       }}
     >
+      <style>{`.lead-row:hover { background: rgba(255,255,255,0.025); }`}</style>
       {/* Üst bar */}
       <div
         style={{
@@ -243,13 +228,7 @@ export default async function LeadsPage({ searchParams }: PageProps) {
                             idx < leads.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none",
                           transition: "background 0.15s",
                         }}
-                        onMouseEnter={(e) =>
-                          ((e.currentTarget as HTMLTableRowElement).style.background =
-                            "rgba(255,255,255,0.025)")
-                        }
-                        onMouseLeave={(e) =>
-                          ((e.currentTarget as HTMLTableRowElement).style.background = "transparent")
-                        }
+                        className="lead-row"
                       >
                         {/* Tarih */}
                         <td
@@ -283,7 +262,13 @@ export default async function LeadsPage({ searchParams }: PageProps) {
                                   : "1px solid rgba(52,211,153,0.2)",
                             }}
                           >
-                            {lead.type === "contact" ? "İletişim" : "Destek"}
+                            {lead.type === "contact"
+                              ? "İletişim"
+                              : lead.type === "career"
+                                ? "Kariyer"
+                                : lead.type === "facebook"
+                                  ? "Facebook"
+                                  : "Destek"}
                           </span>
                         </td>
 
