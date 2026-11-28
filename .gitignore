@@ -7,6 +7,27 @@
 # Musteri siteleri: kendi AYRI PRIVATE depolarinda tutulur, burada degil.
 # (Bu depo public; AFN'nin kendi siteleri disindakiler buraya girmemeli.)
 graniter.com.tr/
+ankaatasehir.com/
+
+# Musteri projelerinin IC BELGELERI: plan, onay taslagi, fizibilite, sunum.
+# Bir musteri sitesinin KODU bu depoda olabilir (bulentborekcilik.com izlenen
+# 12 projeden biri) ama o projenin BELGESI olamaz. CLAUDE.md kurali:
+# "Never push a customer site, document, or .env*.local into this repo."
+#
+# 28.11.2026: bulentborekcilik.com/MIMARI.md ("Onay Taslagi") push edilmek
+# uzereydi, son kontrolde yakalandi ve dalin gecmisinden cikarildi. Icinde
+# musterinin O GUN HALA AYAKTA olan sunucusunun genel IP'si (alan adi
+# Cloudflare arkasinda oldugu icin o IP baska yolla bulunamaz, yani belge
+# WAF'i atlatmanin adresini veriyordu), SSH kuralinin ve anahtarinin gecisten
+# iki hafta sonra kaldirilacagi takvimi, iki musteri personelinin ad.soyad
+# kalibinda posta kutusu, ucuncu bir firmanin canli yapilandirma hatasi ve
+# musterinin ic is hacmi rakamlari vardi.
+#
+# *.md global olarak yoksayilamaz (README'ler mesru), bu yuzden kok
+# seviyesindeki belgeler site bazinda kapatiliyor. Dosyalar diskte kaliyor,
+# yalnizca izlenmiyor.
+bulentborekcilik.com/*.md
+bulentborekcilik.com/sunum/
 
 # AFN Next.js
 **/node_modules/
