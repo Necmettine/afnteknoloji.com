@@ -11,6 +11,7 @@ type PixelWindow = Window & { oaiq?: Pixel };
 
 const pixelId = "PRautex9UL1wgXjYiQQeS2";
 const liveHosts = new Set(["afnteknoloji.com", "www.afnteknoloji.com"]);
+let lastPixelConsent: boolean | undefined;
 
 export function syncOpenAIAdsConsent() {
   if (typeof window === "undefined" || !liveHosts.has(window.location.hostname)) return;
@@ -24,7 +25,10 @@ export function syncOpenAIAdsConsent() {
   }
 
   if (pixelWindow.oaiq) {
-    pixelWindow.oaiq("consent", accepted);
+    if (accepted !== lastPixelConsent) {
+      pixelWindow.oaiq("consent", accepted);
+      lastPixelConsent = accepted;
+    }
     return accepted ? pixelWindow.oaiq : undefined;
   }
   if (!accepted) return;
@@ -34,13 +38,17 @@ export function syncOpenAIAdsConsent() {
   enqueue.q = queue;
   pixelWindow.oaiq = enqueue;
   enqueue("consent", true);
+  lastPixelConsent = true;
   enqueue("init", { pixelId });
 
   const script = document.createElement("script");
   script.async = true;
   script.src = "https://bzrcdn.openai.com/sdk/oaiq.min.js";
   script.onerror = () => {
-    if (pixelWindow.oaiq === enqueue) delete pixelWindow.oaiq;
+    if (pixelWindow.oaiq === enqueue) {
+      delete pixelWindow.oaiq;
+      lastPixelConsent = undefined;
+    }
     script.remove();
   };
   document.head.appendChild(script);
