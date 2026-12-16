@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
+import { trackOpenAIAdsEvent } from "@/components/openaiAdsPixel";
 import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 
 const emptyForm = {
@@ -14,6 +15,7 @@ const emptyForm = {
 
 export default function EnglishContactForm() {
   const [form, setForm] = useState(emptyForm);
+  const [requestType, setRequestType] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -36,6 +38,10 @@ export default function EnglishContactForm() {
         return;
       }
 
+      if (requestType === "quote") {
+        trackOpenAIAdsEvent("lead_created");
+      }
+      setRequestType("");
       setForm(emptyForm);
       setStatus("success");
     } catch {
@@ -47,6 +53,19 @@ export default function EnglishContactForm() {
     <div className="glass rounded-2xl p-8">
       <h2 className="text-xl font-bold mb-6">Send a message</h2>
       <form className="space-y-5" onSubmit={handleSubmit}>
+        <label className="block text-sm text-gray-400">
+          Request type *
+          <select
+            required
+            value={requestType}
+            onChange={(event) => setRequestType(event.target.value)}
+            className="mt-2 w-full rounded-xl border border-white/10 bg-[#131B2B] px-4 py-3 text-white"
+          >
+            <option value="">Select an option</option>
+            <option value="quote">Quote request</option>
+            <option value="contact">General inquiry</option>
+          </select>
+        </label>
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm text-gray-400 mb-2">Full name *</label>

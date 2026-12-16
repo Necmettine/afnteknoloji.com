@@ -3,6 +3,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import AnalyticsManager from "@/components/AnalyticsManager";
 import CookieBanner from "@/components/CookieBanner";
 import FloatingContact from "@/components/FloatingContact";
+import OpenAIAdsTracking from "@/components/OpenAIAdsTracking";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import ThemeProvider from "@/components/ThemeProvider";
 import "./globals.css";
@@ -63,6 +64,7 @@ export default function RootLayout({
           {children}
           <FloatingContact />
           <CookieBanner />
+          <OpenAIAdsTracking />
           <SpeedInsights />
         </ThemeProvider>
       </body>

@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("afn-cookie-consent");
     setVisible(!saved);
+    setLoaded(true);
   }, []);
 
   const saveChoice = (value: "accepted" | "rejected") => {
@@ -16,8 +18,20 @@ export default function CookieBanner() {
     setVisible(false);
   };
 
-  if (!visible) {
+  if (!loaded) {
     return null;
+  }
+
+  if (!visible) {
+    return (
+      <button
+        type="button"
+        onClick={() => setVisible(true)}
+        className="fixed bottom-3 left-3 z-[1100] rounded-lg border border-white/20 bg-[#0D1220] px-3 py-1.5 text-xs text-gray-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F5A623]"
+      >
+        Çerez tercihleri
+      </button>
+    );
   }
 
   return (

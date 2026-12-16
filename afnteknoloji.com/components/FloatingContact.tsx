@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState, useEffect } from "react";
+import { trackOpenAIAdsEvent } from "@/components/openaiAdsPixel";
 import { Phone, X, MessageCircle, Send } from "lucide-react";
 
 export default function FloatingContact() {
@@ -19,6 +20,7 @@ export default function FloatingContact() {
     const phoneNumber = "902165725040";
     const defaultMessage = message || "Merhaba, bilgi almak istiyorum.";
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
+    trackOpenAIAdsEvent("whatsapp_click");
     window.open(url, "_blank");
     setMessage("");
     setIsOpen(false);
