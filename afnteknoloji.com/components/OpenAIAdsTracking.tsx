@@ -25,13 +25,18 @@ export default function OpenAIAdsTracking() {
   useEffect(() => {
     syncOpenAIAdsConsent();
     window.addEventListener("afn-cookie-consent-changed", syncOpenAIAdsConsent);
-    window.addEventListener("storage", syncOpenAIAdsConsent);
+    const syncConsentFromStorage = (event: StorageEvent) => {
+      if (event.key === "afn-cookie-consent" || event.key === null) {
+        syncOpenAIAdsConsent();
+      }
+    };
+    window.addEventListener("storage", syncConsentFromStorage);
     document.addEventListener("click", trackContactLink, true);
     document.addEventListener("auxclick", trackContactLink, true);
 
     return () => {
       window.removeEventListener("afn-cookie-consent-changed", syncOpenAIAdsConsent);
-      window.removeEventListener("storage", syncOpenAIAdsConsent);
+      window.removeEventListener("storage", syncConsentFromStorage);
       document.removeEventListener("click", trackContactLink, true);
       document.removeEventListener("auxclick", trackContactLink, true);
     };
